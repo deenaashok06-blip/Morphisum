@@ -1,5 +1,5 @@
 // ============================================================================
-// ILLUSTRATIVE TRUST, AUDIT LINEAGE & VERIFICATION LOG HELPERS — LABLINK VERIFY
+// ILLUSTRATIVE TRUST, AUDIT LINEAGE & VERIFICATION LOG HELPERS — MORPHISUM VERIFY
 // All auditor names, firms, fees, evidence reference IDs, and buyer access
 // entries below are FICTIONAL and ILLUSTRATIVE. Connects strictly read-only to
 // existing Trace datasets without modifying any Trace module files.
@@ -232,7 +232,7 @@ export async function buildInitialVerificationLog(): Promise<VerificationLogEven
         supplierId: s.id,
         supplierName: s.name,
         recordId: `TRACE-SYNC-${TRACE_BATCHES.length}B`,
-        actor: 'LabLink Trace Read-Only Pipeline',
+        actor: 'Morphisum Trace Read-Only Pipeline',
         summary: `Aggregated ${TRACE_BATCHES.length} batch headers & ${INITIAL_OOS_INVESTIGATIONS.length} OOS summaries (metadata only).`,
         evidenceLevel: 'system-generated',
       });
@@ -367,7 +367,7 @@ export function getTraceLineageForSupplier(supplier: VerifySupplier): {
       sourceLabel: 'Sourced from Trace',
       sourceRecordIds: traceCapas.map((c) => c.id),
       evidenceLevel: 'system-generated',
-      note: 'Read-only status & duration feed synchronized from LabLink Trace quality hub.',
+      note: 'Read-only status & duration feed synchronized from Morphisum Trace quality hub.',
     },
   ];
 
@@ -611,7 +611,7 @@ export function answerVerifyQuestionLocal(
           s.id === focusedSupplierId
       ) || suppliers[0];
     return {
-      text: `I cannot recommend approving or rejecting any supplier. LabLink Verify presents factual compliance metadata only, and buyers must complete their own qualification and audit. For factual context on ${target.name} (${target.id}), check its approvals (${target.approvals[0]?.id}: ${target.approvals[0]?.status}) and CAPA closure records (${target.capas[0]?.id}: ${target.capas[0]?.daysToClose}d).`,
+      text: `I cannot recommend approving or rejecting any supplier. Morphisum Verify presents factual compliance metadata only, and buyers must complete their own qualification and audit. For factual context on ${target.name} (${target.id}), check its approvals (${target.approvals[0]?.id}: ${target.approvals[0]?.status}) and CAPA closure records (${target.capas[0]?.id}: ${target.capas[0]?.daysToClose}d).`,
       citations: [
         {
           recordId: target.approvals[0]?.id || target.id,

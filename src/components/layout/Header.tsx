@@ -56,23 +56,25 @@ export const Header: React.FC = () => {
             else if (currentModule === 'verify') setCurrentScreen('verify_explorer');
             else setCurrentScreen('dashboard');
           }}
-          className="text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 flex items-center gap-2"
+          className="text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 flex items-center gap-2.5"
         >
-          <div className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
-            LL
-          </div>
-          <div className="leading-tight hidden sm:block">
-            <span className="font-extrabold text-slate-900 block text-sm whitespace-nowrap">
+          <img
+            src="/assets/aistudio/morphisum-logo_684b8001.png"
+            alt="Morphisum"
+            className="h-9 sm:h-10 w-auto object-contain shrink-0"
+          />
+          <div className="leading-tight hidden xl:block border-l border-slate-200 pl-2.5">
+            <span className="font-bold text-slate-800 block text-xs whitespace-nowrap">
               {currentModule === 'trace'
-                ? 'LabLink Trace'
+                ? 'Trace'
                 : currentModule === 'inventory'
-                ? 'LabLink Inventory'
+                ? 'Inventory'
                 : currentModule === 'verify'
-                ? 'LabLink Verify'
-                : 'LabLink SOP'}
+                ? 'Verify'
+                : 'SOP Variations'}
             </span>
-            <span className="text-[11px] text-slate-500 font-medium block whitespace-nowrap hidden xl:block">
-              {currentModule === 'verify' ? 'Buyer Explorer' : 'Pharma Lifecycle Visibility'}
+            <span className="text-[11px] text-slate-500 font-medium block whitespace-nowrap">
+              {currentModule === 'verify' ? 'Buyer Explorer' : 'Pharma Lifecycle'}
             </span>
           </div>
         </a>

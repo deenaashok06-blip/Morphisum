@@ -150,7 +150,7 @@ export const NotificationPreviewModal: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <span className="text-slate-500 font-medium">From:</span>
                     <span className="font-semibold text-slate-900">
-                      Central Chemical Stores &lt;central-stores@pharma-lablink.internal&gt;
+                      Central Chemical Stores &lt;central-stores@pharma-morphisum.internal&gt;
                     </span>
                   </div>
                   <span className="text-[11px] font-mono text-slate-400">{notif.sentAt}</span>
@@ -171,10 +171,10 @@ export const NotificationPreviewModal: React.FC = () => {
               <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-4 leading-relaxed">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-xs">
-                      L
+                    <div className="w-6 h-6 rounded-md bg-teal-700 text-white flex items-center justify-center font-bold text-xs">
+                      M
                     </div>
-                    <span className="font-bold text-slate-900">LabLink Store Dispatch</span>
+                    <span className="font-bold text-slate-900">Morphisum Store Dispatch</span>
                   </div>
                   <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                     STATUS: READY FOR PICKUP
@@ -274,7 +274,7 @@ export const NotificationPreviewModal: React.FC = () => {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-slate-900 text-xs">LabLink Inventory Assistant</span>
+                      <span className="font-bold text-slate-900 text-xs">Morphisum Inventory Assistant</span>
                       <span className="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-mono font-semibold">
                         BOT
                       </span>
@@ -446,7 +446,7 @@ export const NotificationPreviewModal: React.FC = () => {
 
                 <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
                   <div>
-                    <span className="font-semibold text-slate-900 block">LabLink In-App Notification</span>
+                    <span className="font-semibold text-slate-900 block">Morphisum In-App Notification</span>
                     <span className="text-[11px] text-slate-500 font-mono">User: {notif.recipientName}</span>
                   </div>
                   <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-mono text-[11px] font-semibold">

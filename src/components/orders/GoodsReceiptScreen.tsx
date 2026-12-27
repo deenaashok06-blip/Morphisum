@@ -573,7 +573,7 @@ export const GoodsReceiptScreen: React.FC = () => {
             </div>
 
             <p className="text-[11px] text-slate-500">
-              LabLink AI drafts the pickup notification automatically based on SDS hazard classification, storage temp, and packaging condition.
+              Morphisum AI drafts the pickup notification automatically based on SDS hazard classification, storage temp, and packaging condition.
             </p>
 
             {/* AI Notification Preview Textarea (Editable by manager) */}

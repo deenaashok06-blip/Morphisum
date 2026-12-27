@@ -116,7 +116,7 @@ export const VerifyAssistantDrawer: React.FC<VerifyAssistantDrawerProps> = ({
       <div
         className="w-full max-w-lg bg-white h-full shadow-2xl border-l border-slate-200 flex flex-col"
         role="dialog"
-        aria-label="LabLink Verify Buyer Assistant"
+        aria-label="Morphisum Verify Buyer Assistant"
       >
         {/* Header */}
         <div className="p-4 border-b border-slate-200 flex items-start justify-between gap-3 bg-slate-50">

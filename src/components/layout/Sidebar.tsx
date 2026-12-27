@@ -273,9 +273,9 @@ export const Sidebar: React.FC = () => {
         <div className="px-2 py-1 flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
           <span className="text-[11px] font-bold tracking-wider text-slate-500 uppercase truncate">
             {currentModule === 'trace'
-              ? 'LabLink Trace'
+              ? 'Morphisum Trace'
               : currentModule === 'inventory'
-              ? 'LabLink Inventory'
+              ? 'Morphisum Inventory'
               : 'SOP Change Impact'}
           </span>
           <span className="text-[11px] font-mono font-medium text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded shrink-0">
@@ -367,7 +367,7 @@ export const Sidebar: React.FC = () => {
               ? 'Inventory (Ariba)'
               : currentModule === 'inventory'
               ? 'SOP Variations'
-              : 'LabLink Trace'}
+              : 'Morphisum Trace'}
           </span>
         </button>
       </div>

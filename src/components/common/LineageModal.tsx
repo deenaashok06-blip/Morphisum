@@ -14,7 +14,7 @@ export const LineageModal: React.FC = () => {
       case 'ELN':
         return {
           systemName: 'Biovia Electronic Lab Notebook (Discovery & QC)',
-          endpoint: 'https://eln.pharma-lablink.internal/api/v2/entries',
+          endpoint: 'https://eln.pharma-morphisum.internal/api/v2/entries',
           dbTable: 'eln_experiment_notebooks_prod',
           icon: FileCode,
           tagColor: 'text-indigo-700 bg-indigo-50 border-indigo-200',
@@ -22,7 +22,7 @@ export const LineageModal: React.FC = () => {
       case 'LIMS':
         return {
           systemName: 'LabWare LIMS Enterprise v7.4',
-          endpoint: 'https://lims.pharma-lablink.internal/rest/standards_registry',
+          endpoint: 'https://lims.pharma-morphisum.internal/rest/standards_registry',
           dbTable: 'lims_standard_lots_v3',
           icon: Database,
           tagColor: 'text-cyan-800 bg-cyan-50 border-cyan-200',
@@ -30,7 +30,7 @@ export const LineageModal: React.FC = () => {
       case 'QMS':
         return {
           systemName: 'Veeva Vault QualityDocs & QMS Suite',
-          endpoint: 'https://veeva.pharma-lablink.internal/api/v24.2/documents',
+          endpoint: 'https://veeva.pharma-morphisum.internal/api/v24.2/documents',
           dbTable: 'qms_controlled_sops_and_events',
           icon: ShieldCheck,
           tagColor: 'text-purple-800 bg-purple-50 border-purple-200',
@@ -39,7 +39,7 @@ export const LineageModal: React.FC = () => {
       case 'ERP':
         return {
           systemName: 'SAP Ariba Procurement & Supply Chain Cloud',
-          endpoint: 'https://ariba.pharma-lablink.internal/api/v4/purchase_orders',
+          endpoint: 'https://ariba.pharma-morphisum.internal/api/v4/purchase_orders',
           dbTable: 'ariba_procurement_po_headers',
           icon: Database,
           tagColor: 'text-amber-800 bg-amber-50 border-amber-200',
@@ -47,7 +47,7 @@ export const LineageModal: React.FC = () => {
       default:
         return {
           systemName: 'Federated Source System',
-          endpoint: 'https://gateway.pharma-lablink.internal/rest',
+          endpoint: 'https://gateway.pharma-morphisum.internal/rest',
           dbTable: 'federated_records',
           icon: Database,
           tagColor: 'text-slate-800 bg-slate-50 border-slate-200',
@@ -69,7 +69,7 @@ export const LineageModal: React.FC = () => {
       type: type,
       title: title,
       gmp_classification: '21 CFR Part 11 Regulated Electronic Record',
-      write_access: 'BLOCKED (LabLink is Read-Only Insight Layer)',
+      write_access: 'BLOCKED (Morphisum is Read-Only Insight Layer)',
     },
     _entity_state: {
       lifecycle_stage: 'Approved / Active In Production',
@@ -114,7 +114,7 @@ export const LineageModal: React.FC = () => {
               <p className="font-semibold mb-0.5">Verified Read-Only Direct Reference</p>
               <p className="text-blue-700">
                 This record is referenced directly via federated API from <strong>{info.systemName}</strong>. 
-                LabLink never creates duplicate shadow copies of GMP source data, eliminating reconciliation discrepancies.
+                Morphisum never creates duplicate shadow copies of GMP source data, eliminating reconciliation discrepancies.
               </p>
             </div>
           </div>
@@ -149,7 +149,7 @@ export const LineageModal: React.FC = () => {
             <div className="flex items-center gap-2 p-3 bg-slate-100 rounded-lg text-xs font-mono text-slate-700 overflow-x-auto">
               <span className="font-medium text-indigo-700">{system}:{recordId}</span>
               <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              <span className="font-medium text-slate-900">LabLink Enterprise Bus</span>
+              <span className="font-medium text-slate-900">Morphisum Enterprise Bus</span>
               <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <span className="font-medium text-blue-700">QA Impact Engine</span>
             </div>

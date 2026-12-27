@@ -63,7 +63,7 @@ Requirements:
 1. Explain in clear, technical yet plain language what physical/chemical or method parameter changed and why it affects the specific standards.
 2. Group the risk into High, Medium, and Low based on direct operational dependencies (e.g. mobile phase pH/temperature shift directly impacts chromatography of Working Standards; Primary USP standards are less vulnerable unless storage or assay method is modified).
 3. Discuss the exposure to the released batches in scope and state whether retrospective testing or continuous stability monitoring is suggested.
-4. Note that LabLink does NOT make the final requalification decision; conclude with a clear checklist of suggested options for the QA Specialist to document (Requalify vs Retain with justification).
+4. Note that Morphisum does NOT make the final requalification decision; conclude with a clear checklist of suggested options for the QA Specialist to document (Requalify vs Retain with justification).
 Do not use bullet soup or buzzwords. Maintain strict GMP compliance tone.`;
 
     const response = await ai.models.generateContent({
@@ -338,7 +338,7 @@ Safety Requirements:
   }
 });
 
-// Endpoint: LabLink Trace Natural Language Search Query Parser
+// Endpoint: Morphisum Trace Natural Language Search Query Parser
 app.post('/api/gemini/trace-search', async (req, res) => {
   const { query } = req.body;
 
@@ -457,7 +457,7 @@ app.post('/api/gemini/trace-search', async (req, res) => {
   }
 
   try {
-    const prompt = `You are an AI search assistant in "LabLink Trace", a pharmaceutical batch tracker.
+    const prompt = `You are an AI search assistant in "Morphisum Trace", a pharmaceutical batch tracker.
 Convert the user's natural language question into structured filter parameters for pharmaceutical batches.
 
 User Question: "${query}"
@@ -602,7 +602,7 @@ Maintain a clinical, proactive GMP executive tone.`;
   }
 });
 
-// Endpoint: LabLink Verify Grounded Buyer Assistant (Interactions API + strict citations)
+// Endpoint: Morphisum Verify Grounded Buyer Assistant (Interactions API + strict citations)
 app.post('/api/gemini/verify-assistant', async (req, res) => {
   const { question, recordsContext } = req.body ?? {};
 
@@ -622,7 +622,7 @@ app.post('/api/gemini/verify-assistant', async (req, res) => {
   }
 
   try {
-    const systemInstruction = `You are a neutral, strictly grounded buyer compliance assistant for LabLink Verify (synthetic, illustrative Indian pharma supplier metadata).
+    const systemInstruction = `You are a neutral, strictly grounded buyer compliance assistant for Morphisum Verify (synthetic, illustrative Indian pharma supplier metadata).
 Mandatory rules:
 1. Answer ONLY using the provided JSON recordsContext. Never invent, extrapolate, or guess facts, prices, formulas, batch records, or contacts.
 2. If the answer is not explicitly present in recordsContext, set notFound=true and answer EXACTLY: "Not found in verified records" with an empty citations array.
@@ -705,7 +705,7 @@ async function startServer() {
   }
 
   app.listen(port, '0.0.0.0', () => {
-    console.log(`LabLink server listening on http://0.0.0.0:${port}`);
+    console.log(`Morphisum server listening on http://0.0.0.0:${port}`);
   });
 }
 

@@ -48,7 +48,7 @@ export const ScientistView: React.FC = () => {
           Welcome, Chemist Workspace (Marcus Chen · Analytical QC Lab 1)
         </h1>
         <p className="text-xs text-slate-200 max-w-3xl leading-relaxed">
-          You never have to log inventory deductions or scan bottles at the bench. Simply record your reaction steps in your Biovia ELN, and LabLink handles stock synchronization in the background.
+          You never have to log inventory deductions or scan bottles at the bench. Simply record your reaction steps in your Biovia ELN, and Morphisum handles stock synchronization in the background.
         </p>
       </div>
 

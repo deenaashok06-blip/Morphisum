@@ -1,32 +1,36 @@
-# LabLink
+<p align="center">
+  <img src="public/assets/aistudio/morphisum-logo_684b8001.png" alt="Morphisum logo" width="280" />
+</p>
+
+# Morphisum
 
 An end-to-end prototype mapping a pharmaceutical division—from R&D bench synthesis and chemical stores through commercial manufacturing, quality investigations, SOP change impact, and buyer-facing supplier verification.
 
 ## Why this exists
 
-LabLink grew out of problems faced as scientists working in the pharma industry: batches waiting on release with no clear owner, lab inventory drifting from notebook records, SOP or method revisions rippling into reference standards without clear visibility, corrective actions closed on paper that kept recurring, and buyers with no straightforward way to inspect how manufacturers handle problems. This prototype maps how those connected functions share operational and compliance metadata in one place. All data is synthetic; no information from any employer is used.
+Morphisum grew out of problems faced as scientists working in the pharma industry: batches waiting on release with no clear owner, lab inventory drifting from notebook records, SOP or method revisions rippling into reference standards without clear visibility, corrective actions closed on paper that kept recurring, and buyers with no straightforward way to inspect how manufacturers handle problems. This prototype maps how those connected functions share operational and compliance metadata in one place. All data is synthetic; no information from any employer is used.
 
 ## What is mapped across the division
 
-### 1. LabLink Trace (R&D to market lifecycle & quality)
+### 1. Morphisum Trace (R&D to market lifecycle & quality)
 - **9-stage pipeline across 5 synthetic sites**: Connects `Wet Lab`, `Kilo Lab`, `Pilot Plant`, `Tech Transfer`, `Commercial API`, `Formulation`, `Packaging`, `Serialization`, and `Distribution` across R&D, pilot, API, drug product, and 3PL logistics facilities (down to buildings, floors, rooms, stability chambers, and retain vaults).
 - **Control Tower, Pipeline Board & Stage View**: Tracks batch status, hold-time limits, OEB containment ratings, and project progress.
 - **Bottlenecks & "Where Is It" search**: Surfaces stuck batches, owners, and escalation notes; includes a natural-language search endpoint with keyword fallback.
 - **Quality & Investigations hub**: Tracks site-based OOS investigations, CAPA records, Gemba and internal audit walks, interactive 6M Fishbone diagrams, and 5-Why chains.
 - **Trace Audit Trail**: Logs lifecycle actions and review decisions.
 
-### 2. LabLink Inventory & Order-to-Receipt (lab stores & procurement)
+### 2. Morphisum Inventory & Order-to-Receipt (lab stores & procurement)
 - **Central store & container registry**: Tracks chemicals, solvents, reagents, and reference standards with storage conditions and hazard classifications.
 - **Order-to-receipt workflow**: Covers `My Orders`, `Goods Receipt`, `Store Overview`, `Handover & Pickup`, and draft pickup notifications based on hazard class and cold-chain rules.
 - **ELN sync simulator & Exceptions Queue**: Parses free-text lab notebook entries into structured deductions and routes ambiguous items for review.
 - **Cycle Count, Scientist View & Audit Trail**: Supports reconciliation checks, scientist lookups, and transaction history.
 
-### 3. LabLink SOP Variations (change impact)
+### 3. Morphisum SOP Variations (change impact)
 - **Standards Register & Dashboard**: Catalogs primary, working, secondary, and impurity reference standards linked to SOPs and analytical methods.
 - **Change Impact Simulator**: Traces method or SOP revisions to affected standards and commercial batches in scope, with AI-drafted QA risk summaries (plus fallback).
 - **Decision Audit Trail**: Records QA disposition choices.
 
-### 4. LabLink Verify (buyer-facing supplier explorer)
+### 4. Morphisum Verify (buyer-facing supplier explorer)
 - **Buyer explorer & India map**: Search, filter, sort by individual metrics (no composite score), and toggle card grid or SVG map across 12 fictional Indian API, formulation, and vaccine/injectable sites.
 - **Supplier profile (8 sections)**: Mandatory always-visible header disclosures (open major findings, expired approvals, last inspection outcome), read-only Trace data lineage, approvals timeline, 3-year inspection history, CAPA days-to-close chart, 36-month deviation/OOS trend, quarterly release/delivery charts, evidence & verification panel (auditors, ref IDs, fixed flat fees), and capabilities summary.
 - **Compare view**: Side-by-side comparison for up to 3 suppliers with a highlighted approvals matrix, overlaid trends, and print export.

@@ -136,7 +136,7 @@ export const VerifyCompareView: React.FC<VerifyCompareViewProps> = ({
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-mono text-slate-500">
-                LabLink Verify · Generated {VERIFY_REFERENCE_DATE}
+                Morphisum Verify · Generated {VERIFY_REFERENCE_DATE}
               </span>
             </div>
             <h1 className="text-xl font-bold text-slate-900 tracking-tight">

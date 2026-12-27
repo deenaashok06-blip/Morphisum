@@ -526,7 +526,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
           <div>
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
               <Database className="w-4 h-4 text-blue-700" />
-              Data Lineage — Connected Read-Only to LabLink Trace
+              Data Lineage — Connected Read-Only to Morphisum Trace
             </h2>
             <p className="text-[11px] text-slate-600">
               {traceLineage.connectedSiteLabel}. Shows which operational metrics are pulled from Trace system records vs. manually declared by the site.
@@ -1298,7 +1298,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
             How verification works
           </h3>
           <p className="text-xs text-slate-700 leading-relaxed">
-            Every profile separates facts into three transparent tiers: <strong>Third-party verified</strong> items are checked by an independent QA auditor who receives a disclosed fixed flat fee regardless of whether gaps or findings exist; <strong>System-generated</strong> items are pulled automatically read-only from connected site metadata such as LabLink Trace (never proprietary formulas or batch recipes); and <strong>Self-declared</strong> items are provided directly by the manufacturer and should always be confirmed during your own buyer qualification audit. Each verification event is appended to a SHA-256 hash-chained Verification Log so any retroactive edit breaks the chain.
+            Every profile separates facts into three transparent tiers: <strong>Third-party verified</strong> items are checked by an independent QA auditor who receives a disclosed fixed flat fee regardless of whether gaps or findings exist; <strong>System-generated</strong> items are pulled automatically read-only from connected site metadata such as Morphisum Trace (never proprietary formulas or batch recipes); and <strong>Self-declared</strong> items are provided directly by the manufacturer and should always be confirmed during your own buyer qualification audit. Each verification event is appended to a SHA-256 hash-chained Verification Log so any retroactive edit breaks the chain.
           </p>
         </div>
       </section>

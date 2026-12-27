@@ -171,7 +171,7 @@ export const MyOrdersScreen: React.FC = () => {
               <span>My Chemical Purchase Orders (Order-to-Receipt)</span>
             </h1>
             <p className="text-xs text-slate-300 mt-0.5 max-w-3xl leading-relaxed">
-              Chemists place orders in SAP Ariba as usual. LabLink continuously tracks shipment progress, staging in Central Stores, and notifies you the instant your chemical arrives for collection.
+              Chemists place orders in SAP Ariba as usual. Morphisum continuously tracks shipment progress, staging in Central Stores, and notifies you the instant your chemical arrives for collection.
             </p>
           </div>
 

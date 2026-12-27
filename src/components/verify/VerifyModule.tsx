@@ -47,9 +47,9 @@ import {
   Sparkles,
 } from 'lucide-react';
 
-const LS_WATCHLIST = 'lablink_verify_watchlist_v1';
-const LS_CONSENT = 'lablink_verify_consent_v1';
-const LS_REQUESTS = 'lablink_verify_requests_v1';
+const LS_WATCHLIST = 'morphisum_verify_watchlist_v1';
+const LS_CONSENT = 'morphisum_verify_consent_v1';
+const LS_REQUESTS = 'morphisum_verify_requests_v1';
 
 function readJson<T>(key: string, fallback: T): T {
   try {
@@ -326,13 +326,13 @@ export const VerifyModule: React.FC = () => {
 
   return (
     <div className="min-h-full bg-slate-50 flex flex-col">
-      {/* LabLink Verify Sub-Navigation Bar */}
+      {/* Morphisum Verify Sub-Navigation Bar */}
       <div className="no-print bg-white border-b border-slate-200 px-4 sm:px-6 py-2.5 sticky top-0 z-20">
         <div className="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
           {/* Primary Verify Tabs */}
           <nav
             className="flex items-center gap-1 overflow-x-auto pb-0.5 sm:pb-0"
-            aria-label="LabLink Verify navigation"
+            aria-label="Morphisum Verify navigation"
           >
             <button
               onClick={() => setSubView('explorer')}

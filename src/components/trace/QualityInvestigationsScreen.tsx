@@ -193,7 +193,7 @@ export const QualityInvestigationsScreen: React.FC = () => {
           <div className="space-y-1.5 min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 border border-rose-400/30 text-[11px] font-bold uppercase tracking-wider">
-                LabLink Trace · Site Quality &amp; Ops
+                Morphisum Trace · Site Quality &amp; Ops
               </span>
               <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-mono">
                 Read-only visibility · Synthetic demo data

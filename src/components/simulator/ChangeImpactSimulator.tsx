@@ -691,7 +691,7 @@ export const ChangeImpactSimulator: React.FC = () => {
             </div>
 
             <div className="text-[11px] text-slate-500 italic border-t border-purple-200/60 pt-2">
-              <strong>GMP Notice:</strong> LabLink does not decide whether requalification is needed. This draft is provided solely for QA evaluation and must be confirmed via electronic signature.
+              <strong>GMP Notice:</strong> Morphisum does not decide whether requalification is needed. This draft is provided solely for QA evaluation and must be confirmed via electronic signature.
             </div>
           </div>
         )}
@@ -954,7 +954,7 @@ export const ChangeImpactSimulator: React.FC = () => {
             <div className="p-8 space-y-6 overflow-y-auto text-slate-900">
               <div className="border-b-2 border-slate-900 pb-4 flex justify-between items-start">
                 <div>
-                  <h1 className="text-lg font-bold tracking-tight">LABLINK GMP QUALITY ASSURANCE</h1>
+                  <h1 className="text-lg font-bold tracking-tight">MORPHISUM GMP QUALITY ASSURANCE</h1>
                   <h2 className="text-sm font-semibold text-slate-600 uppercase tracking-wider">
                     Change Impact Assessment & Reference Standard Disposition Report
                   </h2>
