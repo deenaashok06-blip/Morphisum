@@ -1,5 +1,5 @@
 // ============================================================================
-// ILLUSTRATIVE & UNVERIFIED SYNTHETIC DATASET — LABLINK VERIFY (BUYER EXPLORER)
+// ILLUSTRATIVE & UNVERIFIED SYNTHETIC DATASET — MORPHISUM VERIFY (BUYER EXPLORER)
 // All company names, licence codes, approval names, statuses, expiry dates,
 // inspection outcomes, CAPA metrics, deviation/OOS counts, delivery figures,
 // and capacity notes in this file are completely FICTIONAL, ILLUSTRATIVE, and

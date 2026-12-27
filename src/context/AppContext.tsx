@@ -123,7 +123,7 @@ interface AppContextType {
   toastMessage: string | null;
   showToast: (msg: string) => void;
 
-  // =================== LABLINK TRACE STATE & ACTIONS ===================
+  // =================== MORPHISUM TRACE STATE & ACTIONS ===================
   traceBatches: TraceBatchRecord[];
   traceSites: SiteInfo[];
   stabilityStudies: StabilityStudy[];
@@ -149,7 +149,7 @@ interface AppContextType {
   escalateStuckBatch: (batchId: string, actionNote: string) => void;
   updateBatchStatus: (batchId: string, newStatus: BatchStatus) => void;
 
-  // Quality & Investigations (inside LabLink Trace)
+  // Quality & Investigations (inside Morphisum Trace)
   oosInvestigations: OosInvestigation[];
   capaRecords: CapaRecord[];
   auditWalks: AuditWalkRecord[];
@@ -250,13 +250,13 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Navigation: Default to LabLink Trace module
+  // Navigation: Default to Morphisum Trace module
   const [currentModule, setCurrentModule] = useState<AppModule>('trace');
   const [currentScreen, setCurrentScreen] = useState<string>('trace_control_tower');
   const [currentRole, setCurrentRole] = useState<UserRole>('Lab Coordinator');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // =================== LABLINK TRACE STATE ===================
+  // =================== MORPHISUM TRACE STATE ===================
   const [traceBatches, setTraceBatches] = useState<TraceBatchRecord[]>(TRACE_BATCHES);
   const [traceSites] = useState<SiteInfo[]>(SITES_DATA);
   const [stabilityStudies] = useState<StabilityStudy[]>(STABILITY_STUDIES);
@@ -1301,7 +1301,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setCurrentRole,
         toastMessage,
         showToast,
-        // LabLink Trace
+        // Morphisum Trace
         traceBatches,
         traceSites,
         stabilityStudies,

@@ -3,7 +3,7 @@ import { AppProvider, useApp } from './context/AppContext';
 import { Header } from './components/layout/Header';
 import { Sidebar } from './components/layout/Sidebar';
 
-// LabLink Trace Screens
+// Morphisum Trace Screens
 import { TraceControlTower } from './components/trace/TraceControlTower';
 import { ProjectPipelineBoard } from './components/trace/ProjectPipelineBoard';
 import { BottlenecksScreen } from './components/trace/BottlenecksScreen';
@@ -14,7 +14,7 @@ import { QualityInvestigationsScreen } from './components/trace/QualityInvestiga
 import { WhereIsItSearchModal } from './components/trace/WhereIsItSearchModal';
 import { BatchDetailModal } from './components/trace/BatchDetailModal';
 
-// Inventory Module Screens
+// Morphisum Inventory Module Screens
 import { InventoryDashboard } from './components/inventory/InventoryDashboard';
 import { ElnSyncSimulator } from './components/inventory/ElnSyncSimulator';
 import { ExceptionsQueueScreen } from './components/inventory/ExceptionsQueueScreen';
@@ -24,20 +24,20 @@ import { InventoryAuditTrail } from './components/inventory/InventoryAuditTrail'
 import { ChemicalContainersScreen } from './components/inventory/ChemicalContainersScreen';
 import { ChemicalDetailModal } from './components/inventory/ChemicalDetailModal';
 
-// Order-to-Receipt Module Screens
+// Morphisum Order-to-Receipt Module Screens
 import { MyOrdersScreen } from './components/orders/MyOrdersScreen';
 import { GoodsReceiptScreen } from './components/orders/GoodsReceiptScreen';
 import { StoreOverviewScreen } from './components/orders/StoreOverviewScreen';
 import { HandoverPickupScreen } from './components/orders/HandoverPickupScreen';
 import { NotificationPreviewModal } from './components/orders/NotificationPreviewModal';
 
-// SOP Variation Module Screens
+// Morphisum SOP Variations Module Screens
 import { DashboardScreen } from './components/dashboard/DashboardScreen';
 import { StandardsRegisterScreen } from './components/standards/StandardsRegisterScreen';
 import { ChangeImpactSimulator } from './components/simulator/ChangeImpactSimulator';
 import { AuditTrailScreen } from './components/audit/AuditTrailScreen';
 
-// LabLink Verify Module (Buyer Explorer)
+// Morphisum Verify Module (Buyer Explorer)
 import { VerifyModule } from './components/verify/VerifyModule';
 
 // Common Global Modals
@@ -55,7 +55,7 @@ const AppContent: React.FC = () => {
         {currentModule !== 'verify' && <Sidebar />}
 
         <main className="flex-1 overflow-y-auto">
-          {/* LabLink Trace Module Screens */}
+          {/* Morphisum Trace Module Screens */}
           {currentModule === 'trace' && (
             <>
               {currentScreen === 'trace_control_tower' && <TraceControlTower />}
@@ -68,7 +68,7 @@ const AppContent: React.FC = () => {
             </>
           )}
 
-          {/* Inventory Module Screens */}
+          {/* Morphisum Inventory Module Screens */}
           {currentModule === 'inventory' && (
             <>
               {(currentScreen === 'inv_dashboard' || currentScreen === 'inv_chemical_detail') && <InventoryDashboard />}
@@ -85,7 +85,7 @@ const AppContent: React.FC = () => {
             </>
           )}
 
-          {/* SOP Change Impact Module Screens */}
+          {/* Morphisum SOP Variations Module Screens */}
           {currentModule === 'sop_impact' && (
             <>
               {currentScreen === 'dashboard' && <DashboardScreen />}
@@ -95,7 +95,7 @@ const AppContent: React.FC = () => {
             </>
           )}
 
-          {/* LabLink Verify Module (Buyer Explorer) */}
+          {/* Morphisum Verify Module (Buyer Explorer) */}
           {currentModule === 'verify' && <VerifyModule />}
         </main>
       </div>

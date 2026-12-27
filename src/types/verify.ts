@@ -1,4 +1,4 @@
-// Illustrative and unverified data types for LabLink Verify (Buyer Explorer).
+// Illustrative and unverified data types for Morphisum Verify (Buyer Explorer).
 // Stores compliance metadata and summaries only — never formulas, process details, or batch records.
 
 export type EvidenceLevel =

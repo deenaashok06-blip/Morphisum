@@ -58,7 +58,7 @@ export const Sidebar: React.FC = () => {
     oosInvestigations.filter((o) => o.status !== 'Closed').length +
     capaRecords.filter((c) => c.status !== 'Closed').length;
 
-  // LABLINK TRACE NAVIGATION
+  // MORPHISUM TRACE NAVIGATION
   const traceNavSections = [
     {
       section: 'Lifecycle Visibility',
@@ -126,7 +126,7 @@ export const Sidebar: React.FC = () => {
     },
   ];
 
-  // INVENTORY NAVIGATION
+  // MORPHISUM INVENTORY NAVIGATION
   const inventoryNavItems = [
     {
       section: 'Chemical Inventory & ELN',
@@ -222,7 +222,7 @@ export const Sidebar: React.FC = () => {
     },
   ];
 
-  // SOP CHANGE IMPACT NAVIGATION
+  // MORPHISUM SOP VARIATIONS NAVIGATION
   const sopNavSections = [
     {
       section: 'SOP Change Impact Layer',
@@ -276,7 +276,7 @@ export const Sidebar: React.FC = () => {
               ? 'Morphisum Trace'
               : currentModule === 'inventory'
               ? 'Morphisum Inventory'
-              : 'SOP Change Impact'}
+              : 'Morphisum SOP Variations'}
           </span>
           <span className="text-[11px] font-mono font-medium text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded shrink-0">
             {currentModule === 'trace' ? 'v3.0' : currentModule === 'inventory' ? 'v2.4' : 'v1.0'}
@@ -364,9 +364,9 @@ export const Sidebar: React.FC = () => {
           <span>
             Switch to{' '}
             {currentModule === 'trace'
-              ? 'Inventory (Ariba)'
+              ? 'Morphisum Inventory'
               : currentModule === 'inventory'
-              ? 'SOP Variations'
+              ? 'Morphisum SOP Variations'
               : 'Morphisum Trace'}
           </span>
         </button>
