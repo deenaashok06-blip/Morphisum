@@ -1,11 +1,101 @@
-<div align="center">
+# LabLink
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+An end-to-end prototype mapping a pharmaceutical division—from R&D bench synthesis and chemical stores through commercial manufacturing, quality investigations, SOP change impact, and buyer-facing supplier verification.
 
-  <h1>Built with AI Studio</h2>
+## Why this exists
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+LabLink grew out of problems faced as scientists working in the pharma industry: batches waiting on release with no clear owner, lab inventory drifting from notebook records, SOP or method revisions rippling into reference standards without clear visibility, corrective actions closed on paper that kept recurring, and buyers with no straightforward way to inspect how manufacturers handle problems. This prototype maps how those connected functions share operational and compliance metadata in one place. All data is synthetic; no information from any employer is used.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## What is mapped across the division
 
-</div>
+### 1. LabLink Trace (R&D to market lifecycle & quality)
+- **9-stage pipeline across 5 synthetic sites**: Connects `Wet Lab`, `Kilo Lab`, `Pilot Plant`, `Tech Transfer`, `Commercial API`, `Formulation`, `Packaging`, `Serialization`, and `Distribution` across R&D, pilot, API, drug product, and 3PL logistics facilities (down to buildings, floors, rooms, stability chambers, and retain vaults).
+- **Control Tower, Pipeline Board & Stage View**: Tracks batch status, hold-time limits, OEB containment ratings, and project progress.
+- **Bottlenecks & "Where Is It" search**: Surfaces stuck batches, owners, and escalation notes; includes a natural-language search endpoint with keyword fallback.
+- **Quality & Investigations hub**: Tracks site-based OOS investigations, CAPA records, Gemba and internal audit walks, interactive 6M Fishbone diagrams, and 5-Why chains.
+- **Trace Audit Trail**: Logs lifecycle actions and review decisions.
+
+### 2. LabLink Inventory & Order-to-Receipt (lab stores & procurement)
+- **Central store & container registry**: Tracks chemicals, solvents, reagents, and reference standards with storage conditions and hazard classifications.
+- **Order-to-receipt workflow**: Covers `My Orders`, `Goods Receipt`, `Store Overview`, `Handover & Pickup`, and draft pickup notifications based on hazard class and cold-chain rules.
+- **ELN sync simulator & Exceptions Queue**: Parses free-text lab notebook entries into structured deductions and routes ambiguous items for review.
+- **Cycle Count, Scientist View & Audit Trail**: Supports reconciliation checks, scientist lookups, and transaction history.
+
+### 3. LabLink SOP Variations (change impact)
+- **Standards Register & Dashboard**: Catalogs primary, working, secondary, and impurity reference standards linked to SOPs and analytical methods.
+- **Change Impact Simulator**: Traces method or SOP revisions to affected standards and commercial batches in scope, with AI-drafted QA risk summaries (plus fallback).
+- **Decision Audit Trail**: Records QA disposition choices.
+
+### 4. LabLink Verify (buyer-facing supplier explorer)
+- **Buyer explorer & India map**: Search, filter, sort by individual metrics (no composite score), and toggle card grid or SVG map across 12 fictional Indian API, formulation, and vaccine/injectable sites.
+- **Supplier profile (8 sections)**: Mandatory always-visible header disclosures (open major findings, expired approvals, last inspection outcome), read-only Trace data lineage, approvals timeline, 3-year inspection history, CAPA days-to-close chart, 36-month deviation/OOS trend, quarterly release/delivery charts, evidence & verification panel (auditors, ref IDs, fixed flat fees), and capabilities summary.
+- **Compare view**: Side-by-side comparison for up to 3 suppliers with a highlighted approvals matrix, overlaid trends, and print export.
+- **Verification log**: Browser SHA-256 hash-chained log (`prevHash` to `hash`) with a live integrity check.
+- **Plant view & Consent Center**: Shows what buyers see, lets sites set non-mandatory sections to `Summary only`, `Summary + metrics`, or `Hidden`, and keeps a buyer access log.
+- **Watchlist & requests**: Tracks expiring/expired approvals, open major findings, overdue CAPAs, and submitted access, audit-slot, or quote requests.
+- **Guarded buyer assistant**: Answers from a JSON snapshot via `/api/gemini/verify-assistant`, cites record IDs and evidence levels, replies `"Not found in verified records"` when data is absent, labels AI output `"AI draft, requires human review"`, refuses approve/reject recommendations, and falls back to keyword matching.
+- **Guided demo**: Six-step walkthrough from Hyderabad API search through expiring filters, profile inspection, comparison, and watchlist alerts.
+
+## Screenshots
+
+- **Trace Control Tower & Quality Hub**: `<!-- placeholder: docs/screenshots/trace-hub.png -->`
+- **Inventory & Order-to-Receipt**: `<!-- placeholder: docs/screenshots/inventory.png -->`
+- **SOP Change Impact Simulator**: `<!-- placeholder: docs/screenshots/sop-impact.png -->`
+- **Verify Explorer, Profile & Compare**: `<!-- placeholder: docs/screenshots/verify-explorer.png -->`
+
+## Key design decisions and trade-offs
+
+- **One connected layer, read-only boundaries**: Verify imports `TRACE_BATCHES`, `INITIAL_OOS_INVESTIGATIONS`, and `INITIAL_CAPA_RECORDS` read-only without changing Trace files. *Trade-off*: aggregate snapshots instead of live bi-directional sync. *Why*: buyer views should not modify validated plant systems.
+- **Evidence levels instead of one score**: Items carry `self-declared`, `system-generated`, or `third-party-verified` labels with no overall ranking. *Trade-off*: no single score to sort by. *Why*: a composite number hides what was independently checked.
+- **Mandatory disclosures with a consent center**: Headline risk fields stay locked visible while other sections follow site consent. *Trade-off*: suppliers cannot hide headline status. *Why*: prevents selective omission.
+- **Metadata only in Verify**: No formulas, process details, or batch records are exposed to buyers. *Trade-off*: technical review still requires direct audits. *Why*: protects supplier IP.
+- **Server-side Gemini API key**: All AI routes run through Express using `process.env.GEMINI_API_KEY` with deterministic fallbacks when absent. *Trade-off*: requires Node/Express instead of static hosting alone. *Why*: keeps secrets out of browser bundles.
+
+## Limitations (what this prototype does not prove)
+
+- All sites, batches, standards, orders, inspections, auditors, fees, and buyer records are synthetic and fictional.
+- Regulatory labels, citations, and approval names are illustrative and have not been validated against current regulations.
+- There is no database or live integration with real LIMS, ELN, QMS, MES, or ERP systems.
+- The SHA-256 verification log runs in the browser, so it is tamper-evident by design only; real integrity requires server-side storage or external anchoring.
+- The AI endpoints and buyer assistant have not been formally evaluated for accuracy.
+- No customer validation yet. A Verify profile does not replace a buyer's own qualification or audit and is not a regulatory approval.
+
+## Tech stack and architecture
+
+- **Frontend**: React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide React icons, Recharts 3.
+- **Server**: Express 4 (`server.ts`, port `3000`) serving Vite middleware in development and `dist/` in production.
+- **Server API routes (`@google/genai`)**:
+  - `POST /api/gemini/verify-assistant` — Interactions API (`ai.interactions.create`, `gemini-helium`, `store: false`, JSON schema).
+  - Plant-side routes: `/api/gemini/risk-summary`, `/api/gemini/parse-eln`, `/api/gemini/draft-notification`, `/api/gemini/trace-search`, `/api/gemini/trace-bottlenecks` (`ai.models.generateContent`, `gemini-3.8-flash`).
+- **Hashing**: Browser Web Crypto API (`crypto.subtle.digest('SHA-256', ...)`) in `src/data/verifyTrustData.ts` with a non-WebCrypto fallback.
+- **Storage**: Bundled synthetic datasets in `src/data/*.ts`; React state manages session changes. Only Verify watchlist IDs, consent settings, and buyer requests persist in `localStorage`.
+
+## Setup
+
+```bash
+npm install
+cp .env.example .env
+# Optional: set GEMINI_API_KEY in .env (leave blank to use built-in fallbacks)
+npm run dev
+```
+
+Open `http://localhost:3000`. Other scripts: `npm run build` (Vite production build) and `npm run lint` (`tsc --noEmit`).
+
+`.env.example`:
+
+```bash
+GEMINI_API_KEY=
+APP_URL=
+```
+
+Never commit `.env` or any real API key (`.gitignore` excludes `.env*` except `.env.example`).
+
+## Next steps
+
+- Validate workflows, mandatory disclosures, and consent controls with QA, QC, lab operations, and procurement teams.
+- Evaluate accuracy, citation grounding, and refusal behavior on the buyer assistant and plant-side parsers.
+- Replace browser-only storage and synthetic datasets with authenticated server-side persistence and anchored verification logs.
+
+## Notice
+
+This project is an independent prototype and is not affiliated with any employer, manufacturer, or regulatory authority.

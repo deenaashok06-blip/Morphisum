@@ -1,0 +1,6 @@
+{
+  "name": "LabLink - GMP Insight & Change Impact Layer",
+  "description": "Read-only integration and insight layer for GMP pharma labs linking Biovia ELN, LIMS, and Veeva Vault QMS data, with instant change impact simulation, dependency graphing, and QA decision audit trails.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
