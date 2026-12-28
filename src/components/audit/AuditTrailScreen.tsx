@@ -38,35 +38,35 @@ export const AuditTrailScreen: React.FC = () => {
     switch (action) {
       case 'QA_DECISION_RECORDED':
         return (
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-            <FileCheck className="w-3 h-3 text-emerald-600" />
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
+            <FileCheck className="w-3.5 h-3.5 text-emerald-600" />
             Decision Recorded
           </span>
         );
       case 'SIMULATION_RUN':
         return (
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-800 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
-            <Zap className="w-3 h-3 text-blue-600" />
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0b7a72]">
+            <Zap className="w-3.5 h-3.5 text-[#0e8f86]" />
             Simulation Run
           </span>
         );
       case 'VIEW':
         return (
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded">
-            <Eye className="w-3 h-3 text-slate-500" />
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600">
+            <Eye className="w-3.5 h-3.5 text-slate-400" />
             View
           </span>
         );
       case 'INVENTORY_DEDUCTED':
         return (
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-purple-800 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
-            <Boxes className="w-3 h-3 text-purple-600" />
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0b2545]">
+            <Boxes className="w-3.5 h-3.5 text-[#0b7a72]" />
             Stock Deducted
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600">
             {action}
           </span>
         );
@@ -88,12 +88,12 @@ export const AuditTrailScreen: React.FC = () => {
       {/* Header and Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span className="text-xs font-mono font-semibold text-emerald-700">21 CFR PART 11 COMPLIANT</span>
+          <div className="flex items-center gap-1.5 mb-1">
+            <ShieldCheck className="w-4 h-4 text-[#0b7a72]" />
+            <span className="text-[11px] font-mono font-semibold text-[#0b7a72] tracking-wider">21 CFR PART 11 COMPLIANT</span>
           </div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-            <History className="w-6 h-6 text-blue-600" />
+          <h1 className="text-xl font-bold text-[#0b2545] flex items-center gap-2.5 tracking-tight">
+            <History className="w-5 h-5 text-[#0b7a72]" />
             <span>Chronological Audit Trail & Lineage</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -103,9 +103,9 @@ export const AuditTrailScreen: React.FC = () => {
 
         <button
           onClick={handleExportJson}
-          className="px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+          className="px-3.5 py-1.5 text-xs font-semibold text-[#0b2545] bg-white border border-slate-200 hover:bg-[#f6f9f9] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer self-start sm:self-auto whitespace-nowrap shrink-0"
         >
-          <Download className="w-4 h-4 text-slate-500" />
+          <Download className="w-4 h-4 text-[#0b7a72]" />
           <span>Export Audit Log (JSON)</span>
         </button>
       </div>
@@ -121,7 +121,7 @@ export const AuditTrailScreen: React.FC = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search user, action, ID, or details..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
+              className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0b7a72] focus:bg-white"
             />
           </div>
 
@@ -130,7 +130,7 @@ export const AuditTrailScreen: React.FC = () => {
             <select
               value={selectedAction}
               onChange={(e) => setSelectedAction(e.target.value)}
-              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white cursor-pointer"
+              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0b7a72] focus:bg-white cursor-pointer"
             >
               <option value="all">All Action Types</option>
               <option value="QA_DECISION_RECORDED">QA Decisions & e-Signatures</option>
@@ -145,7 +145,7 @@ export const AuditTrailScreen: React.FC = () => {
             <select
               value={selectedSystem}
               onChange={(e) => setSelectedSystem(e.target.value)}
-              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white cursor-pointer"
+              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0b7a72] focus:bg-white cursor-pointer"
             >
               <option value="all">All Source Systems (ELN / LIMS / QMS)</option>
               <option value="QMS">Veeva Vault QMS</option>
@@ -174,21 +174,21 @@ export const AuditTrailScreen: React.FC = () => {
             </thead>
             <tbody className="divide-y divide-slate-100 font-normal">
               {filteredLog.map((entry) => (
-                <tr key={entry.id} className="hover:bg-slate-50/80 transition-colors">
-                  <td className="py-3 px-4 font-mono font-bold text-slate-700 whitespace-nowrap">
+                <tr key={entry.id} className="hover:bg-[#f6f9f9] transition-colors">
+                  <td className="py-3 px-4 font-mono font-bold text-slate-700 whitespace-nowrap tabular-nums">
                     {entry.id}
                   </td>
-                  <td className="py-3 px-4 font-mono text-slate-600 whitespace-nowrap">
+                  <td className="py-3 px-4 font-mono text-slate-600 whitespace-nowrap tabular-nums">
                     {entry.timestamp}
                   </td>
                   <td className="py-3 px-4 whitespace-nowrap">
-                    <span className="font-semibold text-slate-900 block">{entry.user}</span>
+                    <span className="font-semibold text-[#0b2545] block">{entry.user}</span>
                     <span className="text-[11px] text-slate-500">{entry.userRole}</span>
                   </td>
                   <td className="py-3 px-4 whitespace-nowrap">
                     {getActionBadge(entry.action)}
                   </td>
-                  <td className="py-3 px-4 font-mono font-semibold text-blue-700 whitespace-nowrap">
+                  <td className="py-3 px-4 font-mono font-semibold text-[#0b7a72] whitespace-nowrap">
                     <button
                       onClick={() =>
                         openLineageModal({

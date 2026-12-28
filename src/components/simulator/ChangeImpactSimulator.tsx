@@ -265,8 +265,8 @@ export const ChangeImpactSimulator: React.FC = () => {
         );
       case 'Low':
         return (
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
-            <Info className="w-3.5 h-3.5 text-blue-600" />
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0b7a72]">
+            <Info className="w-3.5 h-3.5 text-[#0e8f86]" />
             Low Risk
           </span>
         );
@@ -278,14 +278,15 @@ export const ChangeImpactSimulator: React.FC = () => {
       {/* Top Header & SOP Selector */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200">
-              HERO SCENARIO
+          <div className="flex items-center gap-2 mb-1 text-xs font-mono">
+            <span className="font-semibold text-[#0b7a72] uppercase tracking-wider">
+              Hero Scenario
             </span>
-            <span className="text-xs text-slate-500 font-mono">QMS Change Event CR-2026-0891</span>
+            <span className="text-slate-300">·</span>
+            <span className="text-slate-500">QMS Change Event CR-2026-0891</span>
           </div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-            <Zap className="w-6 h-6 text-blue-600 fill-blue-600" />
+          <h1 className="text-xl font-bold text-[#0b2545] flex items-center gap-2.5 tracking-tight">
+            <Zap className="w-5 h-5 text-[#0b7a72]" />
             <span>Change Impact Simulator</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -323,36 +324,36 @@ export const ChangeImpactSimulator: React.FC = () => {
       {/* Concise Description of What Changed */}
       <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <h2 className="text-sm font-bold text-slate-900">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h2 className="text-sm font-bold text-[#0b2545]">
               {activeSop.code}: {activeSop.title}
             </h2>
-            <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">
+            <span className="text-xs font-mono font-semibold text-[#0b7a72]">
               {activeSop.previousVersion} → {activeSop.newVersion}
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+          <div className="flex items-center gap-2.5">
+            <span className="text-xs font-medium text-slate-600">
               {activeSop.changeType}
             </span>
             <SourceBadge system={activeSop.sourceSystem} recordId={activeSop.sourceRecordId} lastSynced={activeSop.lastSynced} compact />
           </div>
         </div>
 
-        <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-sans">
-          <strong>Change Description:</strong> {activeSop.description}
+        <div className="p-3.5 bg-[#f6f9f9] rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-sans">
+          <strong className="text-[#0b2545]">Change Description:</strong> {activeSop.description}
         </div>
       </div>
 
-      {/* 3 Summary KPI Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {/* Hairline-divided Summary KPI Strip */}
+      <div className="bg-white rounded-xl border border-slate-200 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 overflow-hidden">
         {/* Scanned */}
-        <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs">
+        <div className="p-5">
           <span className="text-xs font-medium text-slate-500 uppercase tracking-wider block mb-1">
             Total Standards Scanned
           </span>
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-bold font-mono tabular-nums text-slate-900">14</span>
+            <span className="text-3xl font-bold font-mono tabular-nums text-[#0b2545]">14</span>
             <span className="text-xs text-slate-500">across 3 API products</span>
           </div>
           <p className="text-xs text-slate-500 mt-2">
@@ -361,7 +362,7 @@ export const ChangeImpactSimulator: React.FC = () => {
         </div>
 
         {/* Affected */}
-        <div className="p-5 bg-white rounded-xl border border-rose-200 shadow-2xs bg-rose-50/20">
+        <div className="p-5 bg-rose-50/25">
           <span className="text-xs font-medium text-rose-700 uppercase tracking-wider block mb-1">
             Potentially Affected
           </span>
@@ -369,18 +370,18 @@ export const ChangeImpactSimulator: React.FC = () => {
             <span className="text-3xl font-bold font-mono tabular-nums text-rose-600">5</span>
             <span className="text-xs text-rose-700 font-medium">standards flagged</span>
           </div>
-          <p className="text-xs text-rose-600/80 mt-2">
+          <p className="text-xs text-rose-700/80 mt-2">
             2 High Risk · 2 Medium Risk · 1 Low Risk requiring QA documented decision
           </p>
         </div>
 
         {/* Batches */}
-        <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs">
+        <div className="p-5">
           <span className="text-xs font-medium text-slate-500 uppercase tracking-wider block mb-1">
             Batches in Scope
           </span>
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-bold font-mono tabular-nums text-blue-700">7</span>
+            <span className="text-3xl font-bold font-mono tabular-nums text-[#0b7a72]">7</span>
             <span className="text-xs text-slate-500">commercial batches</span>
           </div>
           <p className="text-xs text-slate-500 mt-2">
@@ -393,8 +394,8 @@ export const ChangeImpactSimulator: React.FC = () => {
       <div className="bg-white rounded-xl border border-slate-200 shadow-2xs p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <Layers className="w-4 h-4 text-blue-600" />
+            <h3 className="text-sm font-bold text-[#0b2545] flex items-center gap-2">
+              <Layers className="w-4 h-4 text-[#0b7a72]" />
               <span>Visual Dependency Graph</span>
             </h3>
             <p className="text-xs text-slate-500">
@@ -409,7 +410,7 @@ export const ChangeImpactSimulator: React.FC = () => {
               <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Medium Risk
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block"></span> Low Risk
+              <span className="w-2.5 h-2.5 rounded-full bg-[#0e8f86] inline-block"></span> Low Risk
             </span>
           </div>
         </div>
@@ -423,7 +424,7 @@ export const ChangeImpactSimulator: React.FC = () => {
           >
             <defs>
               <linearGradient id="activeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#2563EB" stopOpacity="0.8" />
+                <stop offset="0%" stopColor="#0e8f86" stopOpacity="0.8" />
                 <stop offset="100%" stopColor="#E11D48" stopOpacity="0.8" />
               </linearGradient>
             </defs>
@@ -462,7 +463,7 @@ export const ChangeImpactSimulator: React.FC = () => {
             <path
               d="M 210 210 C 280 210, 280 370, 360 370"
               fill="none"
-              stroke={hoveredNode === 'RS-0008' || hoveredNode === 'SOP' ? '#3B82F6' : '#CBD5E1'}
+              stroke={hoveredNode === 'RS-0008' || hoveredNode === 'SOP' ? '#0e8f86' : '#CBD5E1'}
               strokeWidth={hoveredNode === 'RS-0008' ? '3' : '1.5'}
             />
 
@@ -525,13 +526,13 @@ export const ChangeImpactSimulator: React.FC = () => {
             <path
               d="M 560 370 C 640 370, 640 290, 720 290"
               fill="none"
-              stroke={hoveredNode === 'RS-0008' || hoveredNode === 'BAT-MET-24-004' ? '#3B82F6' : '#E2E8F0'}
+              stroke={hoveredNode === 'RS-0008' || hoveredNode === 'BAT-MET-24-004' ? '#0e8f86' : '#E2E8F0'}
               strokeWidth={hoveredNode === 'RS-0008' ? '2.5' : '1'}
             />
             <path
               d="M 560 370 C 640 370, 640 340, 720 340"
               fill="none"
-              stroke={hoveredNode === 'RS-0008' || hoveredNode === 'BAT-MET-24-007' ? '#3B82F6' : '#E2E8F0'}
+              stroke={hoveredNode === 'RS-0008' || hoveredNode === 'BAT-MET-24-007' ? '#0e8f86' : '#E2E8F0'}
               strokeWidth={hoveredNode === 'RS-0008' ? '2.5' : '1'}
             />
 
@@ -546,17 +547,17 @@ export const ChangeImpactSimulator: React.FC = () => {
                 width="190"
                 height="70"
                 rx="8"
-                fill="#1E293B"
-                stroke="#3B82F6"
+                fill="#0b2545"
+                stroke="#0e8f86"
                 strokeWidth="2"
               />
-              <text x="15" y="25" fill="#93C5FD" fontSize="11" fontFamily="monospace" fontWeight="bold">
+              <text x="15" y="25" fill="#bfe6e2" fontSize="11" fontFamily="monospace" fontWeight="bold">
                 QMS CHANGE EVENT
               </text>
               <text x="15" y="44" fill="#FFFFFF" fontSize="13" fontFamily="sans-serif" fontWeight="bold">
                 SOP-QC-014 v4
               </text>
-              <text x="15" y="58" fill="#94A3B8" fontSize="10" fontFamily="sans-serif">
+              <text x="15" y="58" fill="#cbd5e1" fontSize="10" fontFamily="sans-serif">
                 Mobile Phase Buffer pH 4.2
               </text>
             </g>
@@ -566,9 +567,9 @@ export const ChangeImpactSimulator: React.FC = () => {
               const yPos = 20 + i * 80;
               const isHovered = hoveredNode === std.id;
               const strokeColor =
-                std.riskTier === 'High' ? '#E11D48' : std.riskTier === 'Medium' ? '#F59E0B' : '#3B82F6';
+                std.riskTier === 'High' ? '#E11D48' : std.riskTier === 'Medium' ? '#F59E0B' : '#0e8f86';
               const bgColor =
-                std.riskTier === 'High' ? '#FFF1F2' : std.riskTier === 'Medium' ? '#FFFBEB' : '#EFF6FF';
+                std.riskTier === 'High' ? '#FFF1F2' : std.riskTier === 'Medium' ? '#FFFBEB' : '#f0f8f7';
 
               return (
                 <g
@@ -605,7 +606,7 @@ export const ChangeImpactSimulator: React.FC = () => {
               { id: 'BAT-ATV-24-006', y: 65, status: 'Released', color: '#059669' },
               { id: 'BAT-ATV-24-008', y: 115, status: 'Released', color: '#059669' },
               { id: 'BAT-ATV-24-009', y: 165, status: 'On QA Hold', color: '#D97706' },
-              { id: 'BAT-ATV-24-010', y: 215, status: 'In Testing', color: '#7C3AED' },
+              { id: 'BAT-ATV-24-010', y: 215, status: 'In Testing', color: '#0b7a72' },
               { id: 'BAT-MET-24-004', y: 265, status: 'Released', color: '#059669' },
               { id: 'BAT-MET-24-007', y: 315, status: 'Released', color: '#059669' },
             ].map((batch) => {
@@ -640,12 +641,12 @@ export const ChangeImpactSimulator: React.FC = () => {
       </div>
 
       {/* AI Draft Risk Summary Section */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-2xs p-6 space-y-4">
+      <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-purple-600" />
-              <h3 className="text-sm font-bold text-slate-900">AI Risk Analysis Assistant (Gemini)</h3>
+              <Sparkles className="w-4 h-4 text-[#0b7a72]" />
+              <h3 className="text-sm font-bold text-[#0b2545]">AI Risk Analysis Assistant (Gemini)</h3>
             </div>
             <p className="text-xs text-slate-500">
               Generates an objective, plain-language risk assessment draft based solely on on-screen analytical parameters.
@@ -655,7 +656,7 @@ export const ChangeImpactSimulator: React.FC = () => {
           <button
             onClick={handleGenerateAiSummary}
             disabled={isGeneratingAi}
-            className="px-4 py-2 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-700 disabled:bg-purple-300 rounded-lg shadow-xs transition-colors flex items-center gap-2 shrink-0 cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold text-white bg-[#0b7a72] hover:bg-[#09645e] disabled:bg-slate-300 rounded-lg transition-colors flex items-center gap-2 shrink-0 cursor-pointer whitespace-nowrap"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>{isGeneratingAi ? 'Drafting Analysis...' : 'Draft Risk Summary'}</span>
@@ -669,17 +670,17 @@ export const ChangeImpactSimulator: React.FC = () => {
         )}
 
         {aiSummary && (
-          <div className="p-4 bg-purple-50/50 rounded-xl border border-purple-200/80 space-y-3 animate-in fade-in duration-200">
+          <div className="p-4 bg-[#f0f8f7] rounded-xl border border-[#bfe6e2] space-y-3 animate-in fade-in duration-200">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">
-                AI-generated draft – requires QA review
+              <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#0b7a72]">
+                AI-generated draft · requires QA review
               </span>
               <button
                 onClick={() => {
                   navigator.clipboard.writeText(aiSummary);
                   showToast('AI draft copied to clipboard');
                 }}
-                className="text-xs text-purple-700 hover:text-purple-900 flex items-center gap-1 font-medium cursor-pointer"
+                className="text-xs text-[#0b7a72] hover:text-[#0b2545] flex items-center gap-1 font-semibold cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>Copy Draft</span>
@@ -690,7 +691,7 @@ export const ChangeImpactSimulator: React.FC = () => {
               {aiSummary}
             </div>
 
-            <div className="text-[11px] text-slate-500 italic border-t border-purple-200/60 pt-2">
+            <div className="text-[11px] text-slate-500 italic border-t border-[#bfe6e2] pt-2">
               <strong>GMP Notice:</strong> Morphisum does not decide whether requalification is needed. This draft is provided solely for QA evaluation and must be confirmed via electronic signature.
             </div>
           </div>
@@ -736,8 +737,8 @@ export const ChangeImpactSimulator: React.FC = () => {
                 {/* Standard Header */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono font-bold text-sm text-blue-700">{std.id}</span>
-                    <span className="text-sm font-bold text-slate-900">{std.name}</span>
+                    <span className="font-mono font-bold text-sm text-[#0b7a72]">{std.id}</span>
+                    <span className="text-sm font-bold text-[#0b2545]">{std.name}</span>
                     <span className="text-xs text-slate-500 font-mono">Lot: {std.lot}</span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -787,10 +788,10 @@ export const ChangeImpactSimulator: React.FC = () => {
                                   [std.id]: opt,
                                 }))
                               }
-                              className={`px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
+                              className={`px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
                                 currentDecision === opt
-                                  ? 'bg-blue-600 text-white font-semibold shadow-2xs'
-                                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+                                  ? 'bg-[#0b2545] text-white font-semibold'
+                                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-[#f6f9f9]'
                               }`}
                             >
                               {opt}
@@ -842,20 +843,20 @@ export const ChangeImpactSimulator: React.FC = () => {
                           }))
                         }
                         placeholder="Document the scientific and risk-based rationale for this standard disposition..."
-                        className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
                       />
                     </div>
 
                     {/* e-Signature Button */}
                     <div className="flex items-center justify-between pt-2">
                       <span className="text-[11px] text-slate-500 flex items-center gap-1">
-                        <Info className="w-3.5 h-3.5 text-blue-500" />
+                        <Info className="w-3.5 h-3.5 text-[#0b7a72]" />
                         Signature records legal intent and timestamps decision into GMP Audit Trail.
                       </span>
 
                       <button
                         onClick={() => handleOpenSignature(std)}
-                        className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2 text-xs font-semibold text-white bg-[#0b7a72] hover:bg-[#09645e] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                       >
                         <FileCheck className="w-4 h-4" />
                         <span>Sign & Record Decision</span>
@@ -886,12 +887,12 @@ export const ChangeImpactSimulator: React.FC = () => {
               <div className="flex items-center justify-between">
                 <span className="font-mono font-bold text-slate-900">{b.batchNumber}</span>
                 <span
-                  className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+                  className={`text-[11px] font-semibold ${
                     b.releaseStatus === 'Released'
-                      ? 'bg-emerald-100 text-emerald-800'
+                      ? 'text-emerald-700'
                       : b.releaseStatus === 'On QA Hold'
-                      ? 'bg-amber-100 text-amber-800'
-                      : 'bg-purple-100 text-purple-800'
+                      ? 'text-amber-700'
+                      : 'text-[#0b7a72]'
                   }`}
                 >
                   {b.releaseStatus}
@@ -923,27 +924,27 @@ export const ChangeImpactSimulator: React.FC = () => {
 
       {/* Printable Report Modal */}
       {showReportModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b2545]/55 backdrop-blur-xs">
           <div className="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-4xl overflow-hidden max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-150">
             {/* Modal Actions Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50 shrink-0 no-print">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-[#f6f9f9] shrink-0 no-print">
               <div className="flex items-center gap-2">
-                <Printer className="w-5 h-5 text-blue-600" />
-                <h3 className="text-sm font-bold text-slate-900">
+                <Printer className="w-5 h-5 text-[#0b7a72]" />
+                <h3 className="text-sm font-bold text-[#0b2545]">
                   QA Change Impact Assessment Report (Formal Summary)
                 </h3>
               </div>
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => window.print()}
-                  className="px-3.5 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#0b7a72] hover:bg-[#09645e] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print / Save PDF</span>
                 </button>
                 <button
                   onClick={() => setShowReportModal(false)}
-                  className="px-3.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg transition-colors cursor-pointer"
+                  className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#0b2545] hover:bg-[#13355f] rounded-lg transition-colors cursor-pointer"
                 >
                   Close
                 </button>

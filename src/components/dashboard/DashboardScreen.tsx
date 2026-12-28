@@ -66,11 +66,11 @@ export const DashboardScreen: React.FC = () => {
   };
 
   return (
-    <div className="p-8 space-y-8 max-w-7xl mx-auto">
-      {/* Role-tailored Context Banner */}
-      <div className="p-4 rounded-xl border border-blue-200/80 bg-blue-50/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-blue-600 text-white shadow-xs">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1360px] mx-auto">
+      {/* Role-tailored Anchor Band */}
+      <div className="px-6 py-5 sm:px-8 sm:py-6 rounded-2xl bg-[#0b2545] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3.5 min-w-0">
+          <div className="p-2.5 rounded-lg bg-white/10 text-[#bfe6e2] shrink-0 mt-0.5">
             {currentRole === 'QA' ? (
               <ShieldAlert className="w-5 h-5" />
             ) : currentRole === 'Scientist' ? (
@@ -81,169 +81,174 @@ export const DashboardScreen: React.FC = () => {
               <FileText className="w-5 h-5" />
             )}
           </div>
-          <div>
-            <h2 className="text-sm font-bold text-slate-900">
+          <div className="min-w-0 space-y-1">
+            <div className="text-xs text-[#bfe6e2]">
+              Morphisum SOP Variations · {currentRole}
+            </div>
+            <h1 className="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white">
               {currentRole === 'QA'
-                ? 'QA Operations Console · Change Impact Active'
+                ? 'Change Impact Console'
                 : currentRole === 'Scientist'
-                ? 'Analytical Chemist Console · Calibration & Standard Health'
+                ? 'Calibration & Standard Health'
                 : currentRole === 'Lab Coordinator'
-                ? 'Lab Coordinator Console · Stock Balances & ELN Parser'
-                : 'GMP Auditor Console · Cross-System Lineage & 21 CFR Part 11'}
-            </h2>
-            <p className="text-xs text-slate-600">
-              {currentRole === 'QA'
-                ? 'Recent QMS method revisions require standard disposition review before upcoming commercial batch releases.'
-                : currentRole === 'Scientist'
-                ? 'Two reference standards require annual suitability retesting before next month.'
-                : currentRole === 'Lab Coordinator'
-                ? 'Acetonitrile LC-MS stock is below minimum operating threshold; 1 ELN extraction pending review.'
-                : '100% cryptographic checksum alignment across Biovia ELN, LabWare LIMS, and Veeva Vault records.'}
+                ? 'Change Control & Standards Impact'
+                : 'Cross-System Lineage & Audit'}
+            </h1>
+            <p className="text-xs sm:text-sm text-[#d9e5f0] max-w-3xl leading-relaxed">
+              Morphisum SOP Variations (change control, standards impact): maps primary, working, secondary and impurity reference standards to analytical methods and SOPs, and simulates change impact before approval to show which standards and commercial batches fall in scope, backed by a QA decision audit trail.
             </p>
           </div>
         </div>
 
         {currentRole === 'QA' && (
           <button
+            type="button"
             onClick={() => handleSimulate('SOP-REC-01')}
-            className="px-3.5 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold text-white bg-[#0b7a72] hover:bg-[#0e8f86] rounded-lg transition-colors flex items-center gap-2 shrink-0 cursor-pointer whitespace-nowrap"
           >
-            <Zap className="w-3.5 h-3.5 fill-white" />
-            <span>Open SOP-QC-014 Impact</span>
+            <Zap className="w-3.5 h-3.5" />
+            <span>Open SOP-QC-014 impact</span>
           </button>
         )}
       </div>
 
-      {/* KPI Cards: Standards by Status */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Qualified */}
-        <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">Qualified Standards</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+      {/* Unified Hairline-Divided KPI Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 border-b border-slate-200/80 pb-6 gap-y-5 lg:gap-y-0 lg:divide-x lg:divide-slate-200/80">
+        <div className="lg:pr-6 flex items-start gap-3">
+          <span className="p-2 rounded-lg bg-[#eaf4f3] text-[#0b7a72] shrink-0 mt-0.5">
+            <CheckCircle2 className="w-4 h-4" />
+          </span>
+          <div className="min-w-0">
+            <div className="text-xs text-slate-500">Qualified standards</div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl font-bold font-mono tabular-nums text-[#0b2545]">{qualifiedCount}</span>
+              <span className="text-xs text-slate-500 font-mono">/ 14</span>
+            </div>
+            <p className="text-[11px] text-slate-500">Validated in LIMS for release</p>
           </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-bold font-mono tabular-nums text-slate-900">{qualifiedCount}</span>
-            <span className="text-xs text-slate-500">/ 14 in register</span>
-          </div>
-          <p className="text-xs text-slate-500 mt-2">Active in LIMS & validated for batch release testing</p>
         </div>
 
-        {/* Retest Due */}
-        <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">Retest Due</span>
-            <Clock className="w-4 h-4 text-amber-500" />
+        <div className="lg:px-6 flex items-start gap-3">
+          <span className="p-2 rounded-lg bg-amber-50 text-amber-700 shrink-0 mt-0.5">
+            <Clock className="w-4 h-4" />
+          </span>
+          <div className="min-w-0">
+            <div className="text-xs text-amber-800 font-medium">Retest due</div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl font-bold font-mono tabular-nums text-amber-800">{retestDueCount}</span>
+              <span className="text-xs text-slate-500 font-mono">RS-0002</span>
+            </div>
+            <p className="text-[11px] text-slate-500">Annual re-qualification due</p>
           </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-bold font-mono tabular-nums text-amber-600">{retestDueCount}</span>
-            <span className="text-xs text-slate-500">standard (RS-0002)</span>
-          </div>
-          <p className="text-xs text-slate-500 mt-2">Approaching scheduled annual re-qualification</p>
         </div>
 
-        {/* Quarantined */}
-        <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">Quarantined</span>
-            <AlertTriangle className="w-4 h-4 text-rose-500" />
+        <div className="lg:px-6 flex items-start gap-3">
+          <span className="p-2 rounded-lg bg-rose-50 text-rose-700 shrink-0 mt-0.5">
+            <AlertTriangle className="w-4 h-4" />
+          </span>
+          <div className="min-w-0">
+            <div className="text-xs text-rose-700 font-medium">Quarantined</div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl font-bold font-mono tabular-nums text-rose-700">{quarantinedCount}</span>
+              <span className="text-xs text-slate-500 font-mono">RS-0005</span>
+            </div>
+            <p className="text-[11px] text-slate-500">Locked pending stability</p>
           </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-bold font-mono tabular-nums text-rose-600">{quarantinedCount}</span>
-            <span className="text-xs text-slate-500">standard (RS-0005)</span>
-          </div>
-          <p className="text-xs text-slate-500 mt-2">Locked against batch release; pending stability protocol</p>
         </div>
 
-        {/* Expired */}
-        <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">Expired</span>
-            <XCircle className="w-4 h-4 text-slate-400" />
+        <div className="lg:pl-6 flex items-start gap-3">
+          <span className="p-2 rounded-lg bg-slate-100 text-slate-600 shrink-0 mt-0.5">
+            <XCircle className="w-4 h-4" />
+          </span>
+          <div className="min-w-0">
+            <div className="text-xs text-slate-500">Expired</div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl font-bold font-mono tabular-nums text-slate-700">{expiredCount}</span>
+              <span className="text-xs text-slate-500 font-mono">RS-0010</span>
+            </div>
+            <p className="text-[11px] text-slate-500">Replacement lot requisitioned</p>
           </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-bold font-mono tabular-nums text-slate-600">{expiredCount}</span>
-            <span className="text-xs text-slate-500">standard (RS-0010)</span>
-          </div>
-          <p className="text-xs text-slate-500 mt-2">Disposal hold in Lab 102; replacement USP lot requisitioned</p>
         </div>
       </div>
 
       {/* Main 2-Column Section: Retest Timeline & Recent QMS Changes */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column (7 cols): Standards Due for Retest */}
-        <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-2xs p-6 space-y-5">
+        <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200/90 p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-blue-600" />
-                <span>Standards Due for Retest</span>
+              <h3 className="text-sm font-bold text-[#0b2545] flex items-center gap-2">
+                <Calendar className="w-4 h-4 text-[#0b7a72]" />
+                <span>Standards due for retest</span>
               </h3>
-              <p className="text-xs text-slate-500">Proactive re-qualification forecast across all 3 product APIs</p>
+              <p className="text-xs text-slate-500">Re-qualification forecast across all 3 product APIs</p>
             </div>
 
             {/* Segmented Filter Control */}
-            <div className="flex items-center p-1 bg-slate-100 rounded-lg border border-slate-200">
+            <div className="inline-flex items-center p-1 bg-[#f6f9f9] rounded-lg border border-slate-200/80 text-xs">
               <button
+                type="button"
                 onClick={() => setRetestWindow('30')}
-                className={`px-3 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                className={`px-3 py-1 font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                   retestWindow === '30'
-                    ? 'bg-white text-slate-900 shadow-xs font-semibold'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#0b2545] text-white'
+                    : 'text-slate-600 hover:text-[#0b2545]'
                 }`}
               >
-                30 Days ({standards.filter((s) => s.id === 'RS-0005' || s.id === 'RS-0002').length})
+                30d ({standards.filter((s) => s.id === 'RS-0005' || s.id === 'RS-0002').length})
               </button>
               <button
+                type="button"
                 onClick={() => setRetestWindow('60')}
-                className={`px-3 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                className={`px-3 py-1 font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                   retestWindow === '60'
-                    ? 'bg-white text-slate-900 shadow-xs font-semibold'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#0b2545] text-white'
+                    : 'text-slate-600 hover:text-[#0b2545]'
                 }`}
               >
-                60 Days ({standards.filter((s) => s.id === 'RS-0005' || s.id === 'RS-0002' || s.id === 'RS-0007').length})
+                60d ({standards.filter((s) => s.id === 'RS-0005' || s.id === 'RS-0002' || s.id === 'RS-0007').length})
               </button>
               <button
+                type="button"
                 onClick={() => setRetestWindow('90')}
-                className={`px-3 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                className={`px-3 py-1 font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                   retestWindow === '90'
-                    ? 'bg-white text-slate-900 shadow-xs font-semibold'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#0b2545] text-white'
+                    : 'text-slate-600 hover:text-[#0b2545]'
                 }`}
               >
-                90 Days (4)
+                90d (4)
               </button>
             </div>
           </div>
 
-          {/* List of Standards */}
-          <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden">
+          {/* Hairline List of Standards */}
+          <div className="divide-y divide-slate-100 border-t border-b border-slate-200/80">
             {retestList.map((std) => (
               <div
                 key={std.id}
                 onClick={() => handleOpenStandard(std.id)}
-                className="p-3.5 hover:bg-slate-50 transition-colors flex items-center justify-between gap-4 cursor-pointer"
+                className="py-3.5 px-2 hover:bg-[#f8fbfb] transition-colors flex items-center justify-between gap-4 cursor-pointer"
               >
-                <div className="space-y-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-xs text-blue-700">{std.id}</span>
-                    <span className="text-slate-300 font-sans">·</span>
-                    <span className="text-xs font-semibold text-slate-900 truncate">{std.name}</span>
+                <div className="space-y-0.5 min-w-0">
+                  <div className="flex items-center gap-x-2">
+                    <span className="font-mono font-bold text-xs text-[#0b7a72]">{std.id}</span>
+                    <span className="text-slate-300">·</span>
+                    <span className="text-xs font-semibold text-[#0b2545] truncate">{std.name}</span>
                   </div>
-                  <div className="text-xs text-slate-500 flex items-center gap-2">
+                  <div className="text-xs text-slate-500 flex flex-wrap items-center gap-x-2">
                     <span>{std.product}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-mono">Lot: {std.lot}</span>
+                    <span className="font-mono">Lot {std.lot}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-mono font-medium text-slate-700">Purity {std.purity}%</span>
+                    <span className="font-mono tabular-nums font-medium text-slate-700">Purity {std.purity}%</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">
                   <div className="text-right">
-                    <span className="text-[11px] text-slate-400 block">Retest Due</span>
-                    <span className="text-xs font-mono font-semibold text-amber-700">{std.retestDate}</span>
+                    <span className="text-[11px] text-slate-400 block">Retest due</span>
+                    <span className="text-xs font-mono tabular-nums font-semibold text-amber-700">{std.retestDate}</span>
                   </div>
                   <SourceBadge system={std.sourceSystem} recordId={std.sourceRecordId} compact />
                 </div>
@@ -253,8 +258,9 @@ export const DashboardScreen: React.FC = () => {
 
           <div className="text-right">
             <button
+              type="button"
               onClick={() => setCurrentScreen('standards')}
-              className="text-xs font-semibold text-blue-600 hover:text-blue-800 transition-colors inline-flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-[#0b7a72] hover:text-[#0b2545] transition-colors inline-flex items-center gap-1 cursor-pointer"
             >
               <span>View full 14 standards in register</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -263,61 +269,53 @@ export const DashboardScreen: React.FC = () => {
         </div>
 
         {/* Right Column (5 cols): Recent QMS SOP Changes */}
-        <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 shadow-2xs p-6 space-y-5">
-          <div className="flex items-center justify-between">
+        <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200/90 p-6 space-y-4">
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-purple-600" />
-                <span>Recent QMS Events</span>
+              <h3 className="text-sm font-bold text-[#0b2545] flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#0b7a72]" />
+                <span>Recent QMS events</span>
               </h3>
-              <p className="text-xs text-slate-500">Live feed from Veeva Vault QualityDocs</p>
+              <p className="text-xs text-slate-500">Veeva Vault QualityDocs</p>
             </div>
-            <span className="text-xs font-mono px-2 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">
-              QMS Synced
-            </span>
+            <span className="text-[11px] font-mono text-[#0b7a72]">QMS synced</span>
           </div>
 
-          <div className="space-y-3">
+          <div className="divide-y divide-slate-100 border-t border-slate-200/80">
             {sops.slice(0, 3).map((sop) => {
               const isHero = sop.code === 'SOP-QC-014';
               return (
-                <div
-                  key={sop.id}
-                  className={`p-3.5 rounded-lg border transition-all ${
-                    isHero
-                      ? 'bg-blue-50/50 border-blue-200 hover:border-blue-300'
-                      : 'bg-slate-50/70 border-slate-200 hover:border-slate-300'
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-2 mb-1.5">
-                    <div>
+                <div key={sop.id} className="py-4 space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono font-bold text-slate-900">{sop.code}</span>
-                        <span className="text-xs font-mono text-purple-700 font-semibold">
+                        <span className="text-xs font-mono font-bold text-[#0b2545]">{sop.code}</span>
+                        <span className="text-xs font-mono text-[#0b7a72] font-semibold">
                           {sop.previousVersion} → {sop.newVersion}
                         </span>
                       </div>
-                      <p className="text-xs font-medium text-slate-800 line-clamp-1 mt-0.5">{sop.title}</p>
+                      <p className="text-xs font-semibold text-[#0b2545] line-clamp-1 mt-0.5">{sop.title}</p>
                     </div>
                     <SourceBadge system={sop.sourceSystem} recordId={sop.sourceRecordId} compact />
                   </div>
 
-                  <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed mb-3">
+                  <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed">
                     {sop.description}
                   </p>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-200/60 text-xs">
-                    <span className="text-slate-400 text-[11px]">Effective: {sop.effectiveDate}</span>
+                  <div className="flex items-center justify-between pt-1 text-xs">
+                    <span className="text-slate-400 text-[11px] font-mono tabular-nums">Effective {sop.effectiveDate}</span>
                     <button
+                      type="button"
                       onClick={() => handleSimulate(sop.id)}
-                      className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors flex items-center gap-1 cursor-pointer ${
+                      className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                         isHero
-                          ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-2xs'
-                          : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                          ? 'bg-[#0b7a72] text-white hover:bg-[#0e8f86]'
+                          : 'bg-[#f6f9f9] border border-slate-200 text-[#0b2545] hover:bg-[#eaf4f3]'
                       }`}
                     >
                       <Zap className="w-3 h-3" />
-                      <span>{isHero ? 'Simulate change (5 affected)' : 'Simulate impact'}</span>
+                      <span>{isHero ? 'Simulate (5 affected)' : 'Simulate impact'}</span>
                     </button>
                   </div>
                 </div>
@@ -327,29 +325,29 @@ export const DashboardScreen: React.FC = () => {
         </div>
       </div>
 
-      {/* Hero Callout Strip: Active Change Impact Assessment Status */}
-      <div className="p-5 bg-gradient-to-r from-slate-900 to-slate-800 rounded-xl text-white shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      {/* Active Change Impact Summary Strip */}
+      <div className="px-6 py-5 bg-[#f0f8f7] rounded-xl border border-[#bfe6e2] flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
         <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-mono">
-              OPEN ASSESSMENT #CR-2026-0891
-            </span>
-            <span className="text-xs text-slate-400 font-mono">Veeva Vault QualityDocs</span>
+          <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-600">
+            <span className="font-mono font-semibold text-[#0b7a72]">Open assessment #CR-2026-0891</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-mono">Veeva Vault QualityDocs</span>
           </div>
-          <h3 className="text-base font-bold text-white">
-            SOP-QC-014 v3 → v4: Reference Standard Mobile Phase pH Buffer & Tailing Factor
+          <h3 className="text-base font-bold text-[#0b2545]">
+            SOP-QC-014 v3 → v4: Reference Standard Mobile Phase pH Buffer &amp; Tailing Factor
           </h3>
-          <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
+          <p className="text-xs text-slate-600 max-w-2xl leading-relaxed">
             14 reference standards scanned. 5 working and impurity standards require risk-based evaluation before batch release.
             1 standard currently documented by QA.
           </p>
         </div>
 
         <button
+          type="button"
           onClick={() => handleSimulate('SOP-REC-01')}
-          className="px-5 py-2.5 text-xs font-semibold text-slate-900 bg-white hover:bg-slate-100 rounded-lg shadow-sm transition-colors flex items-center gap-2 shrink-0 cursor-pointer"
+          className="px-5 py-2.5 text-xs font-semibold text-white bg-[#0b2545] hover:bg-[#13355f] rounded-lg transition-colors flex items-center gap-2 shrink-0 cursor-pointer whitespace-nowrap"
         >
-          <Zap className="w-4 h-4 text-blue-600 fill-blue-600" />
+          <Zap className="w-4 h-4 text-[#bfe6e2]" />
           <span>Open Change Impact Simulator</span>
         </button>
       </div>

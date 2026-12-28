@@ -206,17 +206,18 @@ export const GoodsReceiptScreen: React.FC = () => {
   return (
     <div className="p-8 space-y-6 max-w-7xl mx-auto">
       {/* Header Banner */}
-      <div className="p-6 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl shadow-md space-y-3">
+      <div className="p-6 bg-[#0b2545] text-white rounded-2xl space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-mono font-bold text-cyan-300 bg-cyan-500/20 px-2.5 py-0.5 rounded border border-cyan-400/30 uppercase tracking-wider">
-                CENTRAL STORE RECEIVING DOCK
+            <div className="flex items-center gap-2 mb-1 text-xs font-mono">
+              <span className="font-semibold text-[#bfe6e2] uppercase tracking-wider">
+                Central Store Receiving Dock
               </span>
-              <span className="text-xs text-slate-300 font-mono">Carlos Mendez (Inventory Storekeeper)</span>
+              <span className="text-slate-500">·</span>
+              <span className="text-slate-300">Carlos Mendez (Inventory Storekeeper)</span>
             </div>
             <h1 className="text-xl font-bold tracking-tight flex items-center gap-2.5">
-              <Package className="w-6 h-6 text-cyan-400" />
+              <Package className="w-5 h-5 text-[#bfe6e2]" />
               <span>Goods Receipt & Automated Chemist Notification</span>
             </h1>
             <p className="text-xs text-slate-300 mt-0.5 max-w-3xl leading-relaxed">
@@ -228,9 +229,9 @@ export const GoodsReceiptScreen: React.FC = () => {
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setCurrentScreen('inv_handover')}
-              className="px-4 py-2 text-xs font-semibold text-slate-900 bg-white hover:bg-slate-100 rounded-lg shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 text-xs font-semibold text-[#0b2545] bg-white hover:bg-[#eaf4f3] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
-              <UserCheck className="w-4 h-4 text-blue-600" />
+              <UserCheck className="w-4 h-4 text-[#0b7a72]" />
               <span>Handover Collection Desk →</span>
             </button>
           </div>
@@ -238,53 +239,53 @@ export const GoodsReceiptScreen: React.FC = () => {
 
         {/* 1-Click Demo Shortcut Chips */}
         <div className="pt-2 border-t border-white/10 flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-cyan-300 font-mono font-bold text-[11px] flex items-center gap-1">
-            <Zap className="w-3.5 h-3.5 fill-cyan-400 text-cyan-400" />
+          <span className="text-[#bfe6e2] font-mono font-semibold text-[11px] flex items-center gap-1">
+            <Zap className="w-3.5 h-3.5 text-[#bfe6e2]" />
             1-Click Demo Scenarios:
           </span>
 
           <button
             onClick={() => handleSimulateScan('PO-ARB-90101')}
-            className={`px-3 py-1 rounded-lg border font-medium transition-all cursor-pointer ${
+            className={`px-3 py-1 rounded-lg border font-medium transition-colors cursor-pointer ${
               selectedPoNumber === 'PO-ARB-90101'
-                ? 'bg-cyan-500 text-slate-950 font-bold border-cyan-300'
-                : 'bg-white/10 text-slate-200 border-white/20 hover:bg-white/20'
+                ? 'bg-[#0b7a72] text-white font-semibold border-[#bfe6e2]'
+                : 'bg-white/10 text-slate-200 border-white/15 hover:bg-white/15'
             }`}
           >
-            ⭐ Normal Demo: Marcus Chen's Methanol (PO-90101)
+            Normal Demo: Marcus Chen's Methanol (PO-90101)
           </button>
 
           <button
             onClick={() => handleSimulateScan('PO-ARB-90105')}
-            className={`px-3 py-1 rounded-lg border font-medium transition-all cursor-pointer ${
+            className={`px-3 py-1 rounded-lg border font-medium transition-colors cursor-pointer ${
               selectedPoNumber === 'PO-ARB-90105'
-                ? 'bg-cyan-500 text-slate-950 font-bold border-cyan-300'
-                : 'bg-white/10 text-slate-200 border-white/20 hover:bg-white/20'
+                ? 'bg-[#0b7a72] text-white font-semibold border-[#bfe6e2]'
+                : 'bg-white/10 text-slate-200 border-white/15 hover:bg-white/15'
             }`}
           >
-            ❄️ Cold-Chain 2-8°C Impurity B (PO-90105)
+            Cold-Chain 2-8°C Impurity B (PO-90105)
           </button>
 
           <button
             onClick={() => handleSimulateScan('PO-ARB-90104')}
-            className={`px-3 py-1 rounded-lg border font-medium transition-all cursor-pointer ${
+            className={`px-3 py-1 rounded-lg border font-medium transition-colors cursor-pointer ${
               selectedPoNumber === 'PO-ARB-90104'
-                ? 'bg-cyan-500 text-slate-950 font-bold border-cyan-300'
-                : 'bg-white/10 text-slate-200 border-white/20 hover:bg-white/20'
+                ? 'bg-[#0b7a72] text-white font-semibold border-[#bfe6e2]'
+                : 'bg-white/10 text-slate-200 border-white/15 hover:bg-white/15'
             }`}
           >
-            ⚠️ Partial Delivery (PO-90104)
+            Partial Delivery (PO-90104)
           </button>
 
           <button
             onClick={() => handleSimulateScan('PO-ARB-90107')}
-            className={`px-3 py-1 rounded-lg border font-medium transition-all cursor-pointer ${
+            className={`px-3 py-1 rounded-lg border font-medium transition-colors cursor-pointer ${
               selectedPoNumber === 'PO-ARB-90107'
-                ? 'bg-cyan-500 text-slate-950 font-bold border-cyan-300'
-                : 'bg-white/10 text-slate-200 border-white/20 hover:bg-white/20'
+                ? 'bg-[#0b7a72] text-white font-semibold border-[#bfe6e2]'
+                : 'bg-white/10 text-slate-200 border-white/15 hover:bg-white/15'
             }`}
           >
-            🛑 Wrong Grade Discrepancy (PO-90107)
+            Wrong Grade Discrepancy (PO-90107)
           </button>
         </div>
       </div>
@@ -296,14 +297,14 @@ export const GoodsReceiptScreen: React.FC = () => {
           {/* PO Barcode Search & Select */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                <QrCode className="w-4 h-4 text-blue-600" />
+              <label className="block text-xs font-bold text-[#0b2545] flex items-center gap-1.5">
+                <QrCode className="w-4 h-4 text-[#0b7a72]" />
                 <span>PO Barcode Scan / Purchase Order Lookup:</span>
               </label>
               <button
                 type="button"
                 onClick={() => handleSimulateScan(selectedPoNumber)}
-                className="text-[11px] font-mono text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer"
+                className="text-[11px] font-mono text-[#0b7a72] hover:text-[#0b2545] flex items-center gap-1 cursor-pointer"
               >
                 <RefreshCw className={`w-3 h-3 ${isScanningBarcode ? 'animate-spin' : ''}`} />
                 <span>Trigger Optical Scan</span>
@@ -313,7 +314,7 @@ export const GoodsReceiptScreen: React.FC = () => {
             <select
               value={selectedPoNumber}
               onChange={(e) => setSelectedPoNumber(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white cursor-pointer"
+              className="w-full px-3.5 py-2.5 text-xs bg-[#f6f9f9] border border-slate-200 rounded-xl text-[#0b2545] font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#0b7a72] focus:bg-white cursor-pointer"
             >
               {unreceivedOrders.map((p) => (
                 <option key={p.id} value={p.poNumber}>
@@ -325,16 +326,16 @@ export const GoodsReceiptScreen: React.FC = () => {
 
           {/* Prefilled SAP Ariba Order Summary Card */}
           {selectedPo && (
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-xs">
+            <div className="p-4 bg-[#f6f9f9] rounded-xl border border-slate-200 space-y-3 text-xs">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-blue-700">{selectedPo.poNumber}</span>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-mono text-xs font-bold text-[#0b7a72]">{selectedPo.poNumber}</span>
                     <span className="text-slate-300">·</span>
                     <span className="text-[11px] font-mono text-slate-500">{selectedPo.requisitionId}</span>
                     <SourceBadge system={selectedPo.sourceSystem} recordId={selectedPo.poNumber} lastSynced={selectedPo.lastSynced} compact />
                   </div>
-                  <h3 className="text-sm font-bold text-slate-900 mt-1">{selectedPo.chemicalName}</h3>
+                  <h3 className="text-sm font-bold text-[#0b2545] mt-1">{selectedPo.chemicalName}</h3>
                   <p className="text-[11px] text-slate-500">
                     Grade: <strong>{selectedPo.grade}</strong> · CAS: <strong>{selectedPo.casNumber}</strong> · Supplier: <strong>{selectedPo.supplier}</strong>
                   </p>
@@ -342,15 +343,15 @@ export const GoodsReceiptScreen: React.FC = () => {
 
                 <div className="text-right shrink-0">
                   <span className="text-[11px] text-slate-500 block font-mono">Cost Center</span>
-                  <span className="font-mono font-bold text-slate-800">{selectedPo.costCentre}</span>
+                  <span className="font-mono font-bold text-[#0b2545]">{selectedPo.costCentre}</span>
                 </div>
               </div>
 
-              {/* Requester Contact Pill */}
+              {/* Requester Contact */}
               <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between text-[11px] gap-2">
                 <div className="flex items-center gap-1.5">
                   <span className="text-slate-500">Requester:</span>
-                  <strong className="text-blue-800 font-bold">{selectedPo.requesterName}</strong>
+                  <strong className="text-[#0b2545] font-bold">{selectedPo.requesterName}</strong>
                   <span className="text-slate-400 font-mono">({selectedPo.requesterLab})</span>
                 </div>
                 <div className="text-slate-500 font-mono">
@@ -398,7 +399,7 @@ export const GoodsReceiptScreen: React.FC = () => {
                     step="any"
                     value={qtyReceived}
                     onChange={(e) => setQtyReceived(parseFloat(e.target.value) || 0)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
                   />
                   <span className="absolute right-3 top-2.5 text-xs text-slate-400 font-mono">
                     {selectedPo?.unit}
@@ -419,7 +420,7 @@ export const GoodsReceiptScreen: React.FC = () => {
                   max="50"
                   value={containerCount}
                   onChange={(e) => setContainerCount(parseInt(e.target.value) || 1)}
-                  className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
                 />
                 <span className="text-[11px] text-slate-500 mt-1 block">
                   Creates {containerCount} inventory barcode label(s)
@@ -438,7 +439,7 @@ export const GoodsReceiptScreen: React.FC = () => {
                   value={lotNumber}
                   onChange={(e) => setLotNumber(e.target.value)}
                   placeholder="e.g. LOT-M088-2026"
-                  className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
                   required
                 />
               </div>
@@ -451,7 +452,7 @@ export const GoodsReceiptScreen: React.FC = () => {
                   type="date"
                   value={expiryDate}
                   onChange={(e) => setExpiryDate(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+                  className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-[#0b7a72] cursor-pointer"
                   required
                 />
               </div>
@@ -470,7 +471,7 @@ export const GoodsReceiptScreen: React.FC = () => {
                     generateNotificationDraft(selectedPo, qtyReceived, e.target.value, handlingInstructions);
                   }
                 }}
-                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#0b7a72] cursor-pointer"
               >
                 <option value="Central Store - Staging Counter A, Shelf 1">Central Store - Staging Counter A, Shelf 1 (General Reagents)</option>
                 <option value="Central Store - Staging Counter A, Shelf 2">Central Store - Staging Counter A, Shelf 2 (Salts & Buffers)</option>
@@ -491,7 +492,7 @@ export const GoodsReceiptScreen: React.FC = () => {
               <select
                 value={condition}
                 onChange={(e) => setCondition(e.target.value as any)}
-                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer font-medium"
+                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b7a72] cursor-pointer font-medium"
               >
                 <option value="Intact / Normal">Intact / Normal (Good condition)</option>
                 <option value="Damaged Packaging">Damaged Packaging / Leaking Outer Box</option>
@@ -538,7 +539,7 @@ export const GoodsReceiptScreen: React.FC = () => {
 
               <button
                 type="submit"
-                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold shadow-sm transition-colors text-xs flex items-center justify-center gap-2 cursor-pointer"
+                className="px-6 py-2.5 bg-[#0b7a72] hover:bg-[#09645e] text-white rounded-xl font-semibold transition-colors text-xs flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
               >
                 <Send className="w-4 h-4 fill-white" />
                 <span>Receive and Notify {selectedPo?.requesterName.split(' ')[0]}</span>
@@ -548,12 +549,12 @@ export const GoodsReceiptScreen: React.FC = () => {
         </div>
 
         {/* Right (5 Cols): AI-Generated Chemist Notification Preview */}
-        <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-2xs p-6 space-y-4 flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 space-y-4 flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-indigo-600" />
-                <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                <Sparkles className="w-4 h-4 text-[#0b7a72]" />
+                <h3 className="text-xs font-bold text-[#0b2545] uppercase tracking-wider">
                   AI Chemist Notification Drafter
                 </h3>
               </div>
@@ -565,7 +566,7 @@ export const GoodsReceiptScreen: React.FC = () => {
                   }
                 }}
                 disabled={isDraftingAi}
-                className="text-[11px] font-mono text-indigo-700 hover:text-indigo-900 font-semibold flex items-center gap-1 cursor-pointer"
+                className="text-[11px] font-mono text-[#0b7a72] hover:text-[#0b2545] font-semibold flex items-center gap-1 cursor-pointer"
               >
                 <RefreshCw className={`w-3 h-3 ${isDraftingAi ? 'animate-spin' : ''}`} />
                 <span>Re-draft</span>
@@ -580,23 +581,23 @@ export const GoodsReceiptScreen: React.FC = () => {
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-[11px]">
                 <span className="font-semibold text-slate-700">Message Draft (Email & Teams):</span>
-                <span className="text-indigo-700 font-mono text-[11px]">Editable draft</span>
+                <span className="text-[#0b7a72] font-mono text-[11px]">Editable draft</span>
               </div>
               <textarea
                 rows={9}
                 value={notificationDraft}
                 onChange={(e) => setNotificationDraft(e.target.value)}
-                className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-sans text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-none"
+                className="w-full p-3 bg-[#f6f9f9] border border-slate-200 rounded-xl text-slate-800 font-sans text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#0b7a72] focus:bg-white resize-none"
               />
             </div>
 
             {/* Safety Handling Rule Card */}
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5 text-xs">
-              <span className="font-bold text-slate-900 text-[11px] flex items-center gap-1">
-                <ShieldAlert className="w-3.5 h-3.5 text-blue-600" />
+            <div className="p-3 bg-[#f0f8f7] rounded-xl border border-[#bfe6e2] space-y-1.5 text-xs">
+              <span className="font-bold text-[#0b2545] text-[11px] flex items-center gap-1">
+                <ShieldAlert className="w-3.5 h-3.5 text-[#0b7a72]" />
                 <span>Specific Safety Handling Directives:</span>
               </span>
-              <p className="text-slate-600 text-[11px] leading-snug font-mono">
+              <p className="text-slate-700 text-[11px] leading-snug font-mono">
                 {handlingInstructions}
               </p>
             </div>

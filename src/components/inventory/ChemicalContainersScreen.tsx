@@ -192,14 +192,15 @@ export const ChemicalContainersScreen: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
-              FEDERATED REAGENT & STANDARD REGISTRY
+          <div className="flex items-center gap-2 mb-1 text-xs font-mono">
+            <span className="font-semibold text-[#0b7a72] uppercase tracking-wider">
+              Federated Reagent & Standard Registry
             </span>
-            <span className="text-xs text-slate-500 font-mono">LabWare LIMS & Biovia ELN Linked</span>
+            <span className="text-slate-300">·</span>
+            <span className="text-slate-500">LabWare LIMS & Biovia ELN Linked</span>
           </div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-            <FlaskConical className="w-6 h-6 text-blue-600" />
+          <h1 className="text-xl font-bold text-[#0b2545] flex items-center gap-2.5 tracking-tight">
+            <FlaskConical className="w-5 h-5 text-[#0b7a72]" />
             <span>Chemical Containers Register (40 Monitored Items)</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -208,78 +209,78 @@ export const ChemicalContainersScreen: React.FC = () => {
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={() => setCurrentScreen('inv_cycle_count')}
-            className="px-3.5 py-2 text-xs font-medium text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 text-xs font-medium text-[#0b2545] bg-white border border-slate-200 hover:bg-[#f6f9f9] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
-            <Scale className="w-4 h-4 text-purple-600" />
+            <Scale className="w-4 h-4 text-[#0b7a72]" />
             <span>Cycle Count & Drift</span>
           </button>
 
           <button
             onClick={handleExportCsv}
-            className="px-3.5 py-2 text-xs font-semibold text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 text-xs font-semibold text-white bg-[#0b2545] hover:bg-[#13355f] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
-            <Download className="w-4 h-4 text-slate-500" />
+            <Download className="w-4 h-4 text-[#bfe6e2]" />
             <span>Export CSV ({filteredChemicals.length})</span>
           </button>
         </div>
       </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-        <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-2xs">
+      {/* Hairline-divided KPI Strip */}
+      <div className="bg-white rounded-xl border border-slate-200 grid grid-cols-2 md:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-slate-200 overflow-hidden">
+        <div className="p-4">
           <span className="text-[11px] text-slate-500 font-medium block mb-0.5">Total Containers</span>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl font-bold font-mono text-slate-900 tabular-nums">{totalContainers}</span>
-            <span className="text-[11px] text-slate-400">active units</span>
+            <span className="text-2xl font-bold font-mono text-[#0b2545] tabular-nums">{totalContainers}</span>
+            <span className="text-[11px] text-slate-400">active</span>
           </div>
         </div>
 
-        <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-2xs">
+        <div className="p-4">
           <span className="text-[11px] text-slate-500 font-medium block mb-0.5">Solvents Monitored</span>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl font-bold font-mono text-blue-700 tabular-nums">{totalSolvents}</span>
-            <span className="text-[11px] text-slate-400">MeOH, ACN, DCM...</span>
+            <span className="text-2xl font-bold font-mono text-[#0b7a72] tabular-nums">{totalSolvents}</span>
+            <span className="text-[11px] text-slate-400">MeOH, ACN...</span>
           </div>
         </div>
 
-        <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-2xs">
+        <div className="p-4">
           <span className="text-[11px] text-slate-500 font-medium block mb-0.5">Standards & Impurities</span>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl font-bold font-mono text-indigo-700 tabular-nums">{totalStandards}</span>
-            <span className="text-[11px] text-slate-400">USP & In-house</span>
+            <span className="text-2xl font-bold font-mono text-[#0b2545] tabular-nums">{totalStandards}</span>
+            <span className="text-[11px] text-slate-400">USP / In-house</span>
           </div>
         </div>
 
-        <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-2xs">
-          <span className="text-[11px] text-amber-700 font-medium block mb-0.5">Below Reorder Level</span>
+        <div className="p-4 bg-amber-50/30">
+          <span className="text-[11px] text-amber-700 font-medium block mb-0.5">Below Reorder</span>
           <div className="flex items-baseline gap-1.5">
             <span className="text-2xl font-bold font-mono text-amber-700 tabular-nums">{lowStockCount}</span>
-            <span className="text-[11px] text-amber-600 font-medium">auto-flagged</span>
+            <span className="text-[11px] text-amber-600 font-medium">flagged</span>
           </div>
         </div>
 
-        <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-2xs">
-          <span className="text-[11px] text-purple-700 font-medium block mb-0.5">Expiring in &lt;90 Days</span>
+        <div className="p-4 bg-rose-50/25">
+          <span className="text-[11px] text-rose-700 font-medium block mb-0.5">Expiring &lt;90d</span>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl font-bold font-mono text-purple-700 tabular-nums">{expiringSoonCount}</span>
-            <span className="text-[11px] text-purple-600 font-medium">retest forecast</span>
+            <span className="text-2xl font-bold font-mono text-rose-700 tabular-nums">{expiringSoonCount}</span>
+            <span className="text-[11px] text-rose-600 font-medium">retest</span>
           </div>
         </div>
       </div>
 
       {/* Interactive ELN Free-Text Parser Sandbox */}
-      <div className="p-5 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-xl shadow-sm space-y-3">
-        <div className="flex items-center justify-between">
+      <div className="p-5 bg-[#0b2545] text-white rounded-xl space-y-3">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-cyan-400" />
-            <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+            <Sparkles className="w-4 h-4 text-[#bfe6e2]" />
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#bfe6e2]">
               Interactive ELN Free-Text Consumption Sandbox
             </h3>
           </div>
-          <span className="text-[11px] font-mono text-slate-400">
+          <span className="text-[11px] font-mono text-slate-300">
             Simulate how chemists write messy lab notes
           </span>
         </div>
@@ -320,12 +321,12 @@ export const ChemicalContainersScreen: React.FC = () => {
               if (e.key === 'Enter') handleRunParserTest();
             }}
             placeholder="e.g. charged 500 mL acetonitrile LCMS grade into reservoir..."
-            className="flex-1 px-3 py-2 text-xs bg-white/10 border border-white/20 rounded-lg text-white font-mono placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:bg-white/15"
+            className="flex-1 px-3 py-2 text-xs bg-white/10 border border-white/20 rounded-lg text-white font-mono placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#bfe6e2] focus:bg-white/15"
           />
           <button
             onClick={handleRunParserTest}
             disabled={isTestingParser}
-            className="px-4 py-2 text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 disabled:bg-cyan-700 text-slate-950 rounded-lg shadow-sm transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold bg-[#0b7a72] hover:bg-[#0e8f86] disabled:bg-slate-600 text-white rounded-lg transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
           >
             {isTestingParser ? (
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -338,16 +339,16 @@ export const ChemicalContainersScreen: React.FC = () => {
 
         {/* Parser Results Card */}
         {testResult && (
-          <div className="mt-3 p-3.5 bg-white/10 border border-white/20 rounded-lg text-xs space-y-2 animate-in fade-in duration-150">
+          <div className="mt-3 p-3.5 bg-white/10 border border-white/15 rounded-lg text-xs space-y-2 animate-in fade-in duration-150">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <CheckCircle2 className="w-4 h-4 text-[#bfe6e2]" />
                 <span className="font-bold text-white">Parsed: {testResult.chemical}</span>
-                <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[11px] border border-emerald-500/30">
-                  {testResult.category}
+                <span className="text-[#bfe6e2] font-mono text-[11px]">
+                  · {testResult.category}
                 </span>
               </div>
-              <div className="font-mono text-cyan-300 font-bold">
+              <div className="font-mono text-[#bfe6e2] font-bold tabular-nums">
                 Confidence: {(testResult.confidence * 100).toFixed(0)}%
               </div>
             </div>
@@ -361,7 +362,7 @@ export const ChemicalContainersScreen: React.FC = () => {
               </div>
               <div>
                 <span className="text-slate-400 block">Target Container:</span>
-                <strong className="text-cyan-300 text-xs">
+                <strong className="text-[#bfe6e2] text-xs">
                   {testResult.matchedContainer}
                 </strong>
               </div>
@@ -388,7 +389,7 @@ export const ChemicalContainersScreen: React.FC = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search 40 chemicals by name, synonym (MeOH, ACN, DCM), CAS#, container ID, or lot..."
-              className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
+              className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0b7a72] focus:bg-white"
             />
           </div>
 
@@ -410,7 +411,7 @@ export const ChemicalContainersScreen: React.FC = () => {
             <select
               value={selectedFloor}
               onChange={(e) => setSelectedFloor(e.target.value)}
-              className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
+              className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#0b7a72] cursor-pointer"
             >
               <option value="all">All Floors (1, 2, 3)</option>
               <option value="1">Floor 1 (QC & Process)</option>
@@ -425,7 +426,7 @@ export const ChemicalContainersScreen: React.FC = () => {
             <select
               value={selectedLab}
               onChange={(e) => setSelectedLab(e.target.value)}
-              className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
+              className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#0b7a72] cursor-pointer"
             >
               <option value="all">All 6 Laboratories</option>
               {LAB_LOCATIONS.map((l) => (
@@ -442,7 +443,7 @@ export const ChemicalContainersScreen: React.FC = () => {
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
+              className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#0b7a72] cursor-pointer"
             >
               <option value="all">All Categories</option>
               <option value="Solvent">Solvents</option>
@@ -460,7 +461,7 @@ export const ChemicalContainersScreen: React.FC = () => {
             <select
               value={selectedHazard}
               onChange={(e) => setSelectedHazard(e.target.value)}
-              className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
+              className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#0b7a72] cursor-pointer"
             >
               <option value="all">All Hazards</option>
               <option value="Flammable">Flammable (Class 3)</option>
@@ -478,7 +479,7 @@ export const ChemicalContainersScreen: React.FC = () => {
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
+              className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#0b7a72] cursor-pointer"
             >
               <option value="all">All Statuses</option>
               <option value="In Stock">In Stock</option>
@@ -522,17 +523,17 @@ export const ChemicalContainersScreen: React.FC = () => {
                   return (
                     <tr
                       key={chem.id}
-                      className={`hover:bg-slate-50/80 transition-colors ${
-                        isLow ? 'bg-amber-50/15' : isExpiring ? 'bg-purple-50/15' : ''
+                      className={`hover:bg-[#f6f9f9] transition-colors ${
+                        isLow ? 'bg-amber-50/15' : isExpiring ? 'bg-rose-50/10' : ''
                       }`}
                     >
                       {/* Container ID */}
                       <td className="py-3 px-4 whitespace-nowrap">
                         <button
                           onClick={() => setSelectedChemicalId(chem.id)}
-                          className="font-mono font-bold text-xs text-blue-700 hover:underline flex items-center gap-1.5 cursor-pointer text-left"
+                          className="font-mono font-bold text-xs text-[#0b7a72] hover:underline flex items-center gap-1.5 cursor-pointer text-left"
                         >
-                          <QrCode className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                          <QrCode className="w-3.5 h-3.5 text-[#0e8f86] shrink-0" />
                           <span>{chem.containerId}</span>
                         </button>
                         <div className="text-[11px] text-slate-500 font-mono mt-0.5">
@@ -544,7 +545,7 @@ export const ChemicalContainersScreen: React.FC = () => {
                       <td className="py-3 px-4 max-w-xs">
                         <button
                           onClick={() => setSelectedChemicalId(chem.id)}
-                          className="font-semibold text-slate-900 hover:text-blue-600 text-left line-clamp-1 cursor-pointer"
+                          className="font-semibold text-[#0b2545] hover:text-[#0b7a72] text-left line-clamp-1 cursor-pointer"
                         >
                           {chem.name}
                         </button>
@@ -593,7 +594,7 @@ export const ChemicalContainersScreen: React.FC = () => {
                         <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
                           <div
                             className={`h-1.5 rounded-full ${
-                              isLow ? 'bg-amber-500' : isExpiring ? 'bg-purple-500' : 'bg-emerald-500'
+                              isLow ? 'bg-amber-500' : isExpiring ? 'bg-rose-500' : 'bg-[#0e8f86]'
                             }`}
                             style={{ width: `${Math.min(100, Math.max(0, percent))}%` }}
                           ></div>
@@ -601,15 +602,15 @@ export const ChemicalContainersScreen: React.FC = () => {
                       </td>
 
                       {/* Density */}
-                      <td className="py-3 px-4 whitespace-nowrap font-mono text-xs text-slate-700">
+                      <td className="py-3 px-4 whitespace-nowrap font-mono text-xs text-slate-700 tabular-nums">
                         {chem.density} g/mL
                       </td>
 
                       {/* Expiry Date */}
                       <td className="py-3 px-4 whitespace-nowrap">
-                        <div className="font-mono text-xs text-slate-800">{chem.expiryDate}</div>
+                        <div className="font-mono text-xs text-slate-800 tabular-nums">{chem.expiryDate}</div>
                         {isExpiring && (
-                          <span className="text-[11px] text-purple-700 font-semibold font-mono block">
+                          <span className="text-[11px] text-rose-700 font-semibold font-mono block">
                             Retest Due Soon
                           </span>
                         )}
@@ -618,12 +619,12 @@ export const ChemicalContainersScreen: React.FC = () => {
                       {/* Status */}
                       <td className="py-3 px-4 whitespace-nowrap">
                         <span
-                          className={`px-2 py-0.5 rounded text-[11px] font-semibold inline-flex items-center gap-1 ${
+                          className={`text-[11px] font-semibold inline-flex items-center gap-1 ${
                             chem.status === 'In Stock'
-                              ? 'bg-emerald-100 text-emerald-800'
+                              ? 'text-emerald-700'
                               : chem.status === 'Low Stock'
-                              ? 'bg-amber-100 text-amber-800'
-                              : 'bg-purple-100 text-purple-800'
+                              ? 'text-amber-700'
+                              : 'text-rose-700'
                           }`}
                         >
                           {chem.status}
@@ -634,17 +635,17 @@ export const ChemicalContainersScreen: React.FC = () => {
                       <td className="py-3 px-4 whitespace-nowrap text-right space-x-1.5">
                         <button
                           onClick={() => setSelectedChemicalId(chem.id)}
-                          className="px-2 py-1 text-[11px] font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 rounded border border-blue-200 transition-colors cursor-pointer inline-flex items-center gap-1"
+                          className="px-2 py-1 text-[11px] font-semibold text-[#0b7a72] hover:text-[#0b2545] hover:bg-[#eaf4f3] rounded transition-colors cursor-pointer inline-flex items-center gap-1"
                         >
                           <Eye className="w-3 h-3" />
                           <span>Details</span>
                         </button>
                         <button
                           onClick={() => setCurrentScreen('inv_cycle_count')}
-                          className="px-2 py-1 text-[11px] font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded border border-slate-200 transition-colors cursor-pointer inline-flex items-center gap-1"
+                          className="px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 rounded border border-slate-200 transition-colors cursor-pointer inline-flex items-center gap-1"
                           title="Count and calibrate physical quantity"
                         >
-                          <Scale className="w-3 h-3 text-purple-600" />
+                          <Scale className="w-3 h-3 text-[#0b7a72]" />
                           <span>Count</span>
                         </button>
                       </td>

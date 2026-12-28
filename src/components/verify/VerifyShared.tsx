@@ -38,10 +38,10 @@ export const EVIDENCE_META: Record<
   'system-generated': {
     label: 'System-generated',
     shortLabel: 'System',
-    barClass: 'bg-blue-600',
-    badgeClass: 'bg-blue-50 text-blue-800 border-blue-200',
-    dotColor: 'bg-blue-600',
-    hex: '#2563eb',
+    barClass: 'bg-[#0b2545]',
+    badgeClass: 'bg-[#eaf4f3] text-[#0b2545] border-[#bfe6e2]',
+    dotColor: 'bg-[#0b2545]',
+    hex: '#0b2545',
     description: 'Aggregated metadata summary exported from QMS/ERP register.',
   },
   'self-declared': {
@@ -56,7 +56,7 @@ export const EVIDENCE_META: Record<
 };
 
 export const QualificationDisclaimerBar: React.FC = () => (
-  <div className="bg-slate-900 text-slate-100 border-t border-slate-800 px-4 sm:px-6 py-2.5 text-center">
+  <div className="bg-[#0b2545] text-slate-100 border-t border-white/10 px-4 sm:px-6 py-2.5 text-center">
     <p className="max-w-[1600px] mx-auto text-[11px] sm:text-xs font-medium leading-snug">
       A profile on this platform does not replace a buyer&apos;s own qualification or audit and is not a regulatory approval.
     </p>
@@ -106,7 +106,7 @@ export const EvidenceMixBar: React.FC<{
           <div className="bg-emerald-600 h-full" style={{ width: `${tpPct}%` }} />
         )}
         {sysPct > 0 && (
-          <div className="bg-blue-600 h-full" style={{ width: `${sysPct}%` }} />
+          <div className="bg-[#0b2545] h-full" style={{ width: `${sysPct}%` }} />
         )}
         {selfPct > 0 && (
           <div className="bg-amber-500 h-full" style={{ width: `${selfPct}%` }} />
@@ -116,15 +116,15 @@ export const EvidenceMixBar: React.FC<{
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
           <span className="inline-flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-emerald-600" />
-            3rd-party <strong className="font-mono text-slate-800">{tpPct}%</strong>
+            3rd-party <strong className="font-mono text-slate-800 tabular-nums">{tpPct}%</strong>
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-blue-600" />
-            System <strong className="font-mono text-slate-800">{sysPct}%</strong>
+            <span className="w-2 h-2 rounded-full bg-[#0b2545]" />
+            System <strong className="font-mono text-slate-800 tabular-nums">{sysPct}%</strong>
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-amber-500" />
-            Self-decl. <strong className="font-mono text-slate-800">{selfPct}%</strong>
+            Self-decl. <strong className="font-mono text-slate-800 tabular-nums">{selfPct}%</strong>
           </span>
         </div>
       ) : (
@@ -221,7 +221,7 @@ export const DeviationSparkline: React.FC<{
   const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
   const lastPt = pts[pts.length - 1];
   const rising = values[values.length - 1] - values[0] >= 3;
-  const stroke = rising ? '#e11d48' : '#2563eb';
+  const stroke = rising ? '#e11d48' : '#0b7a72';
 
   return (
     <svg

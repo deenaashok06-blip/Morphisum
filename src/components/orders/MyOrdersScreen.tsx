@@ -107,8 +107,8 @@ export const MyOrdersScreen: React.FC = () => {
   const getStatusBadge = (status: PurchaseOrderStatus, isDelayed?: boolean) => {
     if (isDelayed || status === 'Delayed') {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
-          <AlertTriangle className="w-3 h-3 text-rose-600" />
+        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-700">
+          <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
           Delayed
         </span>
       );
@@ -116,58 +116,59 @@ export const MyOrdersScreen: React.FC = () => {
     switch (status) {
       case 'Ordered':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">
-            <Clock className="w-3 h-3 text-slate-500" />
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600">
+            <Clock className="w-3.5 h-3.5 text-slate-400" />
             Ordered in Ariba
           </span>
         );
       case 'Shipped':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-100 text-indigo-800 border border-indigo-200">
-            <Truck className="w-3 h-3 text-indigo-600" />
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0b2545]">
+            <Truck className="w-3.5 h-3.5 text-[#0b7a72]" />
             Shipped (In Transit)
           </span>
         );
       case 'Received':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-            <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
             Ready for Pickup
           </span>
         );
       case 'Partially Received':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
-            <AlertTriangle className="w-3 h-3 text-amber-600" />
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700">
+            <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
             Partial Delivery
           </span>
         );
       case 'Collected':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
-            <CheckCircle2 className="w-3 h-3 text-slate-500" />
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
+            <CheckCircle2 className="w-3.5 h-3.5 text-slate-400" />
             Collected
           </span>
         );
       default:
-        return <span className="px-2 py-0.5 rounded text-xs">{status}</span>;
+        return <span className="text-xs text-slate-600">{status}</span>;
     }
   };
 
   return (
     <div className="p-8 space-y-6 max-w-7xl mx-auto">
       {/* Header Banner */}
-      <div className="p-6 bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 text-white rounded-2xl shadow-md space-y-3">
+      <div className="p-6 bg-[#0b2545] text-white rounded-2xl space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-mono font-bold text-cyan-300 bg-cyan-500/20 px-2.5 py-0.5 rounded border border-cyan-400/30 uppercase tracking-wider">
+            <div className="flex items-center gap-2 mb-1 text-xs font-mono">
+              <span className="font-semibold text-[#bfe6e2] uppercase tracking-wider">
                 SAP Ariba Live Requisition Feed
               </span>
-              <span className="text-xs text-slate-300 font-mono">Zero Extra Data Entry</span>
+              <span className="text-slate-500">·</span>
+              <span className="text-slate-300">Zero Extra Data Entry</span>
             </div>
             <h1 className="text-xl font-bold tracking-tight flex items-center gap-2.5">
-              <ShoppingCart className="w-6 h-6 text-cyan-400" />
+              <ShoppingCart className="w-5 h-5 text-[#bfe6e2]" />
               <span>My Chemical Purchase Orders (Order-to-Receipt)</span>
             </h1>
             <p className="text-xs text-slate-300 mt-0.5 max-w-3xl leading-relaxed">
@@ -179,9 +180,9 @@ export const MyOrdersScreen: React.FC = () => {
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setCurrentScreen('inv_receipt')}
-              className="px-4 py-2 text-xs font-semibold text-slate-950 bg-cyan-400 hover:bg-cyan-300 rounded-lg shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 text-xs font-semibold text-white bg-[#0b7a72] hover:bg-[#0e8f86] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
-              <Package className="w-4 h-4 text-slate-950" />
+              <Package className="w-4 h-4 text-[#bfe6e2]" />
               <span>Switch to Goods Receipt View →</span>
             </button>
           </div>
@@ -190,13 +191,13 @@ export const MyOrdersScreen: React.FC = () => {
 
       {/* Proactive Pickup Alert (Hero Callout if received items exist) */}
       {readyPickups.length > 0 && (
-        <div className="p-5 bg-emerald-50 rounded-2xl border border-emerald-300 shadow-sm space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-emerald-950 font-bold text-sm">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 animate-bounce" />
-              <span>{readyPickups.length} Chemical Package(s) Waiting at Central Store Handover Desk!</span>
+        <div className="p-5 bg-[#f0f8f7] rounded-2xl border border-[#bfe6e2] space-y-3">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <div className="flex items-center gap-2 text-[#0b2545] font-bold text-sm">
+              <CheckCircle2 className="w-5 h-5 text-[#0b7a72]" />
+              <span>{readyPickups.length} Chemical Package(s) Waiting at Central Store Handover Desk</span>
             </div>
-            <span className="text-xs font-mono font-semibold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-200">
+            <span className="text-xs font-mono font-semibold text-[#0b7a72] whitespace-nowrap">
               Immediate Collection Available
             </span>
           </div>
@@ -205,20 +206,20 @@ export const MyOrdersScreen: React.FC = () => {
             {readyPickups.map((po) => (
               <div
                 key={po.id}
-                className="p-3.5 bg-white rounded-xl border border-emerald-200 shadow-2xs space-y-2 text-xs hover:border-emerald-300 transition-all"
+                className="p-3.5 bg-white rounded-xl border border-[#bfe6e2] space-y-2 text-xs"
               >
                 <div className="flex items-start justify-between gap-1">
                   <div>
-                    <span className="font-mono text-xs font-bold text-blue-700 block">{po.poNumber}</span>
-                    <h4 className="font-bold text-slate-900">{po.chemicalName}</h4>
+                    <span className="font-mono text-xs font-bold text-[#0b7a72] block">{po.poNumber}</span>
+                    <h4 className="font-bold text-[#0b2545]">{po.chemicalName}</h4>
                   </div>
-                  <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 font-mono font-bold text-[11px] rounded">
+                  <span className="text-emerald-700 font-mono font-semibold text-[11px]">
                     Ready
                   </span>
                 </div>
 
                 <div className="space-y-1 text-slate-600 text-[11px] pt-1 border-t border-slate-100">
-                  <div className="flex items-center gap-1 text-blue-700 font-medium">
+                  <div className="flex items-center gap-1 text-[#0b7a72] font-medium">
                     <MapPin className="w-3.5 h-3.5 shrink-0" />
                     <span>{po.receiptData?.pickupLocation || 'Central Store Counter A'}</span>
                   </div>
@@ -231,7 +232,7 @@ export const MyOrdersScreen: React.FC = () => {
                 <div className="pt-2 flex items-center justify-between">
                   <button
                     onClick={() => openPickupPass(po.poNumber)}
-                    className="w-full py-1.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg shadow-2xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer text-xs"
+                    className="w-full py-1.5 px-3 bg-[#0b7a72] hover:bg-[#09645e] text-white font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer text-xs"
                   >
                     <QrCode className="w-3.5 h-3.5" />
                     <span>View Pickup Pass & Instructions</span>
@@ -276,7 +277,7 @@ export const MyOrdersScreen: React.FC = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search by PO number (e.g. PO-ARB-90101), chemical name, CAS, or supplier..."
-              className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
+              className="w-full pl-9 pr-4 py-2 text-xs bg-[#f6f9f9] border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0b7a72] focus:bg-white"
             />
           </div>
 
@@ -286,7 +287,7 @@ export const MyOrdersScreen: React.FC = () => {
             <select
               value={selectedRequester}
               onChange={(e) => setSelectedRequester(e.target.value)}
-              className="px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+              className="px-3 py-1.5 text-xs bg-[#f6f9f9] border border-slate-200 rounded-lg text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b7a72] cursor-pointer"
             >
               <option value="all">All Requesters (20 POs)</option>
               {requesters.map((name) => (
@@ -312,10 +313,10 @@ export const MyOrdersScreen: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setStatusFilter(tab.id)}
-              className={`px-3 py-1 font-medium rounded-lg transition-colors cursor-pointer ${
+              className={`px-3 py-1 font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 statusFilter === tab.id
-                  ? 'bg-blue-600 text-white font-semibold shadow-2xs'
-                  : 'bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                  ? 'bg-[#0b2545] text-white font-semibold'
+                  : 'bg-slate-100 text-slate-600 hover:text-[#0b2545] hover:bg-[#eaf4f3]'
               }`}
             >
               {tab.label}
@@ -360,7 +361,7 @@ export const MyOrdersScreen: React.FC = () => {
                     >
                       {/* PO Number & Requisition */}
                       <td className="py-3 px-4 whitespace-nowrap">
-                        <div className="font-mono font-bold text-xs text-blue-700">{po.poNumber}</div>
+                        <div className="font-mono font-bold text-xs text-[#0b7a72]">{po.poNumber}</div>
                         <div className="text-[11px] text-slate-400 font-mono">{po.requisitionId}</div>
                         <div className="mt-1">
                           <SourceBadge system={po.sourceSystem} recordId={po.poNumber} lastSynced={po.lastSynced} compact />
@@ -369,17 +370,17 @@ export const MyOrdersScreen: React.FC = () => {
 
                       {/* Requester & Lab */}
                       <td className="py-3 px-4 whitespace-nowrap">
-                        <div className="font-semibold text-slate-900">{po.requesterName}</div>
+                        <div className="font-semibold text-[#0b2545]">{po.requesterName}</div>
                         <div className="text-[11px] text-slate-500">{po.requesterLab}</div>
                       </td>
 
                       {/* Chemical & Grade */}
                       <td className="py-3 px-4 max-w-xs">
-                        <div className="font-semibold text-slate-900 flex items-center gap-1.5">
+                        <div className="font-semibold text-[#0b2545] flex items-center gap-1.5">
                           <span>{po.chemicalName}</span>
                           {po.isColdChain && (
                             <span title="Cold Chain (2°C - 8°C)">
-                              <Snowflake className="w-3.5 h-3.5 text-cyan-600 shrink-0" />
+                              <Snowflake className="w-3.5 h-3.5 text-[#0b7a72] shrink-0" />
                             </span>
                           )}
                           {po.hazardClass.includes('Flammable') && (
@@ -394,8 +395,8 @@ export const MyOrdersScreen: React.FC = () => {
                       </td>
 
                       {/* Qty & Pack */}
-                      <td className="py-3 px-4 whitespace-nowrap font-mono">
-                        <strong className="text-slate-900 font-bold">
+                      <td className="py-3 px-4 whitespace-nowrap font-mono tabular-nums">
+                        <strong className="text-[#0b2545] font-bold">
                           {po.orderedQty} {po.unit}
                         </strong>
                         <span className="text-[11px] text-slate-400 block">
@@ -410,7 +411,7 @@ export const MyOrdersScreen: React.FC = () => {
                       </td>
 
                       {/* Expected Date */}
-                      <td className="py-3 px-4 whitespace-nowrap font-mono text-xs">
+                      <td className="py-3 px-4 whitespace-nowrap font-mono text-xs tabular-nums">
                         <div className={po.isDelayed ? 'text-rose-700 font-bold' : 'text-slate-800'}>
                           {po.expectedDeliveryDate}
                         </div>
@@ -421,8 +422,8 @@ export const MyOrdersScreen: React.FC = () => {
                       <td className="py-3 px-4 whitespace-nowrap">
                         {getStatusBadge(po.status, po.isDelayed)}
                         {po.receiptData && (
-                          <div className="text-[11px] text-emerald-700 font-mono mt-1 font-semibold flex items-center gap-1">
-                            <MapPin className="w-3 h-3 text-emerald-600 shrink-0" />
+                          <div className="text-[11px] text-[#0b7a72] font-mono mt-1 font-semibold flex items-center gap-1">
+                            <MapPin className="w-3 h-3 text-[#0e8f86] shrink-0" />
                             <span className="truncate max-w-[140px]">{po.receiptData.pickupLocation}</span>
                           </div>
                         )}
@@ -433,7 +434,7 @@ export const MyOrdersScreen: React.FC = () => {
                         {isReady ? (
                           <button
                             onClick={() => openPickupPass(po.poNumber)}
-                            className="px-2.5 py-1 text-xs font-semibold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 rounded-lg transition-colors cursor-pointer inline-flex items-center gap-1"
+                            className="px-2.5 py-1 text-xs font-semibold text-white bg-[#0b7a72] hover:bg-[#09645e] rounded-lg transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
                           >
                             <QrCode className="w-3.5 h-3.5" />
                             <span>Pickup Pass</span>
@@ -444,10 +445,10 @@ export const MyOrdersScreen: React.FC = () => {
                               setPrefilledPoForReceipt(po.poNumber);
                               setCurrentScreen('inv_receipt');
                             }}
-                            className="px-2.5 py-1 text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition-colors cursor-pointer inline-flex items-center gap-1"
+                            className="px-2.5 py-1 text-xs font-semibold text-[#0b7a72] bg-[#eaf4f3] hover:bg-[#d8eeec] border border-[#bfe6e2] rounded-lg transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
                             title="Receive this shipment in central store"
                           >
-                            <Package className="w-3.5 h-3.5 text-blue-600" />
+                            <Package className="w-3.5 h-3.5 text-[#0b7a72]" />
                             <span>Receive in Store</span>
                           </button>
                         ) : (

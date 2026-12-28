@@ -58,23 +58,24 @@ export const NotificationPreviewModal: React.FC = () => {
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b2545]/55 backdrop-blur-xs animate-in fade-in duration-150"
     >
       <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden max-h-[92vh] flex flex-col">
         {/* Header Bar */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50 shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-blue-600 text-white shadow-xs">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-[#f6f9f9] shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="p-2 rounded-xl bg-[#0b2545] text-[#bfe6e2] shrink-0">
               <Bell className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-blue-700 bg-blue-100/70 px-2 py-0.5 rounded border border-blue-200">
-                  DISPATCH SIMULATION
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 text-[11px] font-mono">
+                <span className="font-semibold text-[#0b7a72] uppercase tracking-wider">
+                  Dispatch Simulation
                 </span>
-                <span className="text-xs text-slate-500 font-mono">Real-Time Omnichannel Alert</span>
+                <span className="text-slate-300">·</span>
+                <span className="text-slate-500">Real-Time Omnichannel Alert</span>
               </div>
-              <h3 className="text-sm font-bold text-slate-900 mt-0.5">
+              <h3 className="text-sm font-bold text-[#0b2545] mt-0.5 truncate">
                 Chemical Arrival Notification: {notif.chemicalName}
               </h3>
             </div>
@@ -82,56 +83,56 @@ export const NotificationPreviewModal: React.FC = () => {
 
           <button
             onClick={handleClose}
-            className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-200/60 transition-colors cursor-pointer"
+            className="p-1.5 text-slate-400 hover:text-[#0b2545] rounded-lg hover:bg-slate-200/60 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Omnichannel Channel Tabs */}
-        <div className="flex items-center px-6 pt-3 border-b border-slate-200 bg-slate-50/50 gap-2 shrink-0">
+        <div className="flex items-center px-6 pt-3 border-b border-slate-200 bg-[#f6f9f9]/60 gap-2 shrink-0 overflow-x-auto">
           <button
             onClick={() => setActiveTab('email')}
-            className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg transition-all flex items-center gap-1.5 cursor-pointer border-b-2 ${
+            className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg transition-colors flex items-center gap-1.5 cursor-pointer border-b-2 whitespace-nowrap ${
               activeTab === 'email'
-                ? 'border-blue-600 text-blue-700 bg-white shadow-2xs'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
+                ? 'border-[#0b7a72] text-[#0b2545] bg-white'
+                : 'border-transparent text-slate-500 hover:text-[#0b2545]'
             }`}
           >
-            <Mail className="w-4 h-4 text-blue-600" />
+            <Mail className="w-4 h-4 text-[#0b7a72]" />
             <span>Corporate Email (Outlook)</span>
           </button>
 
           <button
             onClick={() => setActiveTab('teams')}
-            className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg transition-all flex items-center gap-1.5 cursor-pointer border-b-2 ${
+            className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg transition-colors flex items-center gap-1.5 cursor-pointer border-b-2 whitespace-nowrap ${
               activeTab === 'teams'
-                ? 'border-indigo-600 text-indigo-700 bg-white shadow-2xs'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
+                ? 'border-[#0b7a72] text-[#0b2545] bg-white'
+                : 'border-transparent text-slate-500 hover:text-[#0b2545]'
             }`}
           >
-            <MessageSquare className="w-4 h-4 text-indigo-600" />
+            <MessageSquare className="w-4 h-4 text-[#0b7a72]" />
             <span>MS Teams / WhatsApp Bot</span>
           </button>
 
           <button
             onClick={() => setActiveTab('inapp')}
-            className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg transition-all flex items-center gap-1.5 cursor-pointer border-b-2 ${
+            className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg transition-colors flex items-center gap-1.5 cursor-pointer border-b-2 whitespace-nowrap ${
               activeTab === 'inapp'
-                ? 'border-emerald-600 text-emerald-700 bg-white shadow-2xs'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
+                ? 'border-[#0b7a72] text-[#0b2545] bg-white'
+                : 'border-transparent text-slate-500 hover:text-[#0b2545]'
             }`}
           >
-            <Bell className="w-4 h-4 text-emerald-600" />
+            <Bell className="w-4 h-4 text-[#0b7a72]" />
             <span>In-App Pickup Pass</span>
           </button>
 
           <button
             onClick={() => setActiveTab('audit')}
-            className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg transition-all flex items-center gap-1.5 cursor-pointer border-b-2 ${
+            className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg transition-colors flex items-center gap-1.5 cursor-pointer border-b-2 whitespace-nowrap ${
               activeTab === 'audit'
-                ? 'border-slate-700 text-slate-900 bg-white shadow-2xs'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
+                ? 'border-[#0b2545] text-[#0b2545] bg-white'
+                : 'border-transparent text-slate-500 hover:text-[#0b2545]'
             }`}
           >
             <Clock className="w-4 h-4 text-slate-500" />
@@ -157,7 +158,7 @@ export const NotificationPreviewModal: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-slate-500 font-medium">To:</span>
-                  <span className="font-semibold text-blue-700">
+                  <span className="font-semibold text-[#0b7a72]">
                     {notif.recipientName} &lt;{notif.recipientEmail}&gt;
                   </span>
                 </div>
@@ -204,8 +205,8 @@ export const NotificationPreviewModal: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-slate-500 block text-[11px]">Pickup Location:</span>
-                    <span className="font-bold text-blue-700 flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                    <span className="font-bold text-[#0b7a72] flex items-center gap-1">
+                      <MapPin className="w-3.5 h-3.5 text-[#0b7a72] shrink-0" />
                       <span>{notif.pickupLocation}</span>
                     </span>
                   </div>
@@ -236,19 +237,19 @@ export const NotificationPreviewModal: React.FC = () => {
                 </div>
 
                 {/* Pickup Passcode Action Box */}
-                <div className="p-3.5 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-200 flex items-center justify-between">
+                <div className="p-3.5 bg-[#f0f8f7] rounded-xl border border-[#bfe6e2] flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] text-blue-700 font-medium block">
+                    <span className="text-[11px] text-[#0b7a72] font-medium block">
                       Present at Counter for Digital Sign-off:
                     </span>
-                    <span className="font-mono font-bold text-base text-blue-950 tracking-wide">
+                    <span className="font-mono font-bold text-base text-[#0b2545] tracking-wide">
                       {notif.pickupCode}
                     </span>
                   </div>
 
                   <button
                     onClick={handleCopyCode}
-                    className="px-3 py-1.5 text-xs font-semibold text-blue-800 bg-white border border-blue-200 hover:bg-blue-50 rounded-lg shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-semibold text-[#0b2545] bg-white border border-[#bfe6e2] hover:bg-[#eaf4f3] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     {copiedCode ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedCode ? 'Copied' : 'Copy Code'}</span>
@@ -269,14 +270,14 @@ export const NotificationPreviewModal: React.FC = () => {
               <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-3">
                 {/* Bot Profile Header */}
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-xs">
-                    🤖
+                  <div className="w-8 h-8 rounded-full bg-[#0b2545] text-[#bfe6e2] flex items-center justify-center font-bold text-xs">
+                    M
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-slate-900 text-xs">Morphisum Inventory Assistant</span>
-                      <span className="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-mono font-semibold">
-                        BOT
+                      <span className="font-bold text-[#0b2545] text-xs">Morphisum Inventory Assistant</span>
+                      <span className="text-[11px] font-mono font-semibold text-[#0b7a72]">
+                        · BOT
                       </span>
                     </div>
                     <span className="text-[11px] text-slate-400 font-mono">Today at {notif.sentAt.slice(11, 16)} UTC</span>
@@ -284,12 +285,12 @@ export const NotificationPreviewModal: React.FC = () => {
                 </div>
 
                 {/* Teams Card Body */}
-                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-3 border-l-4 border-l-indigo-600">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-900 text-sm">
-                      📦 Package Ready for Pickup!
+                <div className="p-4 bg-[#f6f9f9] rounded-xl border border-slate-200 text-xs space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-[#0b2545] text-sm">
+                      Package Ready for Pickup
                     </span>
-                    <span className="font-mono text-xs font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">
+                    <span className="font-mono text-xs font-semibold text-[#0b7a72]">
                       {notif.poNumber}
                     </span>
                   </div>
@@ -301,7 +302,7 @@ export const NotificationPreviewModal: React.FC = () => {
                   <div className="space-y-1.5 bg-white p-3 rounded-lg border border-slate-200 font-mono text-[11px]">
                     <div className="flex justify-between">
                       <span className="text-slate-500">Chemical:</span>
-                      <span className="font-bold text-slate-900">{notif.chemicalName}</span>
+                      <span className="font-bold text-[#0b2545]">{notif.chemicalName}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">Qty / Lot:</span>
@@ -309,11 +310,11 @@ export const NotificationPreviewModal: React.FC = () => {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">Location:</span>
-                      <span className="text-blue-700 font-bold">{notif.pickupLocation}</span>
+                      <span className="text-[#0b7a72] font-bold">{notif.pickupLocation}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">Passcode:</span>
-                      <span className="text-indigo-700 font-bold">{notif.pickupCode}</span>
+                      <span className="text-[#0b2545] font-bold">{notif.pickupCode}</span>
                     </div>
                   </div>
 
@@ -328,7 +329,7 @@ export const NotificationPreviewModal: React.FC = () => {
                         handleClose();
                         setCurrentScreen('inv_handover');
                       }}
-                      className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer text-xs"
+                      className="px-3.5 py-1.5 bg-[#0b7a72] hover:bg-[#09645e] text-white font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer text-xs"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Confirm Collection</span>
@@ -336,7 +337,7 @@ export const NotificationPreviewModal: React.FC = () => {
 
                     <button
                       onClick={handleCopyCode}
-                      className="px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium rounded-lg shadow-2xs transition-colors cursor-pointer text-xs"
+                      className="px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium rounded-lg transition-colors cursor-pointer text-xs"
                     >
                       {copiedCode ? 'Copied' : 'Copy Passcode'}
                     </button>
@@ -349,13 +350,13 @@ export const NotificationPreviewModal: React.FC = () => {
           {/* TAB 3: In-App Pickup Pass */}
           {activeTab === 'inapp' && (
             <div className="space-y-4 animate-in fade-in duration-150">
-              <div className="p-6 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl shadow-md space-y-4">
+              <div className="p-6 bg-[#0b2545] text-white rounded-2xl space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-white/10">
                   <div className="flex items-center gap-2">
-                    <QrCode className="w-5 h-5 text-cyan-400" />
+                    <QrCode className="w-5 h-5 text-[#bfe6e2]" />
                     <span className="font-bold text-sm tracking-tight">STORE PICKUP PASS</span>
                   </div>
-                  <span className="px-2 py-0.5 bg-cyan-500/20 text-cyan-300 font-mono text-[11px] rounded border border-cyan-400/30 font-semibold">
+                  <span className="text-[#bfe6e2] font-mono text-[11px] font-semibold">
                     ACTIVE
                   </span>
                 </div>
@@ -370,7 +371,7 @@ export const NotificationPreviewModal: React.FC = () => {
 
                 {/* Staging Desk Map Box */}
                 <div className="p-4 bg-white/10 rounded-xl border border-white/15 space-y-2">
-                  <div className="flex items-center gap-2 text-cyan-300 font-bold text-xs">
+                  <div className="flex items-center gap-2 text-[#bfe6e2] font-bold text-xs">
                     <MapPin className="w-4 h-4 shrink-0" />
                     <span>Collection Location:</span>
                   </div>
@@ -379,12 +380,12 @@ export const NotificationPreviewModal: React.FC = () => {
                 </div>
 
                 {/* QR Code Graphic & Passcode */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-white text-slate-900 rounded-xl">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-white text-[#0b2545] rounded-xl">
                   <div className="space-y-0.5 text-center sm:text-left">
                     <span className="text-[11px] font-mono text-slate-500 block uppercase">
                       One-Time Pickup Passcode
                     </span>
-                    <span className="text-2xl font-mono font-bold text-blue-700 tracking-wider">
+                    <span className="text-2xl font-mono font-bold text-[#0b7a72] tracking-wider">
                       {notif.pickupCode}
                     </span>
                     <span className="text-[11px] text-slate-500 block font-mono">
@@ -392,8 +393,8 @@ export const NotificationPreviewModal: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="p-2 border border-slate-300 rounded-lg bg-slate-50 text-center shrink-0">
-                    <div className="w-24 h-24 bg-slate-900 text-white rounded flex flex-col items-center justify-center p-1.5 font-mono text-[11px] leading-tight text-center">
+                  <div className="p-2 border border-slate-200 rounded-lg bg-[#f6f9f9] text-center shrink-0">
+                    <div className="w-24 h-24 bg-[#0b2545] text-white rounded flex flex-col items-center justify-center p-1.5 font-mono text-[11px] leading-tight text-center">
                       <QrCode className="w-12 h-12 text-white mb-1" />
                       <span>{notif.poNumber}</span>
                     </div>
@@ -406,7 +407,7 @@ export const NotificationPreviewModal: React.FC = () => {
                       handleClose();
                       setCurrentScreen('inv_handover');
                     }}
-                    className="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-lg shadow-sm transition-colors text-xs flex items-center gap-2 cursor-pointer"
+                    className="px-4 py-2 bg-[#0b7a72] hover:bg-[#0e8f86] text-white font-semibold rounded-lg transition-colors text-xs flex items-center gap-2 cursor-pointer"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Proceed to Collection Handover Desk →</span>
@@ -478,7 +479,7 @@ export const NotificationPreviewModal: React.FC = () => {
                 handleClose();
                 setCurrentScreen('inv_handover');
               }}
-              className="px-4 py-2 font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
+              className="px-4 py-2 font-semibold text-white bg-[#0b7a72] hover:bg-[#09645e] rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
             >
               <span>Go to Pickup Handover →</span>
             </button>

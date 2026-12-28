@@ -17,7 +17,7 @@ export const LineageModal: React.FC = () => {
           endpoint: 'https://eln.pharma-morphisum.internal/api/v2/entries',
           dbTable: 'eln_experiment_notebooks_prod',
           icon: FileCode,
-          tagColor: 'text-indigo-700 bg-indigo-50 border-indigo-200',
+          tagColor: 'text-[#0b2545] bg-[#eaf4f3] border-[#bfe6e2]',
         };
       case 'LIMS':
         return {
@@ -25,7 +25,7 @@ export const LineageModal: React.FC = () => {
           endpoint: 'https://lims.pharma-morphisum.internal/rest/standards_registry',
           dbTable: 'lims_standard_lots_v3',
           icon: Database,
-          tagColor: 'text-cyan-800 bg-cyan-50 border-cyan-200',
+          tagColor: 'text-[#0b7a72] bg-[#eaf4f3] border-[#bfe6e2]',
         };
       case 'QMS':
         return {
@@ -33,7 +33,7 @@ export const LineageModal: React.FC = () => {
           endpoint: 'https://veeva.pharma-morphisum.internal/api/v24.2/documents',
           dbTable: 'qms_controlled_sops_and_events',
           icon: ShieldCheck,
-          tagColor: 'text-purple-800 bg-purple-50 border-purple-200',
+          tagColor: 'text-[#0b2545] bg-slate-100 border-slate-200',
         };
       case 'SAP Ariba':
       case 'ERP':
@@ -50,7 +50,7 @@ export const LineageModal: React.FC = () => {
           endpoint: 'https://gateway.pharma-morphisum.internal/rest',
           dbTable: 'federated_records',
           icon: Database,
-          tagColor: 'text-slate-800 bg-slate-50 border-slate-200',
+          tagColor: 'text-slate-700 bg-slate-50 border-slate-200',
         };
     }
   };
@@ -79,27 +79,30 @@ export const LineageModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-      <div className="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b2545]/55 backdrop-blur-xs">
+      <div className="bg-white rounded-xl shadow-2xl border border-slate-200/90 w-full max-w-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
-          <div className="flex items-center gap-3">
-            <div className={`p-2 rounded-lg border ${info.tagColor}`}>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200/80 bg-[#f6f9f9]">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className={`p-2 rounded-lg border shrink-0 ${info.tagColor}`}>
               <Icon className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-base font-semibold text-slate-900">Source System Lineage</h3>
-                <span className="text-xs font-mono font-medium px-2 py-0.5 rounded bg-slate-200/80 text-slate-700">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 text-xs text-slate-500">
+                <h3 className="text-base font-bold text-[#0b2545] tracking-tight">Source System Lineage</h3>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono tabular-nums font-semibold text-[#0b7a72]">
                   {recordId}
                 </span>
               </div>
-              <p className="text-xs text-slate-500">{info.systemName}</p>
+              <p className="text-xs text-slate-500 truncate">{info.systemName}</p>
             </div>
           </div>
           <button
+            type="button"
             onClick={closeLineageModal}
-            className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-200/60 transition-colors"
+            className="p-1.5 text-slate-400 hover:text-[#0b2545] rounded-lg hover:bg-slate-200/60 transition-colors cursor-pointer shrink-0"
+            aria-label="Close lineage inspector"
           >
             <X className="w-5 h-5" />
           </button>
@@ -108,36 +111,36 @@ export const LineageModal: React.FC = () => {
         {/* Body */}
         <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
           {/* Read-only verification notice */}
-          <div className="flex items-start gap-3 p-3.5 bg-blue-50/70 border border-blue-200/80 rounded-lg text-xs text-blue-900 leading-relaxed">
-            <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-3 p-3.5 bg-[#f0f8f7] border border-[#bfe6e2] rounded-lg text-xs text-[#0b2545] leading-relaxed">
+            <CheckCircle2 className="w-4 h-4 text-[#0b7a72] shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold mb-0.5">Verified Read-Only Direct Reference</p>
-              <p className="text-blue-700">
-                This record is referenced directly via federated API from <strong>{info.systemName}</strong>. 
+              <p className="font-semibold mb-0.5">Verified read-only direct reference</p>
+              <p className="text-slate-600">
+                This record is referenced directly via federated API from <strong className="text-[#0b2545]">{info.systemName}</strong>.
                 Morphisum never creates duplicate shadow copies of GMP source data, eliminating reconciliation discrepancies.
               </p>
             </div>
           </div>
 
-          {/* Traceability Metadata Grid */}
-          <div className="grid grid-cols-2 gap-4 text-xs">
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-              <span className="text-slate-500 block mb-1">Source Table / Domain</span>
-              <span className="font-mono font-medium text-slate-900">{info.dbTable}</span>
+          {/* Hairline-divided Traceability Metadata */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-xs py-2 border-y border-slate-100">
+            <div>
+              <span className="text-slate-500 block mb-0.5">Source table / domain</span>
+              <span className="font-mono font-medium text-[#0b2545]">{info.dbTable}</span>
             </div>
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-              <span className="text-slate-500 block mb-1">Last Sync Check</span>
-              <span className="font-mono font-medium text-slate-900">{lastSynced} (0 conflicts)</span>
+            <div>
+              <span className="text-slate-500 block mb-0.5">Last sync check</span>
+              <span className="font-mono tabular-nums font-medium text-[#0b2545]">{lastSynced} (0 conflicts)</span>
             </div>
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-              <span className="text-slate-500 block mb-1">21 CFR Part 11 Integrity Hash</span>
-              <span className="font-mono text-slate-900 text-[11px] truncate block" title="SHA-256 Checksum verified">
+            <div>
+              <span className="text-slate-500 block mb-0.5">21 CFR Part 11 integrity hash</span>
+              <span className="font-mono text-[#0b2545] text-[11px] truncate block" title="SHA-256 Checksum verified">
                 SHA256: 9f83ac428172bda0911762e88a09cf11b7d4
               </span>
             </div>
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-              <span className="text-slate-500 block mb-1">Integration Endpoint</span>
-              <span className="font-mono text-[11px] text-slate-900 truncate block">
+            <div>
+              <span className="text-slate-500 block mb-0.5">Integration endpoint</span>
+              <span className="font-mono text-[11px] text-[#0b2545] truncate block">
                 {info.endpoint}
               </span>
             </div>
@@ -145,39 +148,40 @@ export const LineageModal: React.FC = () => {
 
           {/* Cross-System Traceability Map */}
           <div>
-            <h4 className="text-xs font-semibold text-slate-700 mb-2">Cross-System Federation Pathway</h4>
-            <div className="flex items-center gap-2 p-3 bg-slate-100 rounded-lg text-xs font-mono text-slate-700 overflow-x-auto">
-              <span className="font-medium text-indigo-700">{system}:{recordId}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              <span className="font-medium text-slate-900">Morphisum Enterprise Bus</span>
-              <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              <span className="font-medium text-blue-700">QA Impact Engine</span>
+            <h4 className="text-xs font-semibold text-[#0b2545] mb-2">Cross-system federation pathway</h4>
+            <div className="flex items-center gap-2 px-3.5 py-2.5 bg-[#f6f9f9] border border-slate-200/80 rounded-lg text-xs font-mono text-slate-700 overflow-x-auto">
+              <span className="font-semibold text-[#0b7a72] whitespace-nowrap">{system}:{recordId}</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#0e8f86] shrink-0" />
+              <span className="font-semibold text-[#0b2545] whitespace-nowrap">Morphisum Enterprise Bus</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#0e8f86] shrink-0" />
+              <span className="font-semibold text-[#0b7a72] whitespace-nowrap">QA Impact Engine</span>
             </div>
           </div>
 
           {/* Live federated payload */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <h4 className="text-xs font-semibold text-slate-700">Raw Source API Payload (Read-Only)</h4>
-              <span className="text-[11px] font-mono text-slate-400">Content-Type: application/json</span>
+              <h4 className="text-xs font-semibold text-[#0b2545]">Raw source API payload (read-only)</h4>
+              <span className="text-[11px] font-mono text-slate-400">application/json</span>
             </div>
-            <pre className="p-3 bg-slate-950 text-slate-200 rounded-lg font-mono text-[11px] leading-relaxed overflow-x-auto border border-slate-800">
+            <pre className="p-3.5 bg-[#0b2545] text-[#e2f2f0] rounded-lg font-mono text-[11px] leading-relaxed overflow-x-auto">
               {JSON.stringify(samplePayload, null, 2)}
             </pre>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-6 py-3.5 bg-slate-50 border-t border-slate-200 text-xs">
-          <span className="text-slate-500 flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            Audit-locked & tamper-evident
+        <div className="flex items-center justify-between px-6 py-3.5 bg-[#f6f9f9] border-t border-slate-200/80 text-xs">
+          <span className="text-slate-600 flex items-center gap-1.5">
+            <ShieldCheck className="w-4 h-4 text-[#0b7a72]" />
+            Audit-locked &amp; tamper-evident
           </span>
           <button
+            type="button"
             onClick={closeLineageModal}
-            className="px-4 py-2 text-xs font-medium text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold text-white bg-[#0b2545] hover:bg-[#13355f] rounded-lg transition-colors cursor-pointer"
           >
-            Close Inspector
+            Close inspector
           </button>
         </div>
       </div>

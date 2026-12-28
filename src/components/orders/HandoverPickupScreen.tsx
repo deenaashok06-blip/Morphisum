@@ -85,17 +85,18 @@ export const HandoverPickupScreen: React.FC = () => {
   return (
     <div className="p-8 space-y-6 max-w-7xl mx-auto">
       {/* Header Banner */}
-      <div className="p-6 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl shadow-md space-y-3">
+      <div className="p-6 bg-[#0b2545] text-white rounded-2xl space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-mono font-bold text-cyan-300 bg-cyan-500/20 px-2.5 py-0.5 rounded border border-cyan-400/30 uppercase tracking-wider">
-                CENTRAL STORE HANDOVER DESK
+            <div className="flex items-center gap-2 mb-1 text-xs font-mono">
+              <span className="font-semibold text-[#bfe6e2] uppercase tracking-wider">
+                Central Store Handover Desk
               </span>
-              <span className="text-xs text-slate-300 font-mono">Chain of Custody Handover</span>
+              <span className="text-slate-500">·</span>
+              <span className="text-slate-300">Chain of Custody Handover</span>
             </div>
             <h1 className="text-xl font-bold tracking-tight flex items-center gap-2.5">
-              <UserCheck className="w-6 h-6 text-cyan-400" />
+              <UserCheck className="w-5 h-5 text-[#bfe6e2]" />
               <span>Chemical Collection & Handover Desk</span>
             </h1>
             <p className="text-xs text-slate-300 mt-0.5 max-w-3xl leading-relaxed">
@@ -106,49 +107,49 @@ export const HandoverPickupScreen: React.FC = () => {
 
           <div className="text-right shrink-0">
             <span className="text-[11px] font-mono text-slate-400 block uppercase">Average Handover Time</span>
-            <span className="text-2xl font-mono font-bold text-cyan-400">3.8 Hours</span>
+            <span className="text-2xl font-mono font-bold text-[#bfe6e2] tabular-nums">3.8 Hours</span>
             <span className="text-[11px] text-slate-300 block">from arrival to bench</span>
           </div>
         </div>
       </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs">
+      {/* Hairline-divided KPI Strip */}
+      <div className="bg-white rounded-xl border border-slate-200 grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-200 overflow-hidden">
+        <div className="p-4">
           <span className="text-xs text-slate-500 font-medium block mb-1">Ready on Counter</span>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold font-mono text-emerald-700 tabular-nums">
+            <span className="text-2xl font-bold font-mono text-[#0b7a72] tabular-nums">
               {readyPackages.length}
             </span>
-            <span className="text-xs text-emerald-600 font-semibold">staged packages</span>
+            <span className="text-xs text-[#0b7a72] font-medium">staged packages</span>
           </div>
         </div>
 
-        <div className="p-4 bg-white rounded-xl border border-rose-200 shadow-2xs bg-rose-50/20">
-          <span className="text-xs text-rose-800 font-medium block mb-1">Overdue Pickups (&gt;24h)</span>
+        <div className="p-4 bg-rose-50/25">
+          <span className="text-xs text-rose-700 font-medium block mb-1">Overdue Pickups (&gt;24h)</span>
           <div className="flex items-baseline gap-2">
             <span className="text-2xl font-bold font-mono text-rose-700 tabular-nums">
               {overduePackages.length}
             </span>
-            <span className="text-xs text-rose-700 font-semibold">needs reminder</span>
+            <span className="text-xs text-rose-700 font-medium">needs reminder</span>
           </div>
         </div>
 
-        <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs">
+        <div className="p-4">
           <span className="text-xs text-slate-500 font-medium block mb-1">Handed Over / Collected</span>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold font-mono text-slate-900 tabular-nums">
+            <span className="text-2xl font-bold font-mono text-[#0b2545] tabular-nums">
               {collectedPackages.length}
             </span>
             <span className="text-xs text-slate-400">transferred to labs</span>
           </div>
         </div>
 
-        <div className="p-4 bg-white rounded-xl border border-blue-200 shadow-2xs bg-blue-50/20">
-          <span className="text-xs text-blue-800 font-medium block mb-1">Stock Auto-Updated</span>
+        <div className="p-4 bg-[#f0f8f7]">
+          <span className="text-xs text-[#0b7a72] font-medium block mb-1">Stock Auto-Updated</span>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold font-mono text-blue-700 tabular-nums">100%</span>
-            <span className="text-xs text-blue-700 font-semibold">ERP linked</span>
+            <span className="text-2xl font-bold font-mono text-[#0b7a72] tabular-nums">100%</span>
+            <span className="text-xs text-[#0b7a72] font-medium">ERP linked</span>
           </div>
         </div>
       </div>
@@ -171,16 +172,17 @@ export const HandoverPickupScreen: React.FC = () => {
               <div key={po.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-xs text-blue-700">{po.poNumber}</span>
+                    <span className="font-mono font-bold text-xs text-[#0b7a72]">{po.poNumber}</span>
                     <span className="text-slate-300">·</span>
-                    <h4 className="font-bold text-slate-900 text-xs">{po.chemicalName}</h4>
-                    <span className="px-2 py-0.5 bg-rose-100 text-rose-800 text-[11px] font-mono font-bold rounded">
+                    <h4 className="font-bold text-[#0b2545] text-xs">{po.chemicalName}</h4>
+                    <span className="text-slate-300">·</span>
+                    <span className="text-rose-700 text-[11px] font-mono font-semibold">
                       Uncollected for 38h
                     </span>
                   </div>
                   <div className="text-[11px] text-slate-600 flex flex-wrap items-center gap-3">
                     <span>Requester: <strong>{po.requesterName}</strong> ({po.requesterLab})</span>
-                    <span>Staging: <strong className="text-blue-700">{po.receiptData?.pickupLocation}</strong></span>
+                    <span>Staging: <strong className="text-[#0b7a72]">{po.receiptData?.pickupLocation}</strong></span>
                     <span>Received: {po.receiptData?.receivedDate}</span>
                   </div>
                 </div>
@@ -188,7 +190,7 @@ export const HandoverPickupScreen: React.FC = () => {
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => sendPickupReminder(po.poNumber)}
-                    className="px-3.5 py-2 text-xs font-bold text-rose-800 bg-rose-100 hover:bg-rose-200 border border-rose-300 rounded-lg shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 text-xs font-semibold text-rose-800 bg-rose-100 hover:bg-rose-200 border border-rose-300 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                   >
                     <Bell className="w-3.5 h-3.5 text-rose-600" />
                     <span>Send Pickup Reminder Email & Teams</span>
@@ -196,7 +198,7 @@ export const HandoverPickupScreen: React.FC = () => {
 
                   <button
                     onClick={() => openHandoverModal(po)}
-                    className="px-3.5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 text-xs font-semibold text-white bg-[#0b7a72] hover:bg-[#09645e] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Sign Out Handover</span>
@@ -228,7 +230,7 @@ export const HandoverPickupScreen: React.FC = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search by PO, chemist, or location..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
             />
           </div>
         </div>
@@ -258,20 +260,20 @@ export const HandoverPickupScreen: React.FC = () => {
                   <tr key={po.id} className="hover:bg-slate-50/80 transition-colors">
                     {/* PO & Chemical */}
                     <td className="py-3 px-4 whitespace-nowrap">
-                      <div className="font-mono font-bold text-xs text-blue-700">{po.poNumber}</div>
-                      <div className="font-semibold text-slate-900 mt-0.5">{po.chemicalName}</div>
+                      <div className="font-mono font-bold text-xs text-[#0b7a72]">{po.poNumber}</div>
+                      <div className="font-semibold text-[#0b2545] mt-0.5">{po.chemicalName}</div>
                       <span className="text-[11px] text-slate-500 font-mono">{po.supplier}</span>
                     </td>
 
                     {/* Requester & Lab */}
                     <td className="py-3 px-4 whitespace-nowrap">
-                      <div className="font-semibold text-slate-900">{po.requesterName}</div>
+                      <div className="font-semibold text-[#0b2545]">{po.requesterName}</div>
                       <div className="text-[11px] text-slate-500">{po.requesterLab}</div>
                     </td>
 
                     {/* Quantity & Lot */}
-                    <td className="py-3 px-4 whitespace-nowrap font-mono">
-                      <div className="font-bold text-slate-900">
+                    <td className="py-3 px-4 whitespace-nowrap font-mono tabular-nums">
+                      <div className="font-bold text-[#0b2545]">
                         {po.receiptData?.quantityReceived || po.orderedQty} {po.unit}
                       </div>
                       <div className="text-[11px] text-slate-400 font-mono">
@@ -281,8 +283,8 @@ export const HandoverPickupScreen: React.FC = () => {
 
                     {/* Staging Location */}
                     <td className="py-3 px-4 whitespace-nowrap">
-                      <span className="font-semibold text-blue-800 flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                      <span className="font-semibold text-[#0b7a72] flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-[#0e8f86] shrink-0" />
                         <span>{po.receiptData?.pickupLocation || 'Counter A'}</span>
                       </span>
                       <span className="text-[11px] text-slate-500 block font-mono pl-4">
@@ -292,13 +294,13 @@ export const HandoverPickupScreen: React.FC = () => {
 
                     {/* Pickup Passcode */}
                     <td className="py-3 px-4 whitespace-nowrap">
-                      <span className="font-mono font-bold text-xs bg-slate-100 text-slate-800 px-2 py-0.5 rounded border border-slate-200">
+                      <span className="font-mono font-bold text-xs text-[#0b2545]">
                         PK-{po.requesterName.split(' ')[0].toUpperCase()}-{po.poNumber.slice(-3)}
                       </span>
                     </td>
 
                     {/* Received Time */}
-                    <td className="py-3 px-4 whitespace-nowrap font-mono text-[11px] text-slate-600">
+                    <td className="py-3 px-4 whitespace-nowrap font-mono text-[11px] text-slate-600 tabular-nums">
                       {po.receiptData?.receivedDate || 'Today'}
                     </td>
 
@@ -306,7 +308,7 @@ export const HandoverPickupScreen: React.FC = () => {
                     <td className="py-3 px-4 whitespace-nowrap text-right space-x-1.5">
                       <button
                         onClick={() => openHandoverModal(po)}
-                        className="px-3 py-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1"
+                        className="px-3 py-1.5 text-xs font-semibold text-white bg-[#0b7a72] hover:bg-[#09645e] rounded-lg transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Sign Out Handover</span>
@@ -326,16 +328,16 @@ export const HandoverPickupScreen: React.FC = () => {
           onClick={(e) => {
             if (e.target === e.currentTarget) setActiveHandoverPo(null);
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b2545]/55 backdrop-blur-xs animate-in fade-in duration-150"
         >
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden flex flex-col">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-[#f6f9f9]">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-emerald-600 text-white shadow-xs">
+                <div className="p-2 rounded-xl bg-[#0b7a72] text-white shadow-xs">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Confirm Chemical Handover</h3>
+                  <h3 className="text-sm font-bold text-[#0b2545]">Confirm Chemical Handover</h3>
                   <span className="text-xs text-slate-500 font-mono">21 CFR Part 11 Digital Sign-Off</span>
                 </div>
               </div>
@@ -349,10 +351,10 @@ export const HandoverPickupScreen: React.FC = () => {
 
             <form onSubmit={handleConfirmHandover} className="p-6 space-y-4 text-xs">
               {/* Chemical Summary */}
-              <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                <span className="text-[11px] font-mono text-blue-700 font-bold block">{activeHandoverPo.poNumber}</span>
-                <h4 className="text-sm font-bold text-slate-900">{activeHandoverPo.chemicalName}</h4>
-                <div className="flex justify-between text-slate-600 font-mono text-[11px]">
+              <div className="p-4 bg-[#f6f9f9] rounded-xl border border-slate-200 space-y-2">
+                <span className="text-[11px] font-mono text-[#0b7a72] font-bold block">{activeHandoverPo.poNumber}</span>
+                <h4 className="text-sm font-bold text-[#0b2545]">{activeHandoverPo.chemicalName}</h4>
+                <div className="flex justify-between text-slate-600 font-mono text-[11px] tabular-nums">
                   <span>Quantity: <strong>{activeHandoverPo.receiptData?.quantityReceived || activeHandoverPo.orderedQty} {activeHandoverPo.unit}</strong></span>
                   <span>Lot: {activeHandoverPo.receiptData?.lotNumber}</span>
                 </div>
@@ -370,7 +372,7 @@ export const HandoverPickupScreen: React.FC = () => {
                   type="text"
                   value={collectorName}
                   onChange={(e) => setCollectorName(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
                   required
                 />
               </div>
@@ -384,7 +386,7 @@ export const HandoverPickupScreen: React.FC = () => {
                   type="text"
                   value={collectorRole}
                   onChange={(e) => setCollectorRole(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
                   required
                 />
               </div>
@@ -398,12 +400,12 @@ export const HandoverPickupScreen: React.FC = () => {
                   type="text"
                   value={handoverNotes}
                   onChange={(e) => setHandoverNotes(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
                 />
               </div>
 
-              <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-900 text-[11px] flex items-start gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <div className="p-3 bg-[#f0f8f7] rounded-xl border border-[#bfe6e2] text-[#0b2545] text-[11px] flex items-start gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#0b7a72] shrink-0 mt-0.5" />
                 <span>
                   Confirming handover will update the chemical container's location from Central Store to {activeHandoverPo.requesterLab} and record an immutable 21 CFR Part 11 audit log entry.
                 </span>
@@ -413,13 +415,13 @@ export const HandoverPickupScreen: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveHandoverPo(null)}
-                  className="px-4 py-2 font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-1.5"
+                  className="px-5 py-2 font-bold text-white bg-[#0b7a72] hover:bg-[#09645e] rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Confirm Handover & Transfer to Bench</span>

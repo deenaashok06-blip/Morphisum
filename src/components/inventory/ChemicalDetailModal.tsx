@@ -56,20 +56,20 @@ export const ChemicalDetailModal: React.FC = () => {
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b2545]/55 backdrop-blur-xs"
     >
       <div className="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-4xl overflow-hidden max-h-[90vh] flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50 shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-blue-100 text-blue-800">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-[#f6f9f9] shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="p-2 rounded-lg bg-[#eaf4f3] text-[#0b7a72] shrink-0">
               <Boxes className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-slate-900">{chem.name}</h3>
-                <span className="font-mono font-bold text-xs text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
-                  {chem.containerId}
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="text-base font-bold text-[#0b2545]">{chem.name}</h3>
+                <span className="font-mono font-semibold text-xs text-[#0b7a72] tabular-nums">
+                  · {chem.containerId}
                 </span>
               </div>
               <p className="text-xs text-slate-500">
@@ -79,7 +79,7 @@ export const ChemicalDetailModal: React.FC = () => {
           </div>
           <button
             onClick={handleClose}
-            className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-200/60 transition-colors cursor-pointer"
+            className="p-1.5 text-slate-400 hover:text-[#0b2545] rounded-lg hover:bg-slate-200/60 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -87,19 +87,19 @@ export const ChemicalDetailModal: React.FC = () => {
 
         {/* Scrollable Content */}
         <div className="p-6 space-y-6 overflow-y-auto text-xs">
-          {/* Quick Metrics & Gauge */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 min-w-0">
+          {/* Hairline-divided Quick Metrics Strip */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-slate-200 rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-slate-200 bg-[#f6f9f9]/60 overflow-hidden">
+            <div className="p-3.5 min-w-0">
               <span className="text-slate-500 block text-[11px] mb-0.5">Quantity Remaining</span>
-              <span className="font-mono font-bold text-base text-slate-900">
+              <span className="font-mono font-bold text-base text-[#0b2545] tabular-nums">
                 {chem.quantityRemaining} {chem.unit}
               </span>
               <span className="text-[11px] text-slate-500 block font-mono">Pack: {chem.packSize} {chem.unit}</span>
             </div>
 
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 min-w-0">
+            <div className="p-3.5 min-w-0">
               <span className="text-slate-500 block text-[11px] mb-0.5">Reorder Threshold</span>
-              <span className="font-mono font-bold text-base text-slate-900">
+              <span className="font-mono font-bold text-base text-[#0b2545] tabular-nums">
                 {chem.minThreshold} {chem.unit}
               </span>
               <span className={`text-[11px] font-semibold block ${chem.quantityRemaining <= chem.minThreshold ? 'text-amber-700' : 'text-emerald-700'}`}>
@@ -107,15 +107,15 @@ export const ChemicalDetailModal: React.FC = () => {
               </span>
             </div>
 
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 min-w-0">
+            <div className="p-3.5 min-w-0">
               <span className="text-slate-500 block text-[11px] mb-0.5">Expiration Date</span>
-              <span className="font-mono font-semibold text-sm text-slate-900 block">
+              <span className="font-mono font-semibold text-sm text-[#0b2545] block tabular-nums">
                 {chem.expiryDate}
               </span>
               <span className="text-[11px] text-slate-500 block font-mono truncate">Lot: {chem.lot}</span>
             </div>
 
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 min-w-0">
+            <div className="p-3.5 min-w-0">
               <span className="text-slate-500 block text-[11px] mb-0.5">Storage Condition</span>
               <span className="font-medium text-slate-800 break-words">
                 {chem.storageCondition}
@@ -124,10 +124,10 @@ export const ChemicalDetailModal: React.FC = () => {
           </div>
 
           {/* Stock Level Bar */}
-          <div className="space-y-1.5 p-3 bg-slate-50 rounded-lg border border-slate-200">
+          <div className="space-y-1.5">
             <div className="flex justify-between items-center text-[11px]">
-              <span className="text-slate-600 font-medium">Container Volume Level:</span>
-              <span className="font-mono font-bold text-slate-900">{percentRemaining.toFixed(0)}% Remaining</span>
+              <span className="text-slate-600 font-medium">Container Volume Level</span>
+              <span className="font-mono font-bold text-[#0b2545] tabular-nums">{percentRemaining.toFixed(0)}% Remaining</span>
             </div>
             <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
               <div
@@ -135,8 +135,8 @@ export const ChemicalDetailModal: React.FC = () => {
                   chem.status === 'Low Stock'
                     ? 'bg-amber-500'
                     : chem.status === 'Expiring Soon'
-                    ? 'bg-purple-500'
-                    : 'bg-emerald-500'
+                    ? 'bg-rose-500'
+                    : 'bg-[#0e8f86]'
                 }`}
                 style={{ width: `${Math.min(100, Math.max(0, percentRemaining))}%` }}
               ></div>
@@ -177,15 +177,15 @@ export const ChemicalDetailModal: React.FC = () => {
           </div>
 
           {/* End-to-End Traceability Chain */}
-          <div className="space-y-3 p-4 bg-slate-900 text-white rounded-xl shadow-inner">
+          <div className="space-y-3 p-4 bg-[#0b2545] text-white rounded-xl">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                <span className="w-2 h-2 rounded-full bg-[#bfe6e2] shrink-0"></span>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-100">
                   Chain of Custody (Ariba → Receipt → Handover → ELN → Count)
                 </h4>
               </div>
-              <span className="text-[11px] font-mono text-slate-300 bg-slate-800 px-2 py-0.5 rounded shrink-0 whitespace-nowrap">
+              <span className="text-[11px] font-mono text-[#bfe6e2] shrink-0 whitespace-nowrap">
                 GMP Audit Ready
               </span>
             </div>
@@ -203,36 +203,36 @@ export const ChemicalDetailModal: React.FC = () => {
               return (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
                   {/* Step 1: Ariba Order */}
-                  <div className="p-3 rounded-lg bg-slate-800/80 border border-slate-700/60 min-w-0 space-y-1">
-                    <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold text-blue-300">
+                  <div className="p-3 rounded-lg bg-white/8 border border-white/15 min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold text-[#bfe6e2]">
                       <span>1. Ariba PO</span>
-                      <span className="px-1.5 py-0.5 bg-blue-950 text-blue-200 rounded font-mono text-[11px] leading-none">Ordered</span>
+                      <span className="font-mono text-[10px] text-slate-300">Ordered</span>
                     </div>
-                    <div className="font-mono font-bold text-slate-100 text-[11px] truncate">{poNum}</div>
+                    <div className="font-mono font-bold text-white text-[11px] truncate">{poNum}</div>
                     <div className="text-[11px] text-slate-300 truncate">{requester}</div>
                     <div className="text-[11px] text-slate-400 font-mono">{po?.orderDate || '2026-09-15'}</div>
                   </div>
 
                   {/* Step 2: Receipt */}
-                  <div className="p-3 rounded-lg bg-slate-800/80 border border-slate-700/60 min-w-0 space-y-1">
+                  <div className="p-3 rounded-lg bg-white/8 border border-white/15 min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold text-amber-300">
                       <span>2. Receipt</span>
-                      <span className="px-1.5 py-0.5 bg-amber-950 text-amber-200 rounded font-mono text-[11px] leading-none">Logged</span>
+                      <span className="font-mono text-[10px] text-slate-300">Logged</span>
                     </div>
-                    <div className="font-mono text-slate-100 text-[11px] truncate">Lot: {chem.lot}</div>
+                    <div className="font-mono text-white text-[11px] truncate">Lot: {chem.lot}</div>
                     <div className="text-[11px] text-slate-300 truncate">{chem.receivedBy || 'Carlos Mendez'}</div>
                     <div className="text-[11px] text-slate-400 font-mono">{chem.receivedDate || '2026-09-18'}</div>
                   </div>
 
                   {/* Step 3: Collection Handover */}
-                  <div className={`p-3 rounded-lg border min-w-0 space-y-1 ${isCollected ? 'bg-slate-800/80 border-slate-700/60' : 'bg-amber-950/30 border-amber-500/40'}`}>
+                  <div className={`p-3 rounded-lg border min-w-0 space-y-1 ${isCollected ? 'bg-white/8 border-white/15' : 'bg-amber-950/30 border-amber-500/40'}`}>
                     <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold text-emerald-300">
                       <span>3. Handover</span>
-                      <span className={`px-1.5 py-0.5 rounded font-mono text-[11px] leading-none ${isCollected ? 'bg-emerald-950 text-emerald-200' : 'bg-amber-950 text-amber-200'}`}>
+                      <span className="font-mono text-[10px] text-slate-300">
                         {isCollected ? 'Done' : 'Ready'}
                       </span>
                     </div>
-                    <div className="text-[11px] font-medium text-slate-100 truncate">
+                    <div className="text-[11px] font-medium text-white truncate">
                       {isCollected ? requester : chem.location}
                     </div>
                     <div className="text-[11px] text-slate-300 truncate">Desk Verified</div>
@@ -240,14 +240,14 @@ export const ChemicalDetailModal: React.FC = () => {
                   </div>
 
                   {/* Step 4: ELN Usage */}
-                  <div className={`p-3 rounded-lg border min-w-0 space-y-1 ${hasEln ? 'bg-slate-800/80 border-slate-700/60' : 'bg-slate-800/40 border-slate-700/40'}`}>
-                    <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold text-purple-300">
+                  <div className={`p-3 rounded-lg border min-w-0 space-y-1 ${hasEln ? 'bg-white/8 border-white/15' : 'bg-white/5 border-white/10'}`}>
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold text-[#bfe6e2]">
                       <span>4. ELN</span>
-                      <span className="px-1.5 py-0.5 bg-purple-950 text-purple-200 rounded font-mono text-[11px] leading-none">
+                      <span className="font-mono text-[10px] text-slate-300">
                         {chem.deductionHistory.length} sync
                       </span>
                     </div>
-                    <div className="text-[11px] font-medium text-slate-100 truncate">
+                    <div className="text-[11px] font-medium text-white truncate">
                       {hasEln ? 'Auto-deducted' : 'Zero entry'}
                     </div>
                     <div className="text-[11px] text-slate-300 truncate">
@@ -259,12 +259,12 @@ export const ChemicalDetailModal: React.FC = () => {
                   </div>
 
                   {/* Step 5: Cycle Count */}
-                  <div className={`p-3 rounded-lg border min-w-0 space-y-1 ${hasCycleCount ? 'bg-slate-800/80 border-slate-700/60' : 'bg-slate-800/40 border-slate-700/40'}`}>
-                    <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold text-cyan-300">
+                  <div className={`p-3 rounded-lg border min-w-0 space-y-1 ${hasCycleCount ? 'bg-white/8 border-white/15' : 'bg-white/5 border-white/10'}`}>
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold text-[#bfe6e2]">
                       <span>5. Audit</span>
-                      <span className="px-1.5 py-0.5 bg-cyan-950 text-cyan-200 rounded font-mono text-[11px] leading-none">OK</span>
+                      <span className="font-mono text-[10px] text-slate-300">OK</span>
                     </div>
-                    <div className="text-[11px] font-medium text-slate-100 truncate">
+                    <div className="text-[11px] font-medium text-white truncate">
                       Cycle Count
                     </div>
                     <div className="text-[11px] text-slate-300 truncate">
@@ -335,11 +335,11 @@ export const ChemicalDetailModal: React.FC = () => {
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-6 py-3.5 bg-slate-50 border-t border-slate-200 text-xs shrink-0">
+        <div className="flex items-center justify-between px-6 py-3.5 bg-[#f6f9f9] border-t border-slate-200 text-xs shrink-0">
           <SourceBadge system={chem.sourceSystem} recordId={chem.sourceRecordId} lastSynced={chem.lastSynced} />
           <button
             onClick={handleClose}
-            className="px-4 py-2 font-medium text-slate-700 hover:text-slate-900 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+            className="px-4 py-2 font-semibold text-white bg-[#0b2545] hover:bg-[#13355f] rounded-lg transition-colors cursor-pointer"
           >
             Close Details
           </button>

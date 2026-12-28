@@ -1,8 +1,20 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import { LIFECYCLE_STAGES } from '../../data/traceData';
 import { LifecycleStageId } from '../../types/trace';
-import { AlertCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
+import {
+  FlaskConical,
+  Beaker,
+  Gauge,
+  ArrowLeftRight,
+  Factory,
+  Pill,
+  Package,
+  QrCode,
+  Truck,
+} from 'lucide-react';
+import { MORPHISUM_COLORS } from '../landing/MorphisumAnimatedLogo';
 
 interface TracePipelineStripProps {
   onSelectStage?: (stageId: LifecycleStageId) => void;
@@ -10,12 +22,28 @@ interface TracePipelineStripProps {
   compact?: boolean;
 }
 
+const STAGE_ICONS: Record<LifecycleStageId, React.ComponentType<{ className?: string }>> = {
+  1: FlaskConical,
+  2: Beaker,
+  3: Gauge,
+  4: ArrowLeftRight,
+  5: Factory,
+  6: Pill,
+  7: Package,
+  8: QrCode,
+  9: Truck,
+};
+
+/**
+ * Sleek horizontal lifecycle rail connecting all 9 stages with distinct pharma icons
+ * and a calm animated flow signal — zero heavy card clutter.
+ */
 export const TracePipelineStrip: React.FC<TracePipelineStripProps> = ({
   onSelectStage,
   selectedStageId,
-  compact = false,
 }) => {
   const { traceBatches, setCurrentScreen, setSelectedTraceStageId } = useApp();
+  const prefersReducedMotion = useReducedMotion();
 
   const handleStageClick = (stageId: LifecycleStageId) => {
     if (onSelectStage) {
@@ -26,101 +54,123 @@ export const TracePipelineStrip: React.FC<TracePipelineStripProps> = ({
     }
   };
 
+  const activeCount = traceBatches.filter((b) => !b.isStuck).length;
+  const stuckTotal = traceBatches.filter((b) => b.isStuck).length;
+
   return (
-    <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-4 space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0"></span>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
-            End-to-End Lifecycle Pipeline (API & Drug Product Chains)
-          </h3>
-        </div>
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 font-mono shrink-0">
-          <span className="flex items-center gap-1.5 whitespace-nowrap">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Active ({traceBatches.filter((b) => !b.isStuck).length})
+    <section className="py-5 border-b border-slate-200/80 space-y-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex flex-wrap items-baseline gap-2.5">
+          <h2
+            className="text-sm font-bold tracking-tight"
+            style={{ color: MORPHISUM_COLORS.navy }}
+          >
+            Lifecycle flow
+          </h2>
+          <span className="text-xs text-slate-500">
+            Select any stage to open active lots
           </span>
-          <span className="flex items-center gap-1.5 whitespace-nowrap">
-            <span className="w-2 h-2 rounded-full bg-rose-500"></span> Stuck ({traceBatches.filter((b) => b.isStuck).length})
+        </div>
+
+        <div className="flex items-center gap-3 text-xs font-mono tabular-nums text-slate-500">
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              className="w-2 h-2 rounded-full"
+              style={{ backgroundColor: MORPHISUM_COLORS.teal }}
+            />
+            {activeCount} active
+          </span>
+          <span aria-hidden="true" className="text-slate-300">
+            ·
+          </span>
+          <span
+            className={`inline-flex items-center gap-1.5 ${
+              stuckTotal > 0 ? 'text-rose-700 font-semibold' : ''
+            }`}
+          >
+            <span className="w-2 h-2 rounded-full bg-rose-600" />
+            {stuckTotal} stuck
           </span>
         </div>
       </div>
 
-      {/* Responsive Pipeline Grid — zero text overflow on 1024px–1440px+ */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 2xl:grid-cols-9 gap-2.5 pt-1">
-        {LIFECYCLE_STAGES.map((stage, idx) => {
-          const batchesInStage = traceBatches.filter((b) => b.stage === stage.id);
-          const stuckCount = batchesInStage.filter((b) => b.isStuck).length;
-          const isSelected = selectedStageId === stage.id;
-          const isApiChain = stage.chain === 'API';
+      {/* Scrollable Horizontal Rail (fits cleanly across desktop without stacking boxes) */}
+      <div className="overflow-x-auto pb-1">
+        <div className="relative min-w-[780px] lg:min-w-0 grid grid-cols-9 gap-2">
+          {/* Continuous connecting rail line */}
+          <div
+            aria-hidden="true"
+            className="absolute top-[22px] left-[5.5%] right-[5.5%] h-[2px] bg-slate-200 overflow-hidden rounded-full pointer-events-none"
+          >
+            {!prefersReducedMotion && (
+              <motion.div
+                className="h-full w-24 rounded-full"
+                style={{
+                  background: `linear-gradient(90deg, transparent, ${MORPHISUM_COLORS.teal}, transparent)`,
+                }}
+                initial={{ x: '-100%' }}
+                animate={{ x: '950%' }}
+                transition={{
+                  duration: 5.8,
+                  repeat: Infinity,
+                  ease: 'linear',
+                  repeatDelay: 0.8,
+                }}
+              />
+            )}
+          </div>
 
-          return (
-            <div key={stage.id} className="relative group min-w-0">
+          {LIFECYCLE_STAGES.map((stage) => {
+            const Icon = STAGE_ICONS[stage.id] || FlaskConical;
+            const batchesInStage = traceBatches.filter((b) => b.stage === stage.id);
+            const stuckCount = batchesInStage.filter((b) => b.isStuck).length;
+            const isSelected = selectedStageId === stage.id;
+            const isApiChain = stage.chain === 'API';
+
+            return (
               <button
+                type="button"
+                key={stage.id}
                 onClick={() => handleStageClick(stage.id)}
-                className={`w-full text-left p-3 rounded-lg border transition-all cursor-pointer flex flex-col justify-between h-full min-w-0 ${
-                  isSelected
-                    ? 'bg-blue-50 border-blue-600 ring-2 ring-blue-600/20 shadow-xs'
-                    : stuckCount > 0
-                    ? 'bg-rose-50/50 border-rose-300 hover:border-rose-400 hover:bg-rose-50'
-                    : 'bg-slate-50/80 border-slate-200 hover:border-slate-300 hover:bg-white'
-                }`}
+                className="group relative flex flex-col items-center text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b7a72] rounded-xl py-1 px-1"
               >
-                {/* Chain Badge */}
-                <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
-                  <span
-                    className={`text-[11px] font-bold px-1.5 py-0.5 rounded font-mono whitespace-nowrap leading-none ${
-                      isApiChain
-                        ? 'bg-indigo-100 text-indigo-800'
-                        : 'bg-cyan-100 text-cyan-800'
-                    }`}
-                  >
-                    {isApiChain ? 'API' : 'DP'}
-                  </span>
+                {/* Stage Icon Node */}
+                <div
+                  className={`relative w-11 h-11 rounded-full flex items-center justify-center transition-all duration-150 border-2 ${
+                    isSelected
+                      ? 'bg-[#0b2545] border-[#0b2545] text-white scale-105'
+                      : stuckCount > 0
+                      ? 'bg-white border-rose-500 text-rose-700 group-hover:bg-rose-50'
+                      : isApiChain
+                      ? 'bg-white border-[#0b2545]/25 text-[#0b2545] group-hover:border-[#0b2545]'
+                      : 'bg-white border-[#0e8f86]/45 text-[#0b7a72] group-hover:border-[#0e8f86]'
+                  }`}
+                >
+                  <Icon className="w-[18px] h-[18px]" />
 
-                  {stuckCount > 0 ? (
+                  {/* Stuck count badge only when > 0 */}
+                  {stuckCount > 0 && (
                     <span
-                      title={`${stuckCount} batch(es) stuck in this stage`}
-                      className="flex items-center gap-1 text-[11px] font-bold text-rose-800 bg-rose-100 px-1.5 py-0.5 rounded font-mono whitespace-nowrap leading-none"
+                      title={`${stuckCount} stuck`}
+                      className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-mono tabular-nums font-bold flex items-center justify-center leading-none border-2 border-[#f6f9f9]"
                     >
-                      <AlertCircle className="w-3 h-3 text-rose-600 shrink-0" />
-                      <span>{stuckCount} stuck</span>
+                      {stuckCount}
                     </span>
-                  ) : (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                   )}
                 </div>
 
-                {/* Stage Name */}
-                <div className="text-xs font-bold text-slate-900 leading-snug mb-2.5 group-hover:text-blue-700 transition-colors break-words">
+                {/* Label & Count */}
+                <span className="mt-2.5 text-xs font-semibold text-[#0b2545] group-hover:text-[#0b7a72] transition-colors leading-tight">
                   {stage.shortName}
-                </div>
-
-                {/* Metrics */}
-                <div className="mt-auto pt-2 border-t border-slate-200/70 flex items-center justify-between gap-1 text-[11px] font-mono">
-                  <span className="text-slate-600 whitespace-nowrap">
-                    <strong className="text-slate-900 font-bold">{batchesInStage.length}</strong> lots
-                  </span>
-                  <span className="text-slate-500 truncate" title={stage.typicalScale}>
-                    {stage.typicalScale.split(' ')[0]}
-                  </span>
-                </div>
+                </span>
+                <span className="mt-0.5 text-[11px] font-mono tabular-nums text-slate-500">
+                  {batchesInStage.length} lots
+                </span>
               </button>
-
-              {/* Connecting Chevron only on ultra-wide single-row view */}
-              {idx < 8 && idx !== 4 && (
-                <div className="hidden 2xl:block absolute -right-2.5 top-1/2 -translate-y-1/2 z-10 pointer-events-none text-slate-300">
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </div>
-              )}
-              {idx === 4 && (
-                <div className="hidden 2xl:block absolute -right-2.5 top-1/2 -translate-y-1/2 z-10 pointer-events-none text-blue-600 font-bold text-xs bg-white px-0.5 rounded shadow-2xs border border-blue-200">
-                  ⇄
-                </div>
-              )}
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };

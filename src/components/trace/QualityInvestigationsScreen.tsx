@@ -188,32 +188,27 @@ export const QualityInvestigationsScreen: React.FC = () => {
   return (
     <div className="p-4 lg:p-6 max-w-[1600px] mx-auto space-y-5">
       {/* Header Banner */}
-      <div className="bg-slate-900 rounded-2xl p-6 text-white shadow-sm border border-slate-800">
+      <div className="bg-[#0b2545] rounded-xl p-6 text-white">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5 min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 border border-rose-400/30 text-[11px] font-bold uppercase tracking-wider">
-                Morphisum Trace · Site Quality &amp; Ops
-              </span>
-              <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-mono">
-                Read-only visibility · Synthetic demo data
-              </span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#bfe6e2]">
+              <span>Morphisum Trace</span>
+              <span aria-hidden="true">·</span>
+              <span>Site quality &amp; investigations</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono text-[#d9e5f0]">Read-only</span>
             </div>
-            <h1 className="text-xl lg:text-2xl font-bold tracking-tight">
-              Quality &amp; Investigations — By Plant, Lab &amp; Site
+            <h1 className="text-xl lg:text-2xl font-bold tracking-[-0.02em]">
+              Quality &amp; Investigations — by plant, lab &amp; site
             </h1>
-            <p className="text-xs lg:text-sm text-slate-300 max-w-3xl leading-relaxed">
-              Site-based findings across <strong className="text-white">R&amp;D &amp; kilo labs</strong>,{' '}
-              <strong className="text-white">pilot suites</strong>,{' '}
-              <strong className="text-white">API manufacturing</strong>,{' '}
-              <strong className="text-white">drug product packaging lines</strong>, and{' '}
-              <strong className="text-white">warehouse / 3PL logistics</strong> — linked to Fishbone (6M)
-              root causes, CAPAs, and SOP Variations.
+            <p className="text-xs lg:text-sm text-[#d9e5f0] max-w-3xl leading-relaxed">
+              Site-based findings across R&amp;D and kilo labs, pilot suites, API manufacturing, drug product packaging lines, and warehouse / 3PL logistics — linked to Fishbone (6M) root causes, CAPAs, and SOP Variations.
             </p>
           </div>
           <button
+            type="button"
             onClick={() => openFishbone(siteFishbones[0]?.id || 'FISH-001')}
-            className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer shrink-0"
+            className="px-4 py-2 rounded-lg bg-[#0b7a72] hover:bg-[#0e8f86] text-white text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer shrink-0"
           >
             <GitBranch className="w-4 h-4" />
             Open Fishbone (6M)
@@ -222,33 +217,32 @@ export const QualityInvestigationsScreen: React.FC = () => {
       </div>
 
       {/* Site / Plant / Lab Switcher Bar */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-2xs p-3.5 space-y-2">
+      <div className="bg-white rounded-xl border border-slate-200/80 p-4 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 inline-flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-blue-600" />
-            Filter by Plant / Lab / Manufacturing Site
+          <span className="text-xs font-semibold text-slate-500 inline-flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5 text-[#0b7a72]" />
+            Filter by plant, lab, or manufacturing site
           </span>
           {activeSiteMeta && (
-            <span className="text-[11px] text-slate-600 font-medium">
-              Viewing <strong className="text-slate-900">{activeSiteMeta.name}</strong> ({activeSiteMeta.city})
+            <span className="text-xs text-slate-600">
+              Viewing <strong className="text-[#0b2545]">{activeSiteMeta.name}</strong> ({activeSiteMeta.city})
             </span>
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
+            type="button"
             onClick={() => setSelectedQualitySiteId('All')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer inline-flex items-center gap-2 ${
               selectedQualitySiteId === 'All'
-                ? 'bg-slate-900 text-white border-slate-900 shadow-2xs'
-                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                ? 'bg-[#0b2545] text-white border-[#0b2545]'
+                : 'bg-[#f8fbfb] text-slate-700 border-slate-200/80 hover:border-[#0b2545]/30'
             }`}
           >
             <span>All 5 Sites</span>
             <span
-              className={`text-[11px] font-mono px-1.5 py-0.5 rounded leading-none ${
-                selectedQualitySiteId === 'All'
-                  ? 'bg-white/20 text-white'
-                  : 'bg-slate-200 text-slate-700'
+              className={`text-[11px] font-mono tabular-nums ${
+                selectedQualitySiteId === 'All' ? 'text-[#bfe6e2]' : 'text-slate-500'
               }`}
             >
               {siteSummaryRows.reduce((s, r) => s + r.totalOpen, 0)} open
@@ -259,22 +253,23 @@ export const QualityInvestigationsScreen: React.FC = () => {
             const isSelected = selectedQualitySiteId === site.id;
             return (
               <button
+                type="button"
                 key={site.id}
                 onClick={() => setSelectedQualitySiteId(site.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer inline-flex items-center gap-2 ${
                   isSelected
-                    ? 'bg-blue-600 text-white border-blue-600 shadow-2xs'
-                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                    ? 'bg-[#0b7a72] text-white border-[#0b7a72]'
+                    : 'bg-white text-slate-700 border-slate-200/80 hover:border-[#0b7a72]/40'
                 }`}
               >
                 <span>{site.shortName}</span>
                 <span
-                  className={`text-[11px] font-mono px-1.5 py-0.5 rounded leading-none ${
+                  className={`text-[11px] font-mono tabular-nums ${
                     isSelected
-                      ? 'bg-white/20 text-white'
+                      ? 'text-[#e6f7f5]'
                       : site.totalOpen > 0
-                      ? 'bg-amber-100 text-amber-800'
-                      : 'bg-emerald-100 text-emerald-800'
+                      ? 'text-amber-700'
+                      : 'text-[#0b7a72]'
                   }`}
                 >
                   {site.totalOpen}
@@ -288,74 +283,78 @@ export const QualityInvestigationsScreen: React.FC = () => {
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <button
+          type="button"
           onClick={() => setSelectedQualityTab('oos')}
-          className="text-left bg-white p-4 rounded-xl border border-slate-200 hover:border-rose-300 shadow-2xs transition-colors cursor-pointer space-y-1.5"
+          className="text-left bg-white p-4 rounded-xl border border-slate-200/80 hover:border-rose-300 transition-colors cursor-pointer space-y-1.5"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              Open Process &amp; OOS Events
+            <span className="text-xs font-medium text-slate-500">
+              Open process &amp; OOS events
             </span>
-            <FileWarning className="w-4 h-4 text-rose-500 shrink-0" />
+            <FileWarning className="w-4 h-4 text-rose-600 shrink-0" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-900 tabular-nums">{openOosCount}</span>
-            <span className="text-[11px] text-rose-700 font-semibold">
+            <span className="text-2xl font-bold text-[#0b2545] font-mono tabular-nums">
+              {openOosCount}
+            </span>
+            <span className="text-xs text-rose-700 font-medium">
               of {siteOos.length} at {activeSiteMeta ? activeSiteMeta.kind : 'all sites'}
             </span>
           </div>
         </button>
 
         <button
+          type="button"
           onClick={() => setSelectedQualityTab('capa')}
-          className="text-left bg-white p-4 rounded-xl border border-slate-200 hover:border-amber-300 shadow-2xs transition-colors cursor-pointer space-y-1.5"
+          className="text-left bg-white p-4 rounded-xl border border-slate-200/80 hover:border-amber-300 transition-colors cursor-pointer space-y-1.5"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              Active CAPAs
-            </span>
-            <ShieldAlert className="w-4 h-4 text-amber-500 shrink-0" />
+            <span className="text-xs font-medium text-slate-500">Active CAPAs</span>
+            <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-900 tabular-nums">{activeCapaCount}</span>
-            <span className="text-[11px] text-slate-600 font-medium">
+            <span className="text-2xl font-bold text-[#0b2545] font-mono tabular-nums">
+              {activeCapaCount}
+            </span>
+            <span className="text-xs text-slate-600">
               {siteCapas.filter((c) => c.linkedSopRecordId).length} linked to SOPs
             </span>
           </div>
         </button>
 
         <button
+          type="button"
           onClick={() => setSelectedQualityTab('audits')}
-          className="text-left bg-white p-4 rounded-xl border border-slate-200 hover:border-blue-300 shadow-2xs transition-colors cursor-pointer space-y-1.5"
+          className="text-left bg-white p-4 rounded-xl border border-slate-200/80 hover:border-[#0b7a72]/40 transition-colors cursor-pointer space-y-1.5"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              Audits &amp; Gemba Walks
-            </span>
-            <ClipboardCheck className="w-4 h-4 text-blue-600 shrink-0" />
+            <span className="text-xs font-medium text-slate-500">Audits &amp; Gemba walks</span>
+            <ClipboardCheck className="w-4 h-4 text-[#0b7a72] shrink-0" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-900 tabular-nums">{siteAudits.length}</span>
-            <span className="text-[11px] text-amber-700 font-semibold">
+            <span className="text-2xl font-bold text-[#0b2545] font-mono tabular-nums">
+              {siteAudits.length}
+            </span>
+            <span className="text-xs text-amber-800 font-medium">
               {openFindingsCount} open findings
             </span>
           </div>
         </button>
 
         <button
+          type="button"
           onClick={() => setSelectedQualityTab('fishbone')}
-          className="text-left bg-white p-4 rounded-xl border border-slate-200 hover:border-indigo-300 shadow-2xs transition-colors cursor-pointer space-y-1.5"
+          className="text-left bg-white p-4 rounded-xl border border-slate-200/80 hover:border-[#0b2545]/35 transition-colors cursor-pointer space-y-1.5"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              Flagged Root Causes
-            </span>
-            <GitBranch className="w-4 h-4 text-indigo-600 shrink-0" />
+            <span className="text-xs font-medium text-slate-500">Flagged root causes</span>
+            <GitBranch className="w-4 h-4 text-[#0b7a72] shrink-0" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-900 tabular-nums">
+            <span className="text-2xl font-bold text-[#0b2545] font-mono tabular-nums">
               {confirmedRootCausesCount}
             </span>
-            <span className="text-[11px] text-slate-600 font-medium">
+            <span className="text-xs text-slate-600">
               across {siteFishbones.length} 6M {siteFishbones.length === 1 ? 'case' : 'cases'}
             </span>
           </div>
@@ -363,25 +362,26 @@ export const QualityInvestigationsScreen: React.FC = () => {
       </div>
 
       {/* Tab Bar */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200/80 pb-3">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = selectedQualityTab === tab.id;
           return (
             <button
+              type="button"
               key={tab.id}
               onClick={() => setSelectedQualityTab(tab.id)}
-              className={`px-3.5 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer ${
+              className={`px-3.5 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer border ${
                 isActive
-                  ? 'bg-slate-900 text-white shadow-2xs'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+                  ? 'bg-[#0b2545] text-white border-[#0b2545]'
+                  : 'bg-white border-slate-200/80 text-slate-700 hover:bg-[#f2f7f7]'
               }`}
             >
-              <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-blue-300' : 'text-slate-500'}`} />
+              <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#bfe6e2]' : 'text-slate-400'}`} />
               <span>{tab.label}</span>
               <span
-                className={`text-[11px] font-mono px-1.5 py-0.5 rounded leading-none ${
-                  isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+                className={`text-[11px] font-mono tabular-nums ${
+                  isActive ? 'text-[#bfe6e2]' : 'text-slate-400'
                 }`}
               >
                 {tab.count}
@@ -519,7 +519,7 @@ export const QualityInvestigationsScreen: React.FC = () => {
                 </h3>
                 <button
                   onClick={() => setSelectedQualityTab('oos')}
-                  className="text-xs font-semibold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-semibold text-[#0b7a72] hover:text-[#0b2545] inline-flex items-center gap-1 cursor-pointer"
                 >
                   All events <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -555,7 +555,7 @@ export const QualityInvestigationsScreen: React.FC = () => {
                                 </span>
                                 <button
                                   onClick={() => setSelectedTraceBatchId(oos.batchId)}
-                                  className="font-mono text-[11px] font-bold text-blue-700 hover:underline cursor-pointer"
+                                  className="font-mono text-[11px] font-bold text-[#0b7a72] hover:underline cursor-pointer"
                                 >
                                   {oos.batchId}
                                 </button>
@@ -569,7 +569,7 @@ export const QualityInvestigationsScreen: React.FC = () => {
                               {oos.linkedFishboneId && (
                                 <button
                                   onClick={() => openFishbone(oos.linkedFishboneId, oos.siteId)}
-                                  className="px-2 py-1 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                                  className="px-2 py-1 rounded-md bg-[#eaf4f3] hover:bg-[#dceee9] text-[#0b2545] border border-[#bfe6e2] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
                                 >
                                   <GitBranch className="w-3 h-3" />
                                   6M
@@ -603,16 +603,16 @@ export const QualityInvestigationsScreen: React.FC = () => {
                 <span className="text-[11px] font-bold uppercase text-rose-700">1 · Site Signal</span>
                 <p className="font-semibold text-slate-900 mt-0.5">Process Excursion / Gemba / OOS</p>
               </div>
-              <div className="p-3 rounded-lg bg-indigo-50 border border-indigo-200">
-                <span className="text-[11px] font-bold uppercase text-indigo-700">2 · Root Cause</span>
+              <div className="p-3 rounded-lg bg-[#f6f9f9] border border-slate-200">
+                <span className="text-[11px] font-bold uppercase text-[#0b2545]">2 · Root Cause</span>
                 <p className="font-semibold text-slate-900 mt-0.5">Fishbone (6M) Equipment &amp; Floor Check</p>
               </div>
               <div className="p-3 rounded-lg bg-amber-50 border border-amber-200">
                 <span className="text-[11px] font-bold uppercase text-amber-800">3 · Remediate</span>
                 <p className="font-semibold text-slate-900 mt-0.5">Site CAPA &amp; Effectiveness Review</p>
               </div>
-              <div className="p-3 rounded-lg bg-blue-50 border border-blue-200">
-                <span className="text-[11px] font-bold uppercase text-blue-700">4 · Standardize</span>
+              <div className="p-3 rounded-lg bg-[#f0f8f7] border border-[#bfe6e2]">
+                <span className="text-[11px] font-bold uppercase text-[#0b7a72]">4 · Standardize</span>
                 <p className="font-semibold text-slate-900 mt-0.5">Controlled SOP Variation Link</p>
               </div>
             </div>
@@ -639,7 +639,7 @@ export const QualityInvestigationsScreen: React.FC = () => {
                 value={oosQuery}
                 onChange={(e) => setOosQuery(e.target.value)}
                 placeholder="Search site, suite, batch..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
               />
             </div>
           </div>
@@ -693,7 +693,7 @@ export const QualityInvestigationsScreen: React.FC = () => {
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <button
                           onClick={() => setSelectedTraceBatchId(oos.batchId)}
-                          className="font-mono font-bold text-blue-700 hover:underline cursor-pointer"
+                          className="font-mono font-bold text-[#0b7a72] hover:underline cursor-pointer"
                         >
                           {oos.batchId}
                         </button>
@@ -735,7 +735,7 @@ export const QualityInvestigationsScreen: React.FC = () => {
                           {oos.linkedFishboneId && (
                             <button
                               onClick={() => openFishbone(oos.linkedFishboneId, oos.siteId)}
-                              className="px-2.5 py-1 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1 rounded-md bg-[#eaf4f3] hover:bg-[#dceee9] text-[#0b2545] border border-[#bfe6e2] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
                             >
                               <GitBranch className="w-3 h-3" />
                               6M
@@ -894,7 +894,7 @@ export const QualityInvestigationsScreen: React.FC = () => {
                         {capa.batchId && (
                           <button
                             onClick={() => setSelectedTraceBatchId(capa.batchId!)}
-                            className="px-2 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-mono font-semibold cursor-pointer"
+                            className="px-2 py-1 rounded bg-[#f0f8f7] hover:bg-[#eaf4f3] text-[#0b7a72] border border-[#bfe6e2] font-mono font-semibold cursor-pointer"
                           >
                             Batch: {capa.batchId}
                           </button>
@@ -902,7 +902,7 @@ export const QualityInvestigationsScreen: React.FC = () => {
                         {capa.linkedFishboneId && (
                           <button
                             onClick={() => openFishbone(capa.linkedFishboneId, capa.siteId)}
-                            className="px-2 py-1 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold inline-flex items-center gap-1 cursor-pointer"
+                            className="px-2 py-1 rounded bg-[#f6f9f9] hover:bg-slate-100 text-[#0b2545] border border-slate-200 font-semibold inline-flex items-center gap-1 cursor-pointer"
                           >
                             <GitBranch className="w-3 h-3" />
                             {capa.linkedFishboneId}
@@ -991,7 +991,7 @@ export const QualityInvestigationsScreen: React.FC = () => {
                           >
                             {audit.areaType}
                           </span>
-                          <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
+                          <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#f0f8f7] text-[#0b7a72] border border-[#bfe6e2]">
                             {audit.auditType}
                           </span>
                           {audit.fdaClassification && (
@@ -1106,7 +1106,7 @@ export const QualityInvestigationsScreen: React.FC = () => {
                                   {finding.linkedBatchId && (
                                     <button
                                       onClick={() => setSelectedTraceBatchId(finding.linkedBatchId!)}
-                                      className="px-2 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-mono font-semibold cursor-pointer"
+                                      className="px-2 py-1 rounded bg-[#f0f8f7] hover:bg-[#eaf4f3] text-[#0b7a72] border border-[#bfe6e2] text-[11px] font-mono font-semibold cursor-pointer"
                                     >
                                       {finding.linkedBatchId}
                                     </button>

@@ -89,50 +89,53 @@ export const BatchDetailModal: React.FC = () => {
       onClick={(e) => {
         if (e.target === e.currentTarget) setSelectedTraceBatchId(null);
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-100"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b2545]/55 backdrop-blur-xs animate-in fade-in duration-100"
     >
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] overflow-hidden flex flex-col animate-in zoom-in-95 duration-150">
+      <div className="bg-white rounded-xl shadow-2xl border border-slate-200/90 w-full max-w-4xl max-h-[92vh] overflow-hidden flex flex-col animate-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-start justify-between gap-4 shrink-0">
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono font-bold text-base text-blue-800 bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200">
+        <div className="px-6 py-4 border-b border-slate-200/80 bg-[#f6f9f9] flex items-start justify-between gap-4 shrink-0">
+          <div className="space-y-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="font-mono tabular-nums font-bold text-base text-[#0b7a72]">
                 {batch.id}
               </span>
-              <span className="text-base font-bold text-slate-900">
+              <span aria-hidden="true" className="text-slate-300">·</span>
+              <span className="text-base font-bold text-[#0b2545]">
                 {batch.materialName}
               </span>
-              <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-800 whitespace-nowrap">
-                Project {batch.project}
+              <span className="text-xs font-mono text-slate-500 whitespace-nowrap">
+                · {batch.project}
               </span>
               <span
-                className={`text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded whitespace-nowrap ${
+                className={`text-xs font-semibold whitespace-nowrap ${
                   batch.status === 'Released'
-                    ? 'bg-emerald-100 text-emerald-800'
+                    ? 'text-[#0b7a72]'
                     : batch.status === 'Quarantine'
-                    ? 'bg-amber-100 text-amber-800'
+                    ? 'text-amber-700'
                     : batch.status === 'On hold'
-                    ? 'bg-rose-100 text-rose-800'
-                    : 'bg-blue-100 text-blue-800'
+                    ? 'text-rose-700'
+                    : 'text-[#0b2545]'
                 }`}
               >
-                {batch.status}
+                · {batch.status}
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 font-mono">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 font-mono">
               <span>Stage {batch.stage}: {stageMeta?.name}</span>
-              <span>·</span>
-              <span className="flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+              <span aria-hidden="true">·</span>
+              <span className="flex items-center gap-1 font-sans">
+                <MapPin className="w-3.5 h-3.5 text-[#0b7a72] shrink-0" />
                 {batch.currentLocation.siteName} ({batch.currentLocation.room})
               </span>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={() => setSelectedTraceBatchId(null)}
-            className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-200/60 transition-colors cursor-pointer"
+            aria-label="Close batch detail"
+            className="p-1.5 text-slate-400 hover:text-[#0b2545] rounded-lg hover:bg-slate-200/60 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -199,28 +202,28 @@ export const BatchDetailModal: React.FC = () => {
             </div>
           )}
 
-          {/* Quick Specifications Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 min-w-0">
-              <span className="text-slate-500 block text-[11px] uppercase font-bold">Quantity & Scale</span>
-              <span className="font-mono font-bold text-base text-slate-900 block mt-0.5">
+          {/* Hairline-divided Quick Specifications Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 py-4 border-y border-slate-200/80 gap-y-4 lg:gap-y-0 lg:divide-x lg:divide-slate-200/80">
+            <div className="lg:pr-5 min-w-0">
+              <span className="text-slate-500 block text-xs">Quantity &amp; scale</span>
+              <span className="font-mono tabular-nums font-bold text-lg text-[#0b2545] block mt-0.5">
                 {batch.quantity.toLocaleString()} {batch.unit}
               </span>
               <span className="text-[11px] text-slate-500 block font-mono truncate">{batch.materialType.replace('_', ' ')}</span>
             </div>
 
-            <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 min-w-0">
-              <span className="text-slate-500 block text-[11px] uppercase font-bold">OEB Containment</span>
-              <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+            <div className="lg:px-5 min-w-0">
+              <span className="text-slate-500 block text-xs">OEB containment</span>
+              <div className="flex flex-wrap items-baseline gap-1.5 mt-0.5">
                 <span
-                  className={`font-mono font-extrabold text-base ${
-                    batch.oebBand >= 4 ? 'text-rose-700' : 'text-slate-900'
+                  className={`font-mono tabular-nums font-bold text-lg ${
+                    batch.oebBand >= 4 ? 'text-rose-700' : 'text-[#0b2545]'
                   }`}
                 >
                   OEB {batch.oebBand}
                 </span>
                 <span className="text-[11px] font-mono text-slate-500">
-                  (Max: {batch.currentLocation.maxOebBand || 4})
+                  max {batch.currentLocation.maxOebBand || 4}
                 </span>
               </div>
               <span className="text-[11px] text-slate-500 block truncate" title={batch.hazardNote}>
@@ -228,24 +231,24 @@ export const BatchDetailModal: React.FC = () => {
               </span>
             </div>
 
-            <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 min-w-0">
-              <span className="text-slate-500 block text-[11px] uppercase font-bold">Stage Duration</span>
-              <span className="font-mono font-bold text-base text-slate-900 block mt-0.5">
+            <div className="lg:px-5 min-w-0">
+              <span className="text-slate-500 block text-xs">Stage duration</span>
+              <span className="font-mono tabular-nums font-bold text-lg text-[#0b2545] block mt-0.5">
                 {batch.daysInStage} <span className="text-xs font-normal text-slate-500">days</span>
               </span>
-              <span className="text-[11px] text-slate-500 block font-mono">In: {batch.dateEnteredStage}</span>
+              <span className="text-[11px] text-slate-500 block font-mono">In {batch.dateEnteredStage}</span>
             </div>
 
-            <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 min-w-0">
-              <span className="text-slate-500 block text-[11px] uppercase font-bold">Hold-Time Limit</span>
-              <span className="font-mono font-bold text-base text-slate-900 block mt-0.5">
+            <div className="lg:pl-5 min-w-0">
+              <span className="text-slate-500 block text-xs">Hold-time limit</span>
+              <span className="font-mono tabular-nums font-bold text-lg text-[#0b2545] block mt-0.5">
                 {batch.holdTimeLimitDays ? `${batch.holdTimeLimitDays} days` : 'N/A'}
               </span>
               <span
-                className={`text-[11px] font-bold block ${
+                className={`text-[11px] font-semibold block ${
                   batch.holdTimeLimitDays && batch.daysInStage >= batch.holdTimeLimitDays * 0.75
                     ? 'text-amber-700'
-                    : 'text-emerald-700'
+                    : 'text-[#0b7a72]'
                 }`}
               >
                 {batch.holdTimeLimitDays
@@ -287,11 +290,12 @@ export const BatchDetailModal: React.FC = () => {
                   batch.parentBatchIds.map((pid) => (
                     <button
                       key={pid}
+                      type="button"
                       onClick={() => setSelectedTraceBatchId(pid)}
-                      className="w-full p-2.5 bg-white hover:bg-blue-50 hover:border-blue-300 rounded-lg border border-slate-200 text-left transition-colors cursor-pointer flex items-center justify-between gap-2 min-w-0"
+                      className="w-full p-2.5 bg-white hover:bg-[#f0f8f7] hover:border-[#0b7a72]/50 rounded-lg border border-slate-200 text-left transition-colors cursor-pointer flex items-center justify-between gap-2 min-w-0"
                     >
                       <div className="min-w-0">
-                        <span className="font-mono font-bold text-blue-700 block text-xs truncate">{pid}</span>
+                        <span className="font-mono font-bold text-[#0b7a72] block text-xs truncate">{pid}</span>
                         <span className="text-[11px] text-slate-600 block break-words">
                           {traceBatches.find((b) => b.id === pid)?.materialName || 'Upstream Precursor'}
                         </span>
@@ -303,16 +307,16 @@ export const BatchDetailModal: React.FC = () => {
               </div>
 
               {/* Current Node */}
-              <div className="shrink-0 p-3 bg-blue-600 text-white rounded-xl shadow-md text-center">
-                <span className="text-[11px] font-mono uppercase tracking-wider opacity-85 block">Current</span>
+              <div className="shrink-0 px-4 py-3 bg-[#0b2545] text-white rounded-xl text-center">
+                <span className="text-[11px] font-mono text-[#bfe6e2] block">Current</span>
                 <span className="font-mono font-bold text-xs block">{batch.id}</span>
-                <span className="text-[11px] block opacity-95">{batch.quantity} {batch.unit}</span>
+                <span className="text-[11px] font-mono tabular-nums block text-slate-200">{batch.quantity} {batch.unit}</span>
               </div>
 
               {/* Children */}
               <div className="flex-1 min-w-0 space-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
-                  Downstream Children ({batch.childBatchIds.length})
+                <span className="text-[11px] font-semibold text-slate-500 block">
+                  Downstream children ({batch.childBatchIds.length})
                 </span>
                 {batch.childBatchIds.length === 0 ? (
                   <div className="p-2.5 text-center text-slate-400 bg-white rounded-lg border border-dashed border-slate-200 text-xs">
@@ -322,11 +326,12 @@ export const BatchDetailModal: React.FC = () => {
                   batch.childBatchIds.map((cid) => (
                     <button
                       key={cid}
+                      type="button"
                       onClick={() => setSelectedTraceBatchId(cid)}
-                      className="w-full p-2.5 bg-white hover:bg-blue-50 hover:border-blue-300 rounded-lg border border-slate-200 text-left transition-colors cursor-pointer flex items-center justify-between gap-2 min-w-0"
+                      className="w-full p-2.5 bg-white hover:bg-[#f0f8f7] hover:border-[#0b7a72]/50 rounded-lg border border-slate-200 text-left transition-colors cursor-pointer flex items-center justify-between gap-2 min-w-0"
                     >
                       <div className="min-w-0">
-                        <span className="font-mono font-bold text-blue-700 block text-xs truncate">{cid}</span>
+                        <span className="font-mono font-bold text-[#0b7a72] block text-xs truncate">{cid}</span>
                         <span className="text-[11px] text-slate-600 block break-words">
                           {traceBatches.find((b) => b.id === cid)?.materialName || 'Downstream Product'}
                         </span>
@@ -428,7 +433,7 @@ export const BatchDetailModal: React.FC = () => {
                           </span>
                         </td>
                         <td className="py-2.5 px-3 font-sans text-slate-600 whitespace-nowrap">{qc.analyst}</td>
-                        <td className="py-2.5 px-3 text-blue-600 whitespace-nowrap">{qc.sourceLimsId}</td>
+                        <td className="py-2.5 px-3 text-[#0b7a72] whitespace-nowrap">{qc.sourceLimsId}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -440,19 +445,19 @@ export const BatchDetailModal: React.FC = () => {
           {/* Linked Stability Studies & Retains */}
           {(relatedStability.length > 0 || relatedRetain) && (
             <div className="space-y-3">
-              <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
-                Stability Storage & GMP Retain Samples
+              <h4 className="text-xs font-bold text-[#0b2545]">
+                Stability storage &amp; GMP retain samples
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {relatedStability.map((st) => (
-                  <div key={st.id} className="p-3 bg-purple-50/60 border border-purple-200 rounded-xl space-y-1">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-purple-900">{st.id}</span>
-                      <span className="text-[11px] font-mono px-1.5 py-0.5 bg-purple-100 text-purple-800 rounded whitespace-nowrap">
-                        Month {st.nextPullMonth} ({st.nextPullDate})
+                  <div key={st.id} className="p-3 bg-[#f0f8f7] border border-[#bfe6e2] rounded-xl space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono font-bold text-[#0b2545]">{st.id}</span>
+                      <span className="text-[11px] font-mono tabular-nums text-[#0b7a72] whitespace-nowrap">
+                        Month {st.nextPullMonth} · {st.nextPullDate}
                       </span>
                     </div>
-                    <p className="text-[11px] text-purple-800">
+                    <p className="text-[11px] text-slate-600">
                       Chamber: {st.chamberName} ({st.condition})
                     </p>
                     {st.isOverdue && (
@@ -506,7 +511,7 @@ export const BatchDetailModal: React.FC = () => {
                         Opened: {dev.openDate} · Severity: {dev.severity} · Status: {dev.status}
                       </span>
                     </div>
-                    <span className="text-[11px] font-mono text-blue-700 bg-white px-2 py-1 rounded border border-slate-200 shrink-0 whitespace-nowrap">
+                    <span className="text-[11px] font-mono text-[#0b7a72] bg-white px-2 py-1 rounded border border-slate-200 shrink-0 whitespace-nowrap">
                       {dev.qmsRecordId}
                     </span>
                   </div>
@@ -520,12 +525,13 @@ export const BatchDetailModal: React.FC = () => {
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                  <GitBranch className="w-3.5 h-3.5 text-indigo-600" />
-                  Linked OOS, CAPA, Audits &amp; Fishbone (6M)
+                  <GitBranch className="w-3.5 h-3.5 text-[#0b7a72]" />
+                  Linked OOS, CAPA, audits &amp; fishbone (6M)
                 </h4>
                 <button
+                  type="button"
                   onClick={() => openQualityHub('overview')}
-                  className="text-[11px] font-bold text-blue-600 hover:underline cursor-pointer"
+                  className="text-[11px] font-semibold text-[#0b7a72] hover:text-[#0b2545] hover:underline cursor-pointer"
                 >
                   Open Quality Hub →
                 </button>
@@ -535,18 +541,18 @@ export const BatchDetailModal: React.FC = () => {
                 {linkedOos.map((oos) => (
                   <div
                     key={oos.id}
-                    className="p-3 bg-rose-50/70 border border-rose-200 rounded-xl flex flex-wrap items-center justify-between gap-2"
+                    className="p-3 bg-rose-50/60 border border-rose-200 rounded-xl flex flex-wrap items-center justify-between gap-2"
                   >
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                         <span className="font-mono text-[11px] font-bold text-rose-700">
                           {oos.id}
                         </span>
-                        <span className="text-xs font-semibold text-slate-900">
+                        <span className="text-xs font-semibold text-[#0b2545]">
                           {oos.testName}
                         </span>
-                        <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-white border border-rose-200 text-rose-700">
-                          {oos.phase}
+                        <span className="text-[11px] font-medium text-rose-700">
+                          · {oos.phase}
                         </span>
                       </div>
                       <p className="text-[11px] text-slate-600 font-mono mt-0.5">
@@ -554,8 +560,9 @@ export const BatchDetailModal: React.FC = () => {
                       </p>
                     </div>
                     <button
+                      type="button"
                       onClick={() => openQualityHub('oos', undefined, oos.siteId)}
-                      className="px-2.5 py-1 text-[11px] font-bold bg-white hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg cursor-pointer shrink-0"
+                      className="px-2.5 py-1 text-[11px] font-semibold bg-white hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg cursor-pointer shrink-0"
                     >
                       View Event
                     </button>
@@ -565,22 +572,23 @@ export const BatchDetailModal: React.FC = () => {
                 {linkedFishbones.map((fb) => (
                   <div
                     key={fb.id}
-                    className="p-3 bg-indigo-50/70 border border-indigo-200 rounded-xl flex flex-wrap items-center justify-between gap-2"
+                    className="p-3 bg-[#f0f8f7] border border-[#bfe6e2] rounded-xl flex flex-wrap items-center justify-between gap-2"
                   >
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-[11px] font-bold text-indigo-700">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <span className="font-mono text-[11px] font-bold text-[#0b7a72]">
                           {fb.id}
                         </span>
-                        <span className="text-xs font-semibold text-slate-900">{fb.title}</span>
+                        <span className="text-xs font-semibold text-[#0b2545]">{fb.title}</span>
                       </div>
                       <p className="text-[11px] text-slate-600 mt-0.5">
-                        Ishikawa (6M) Root-Cause Map · Owner: {fb.owner} · Status: {fb.status}
+                        Ishikawa (6M) Root-Cause Map · Owner: {fb.owner} · {fb.status}
                       </p>
                     </div>
                     <button
+                      type="button"
                       onClick={() => openQualityHub('fishbone', fb.id, fb.siteId)}
-                      className="px-2.5 py-1 text-[11px] font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg inline-flex items-center gap-1 cursor-pointer shrink-0"
+                      className="px-2.5 py-1 text-[11px] font-semibold bg-[#0b7a72] hover:bg-[#0e8f86] text-white rounded-lg inline-flex items-center gap-1 cursor-pointer shrink-0"
                     >
                       <GitBranch className="w-3 h-3" />
                       Open Fishbone
@@ -591,16 +599,16 @@ export const BatchDetailModal: React.FC = () => {
                 {linkedCapas.map((capa) => (
                   <div
                     key={capa.id}
-                    className="p-3 bg-amber-50/70 border border-amber-200 rounded-xl flex flex-wrap items-center justify-between gap-2"
+                    className="p-3 bg-amber-50/60 border border-amber-200 rounded-xl flex flex-wrap items-center justify-between gap-2"
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                         <span className="font-mono text-[11px] font-bold text-amber-800">
                           {capa.id}
                         </span>
-                        <span className="text-xs font-semibold text-slate-900">{capa.title}</span>
-                        <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-white border border-amber-200 text-amber-800">
-                          {capa.status}
+                        <span className="text-xs font-semibold text-[#0b2545]">{capa.title}</span>
+                        <span className="text-[11px] font-medium text-amber-800">
+                          · {capa.status}
                         </span>
                       </div>
                       <p className="text-[11px] text-slate-600 mt-0.5">
@@ -609,15 +617,17 @@ export const BatchDetailModal: React.FC = () => {
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                       <button
+                        type="button"
                         onClick={() => openQualityHub('capa', undefined, capa.siteId)}
-                        className="px-2.5 py-1 text-[11px] font-bold bg-white hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg cursor-pointer"
+                        className="px-2.5 py-1 text-[11px] font-semibold bg-white hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg cursor-pointer"
                       >
                         View CAPA
                       </button>
                       {capa.linkedSopRecordId && (
                         <button
+                          type="button"
                           onClick={() => jumpToSopVariation(capa.linkedSopRecordId!, capa.linkedSopCode)}
-                          className="px-2.5 py-1 text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg inline-flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 text-[11px] font-semibold bg-[#eaf4f3] hover:bg-[#dceeed] text-[#0b7a72] border border-[#bfe6e2] rounded-lg inline-flex items-center gap-1 cursor-pointer"
                         >
                           {capa.linkedSopCode}
                           <ExternalLink className="w-3 h-3" />
@@ -630,24 +640,25 @@ export const BatchDetailModal: React.FC = () => {
                 {linkedFindings.map((f) => (
                   <div
                     key={f.id}
-                    className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex flex-wrap items-center justify-between gap-2"
+                    className="p-3 bg-[#f6f9f9] border border-slate-200 rounded-xl flex flex-wrap items-center justify-between gap-2"
                   >
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                         <ClipboardCheck className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                        <span className="font-mono text-[11px] font-bold text-slate-700">
+                        <span className="font-mono text-[11px] font-bold text-[#0b2545]">
                           {f.auditId}
                         </span>
-                        <span className="text-[11px] font-semibold text-blue-700">
+                        <span className="text-[11px] font-medium text-[#0b7a72]">
                           {f.auditType}
                         </span>
-                        <span className="text-[11px] font-bold text-rose-700">{f.severity}</span>
+                        <span className="text-[11px] font-semibold text-rose-700">· {f.severity}</span>
                       </div>
                       <p className="text-xs text-slate-700 mt-0.5">{f.description}</p>
                     </div>
                     <button
+                      type="button"
                       onClick={() => openQualityHub('audits', undefined, f.siteId)}
-                      className="px-2.5 py-1 text-[11px] font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg cursor-pointer shrink-0"
+                      className="px-2.5 py-1 text-[11px] font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg cursor-pointer shrink-0"
                     >
                       View Audit
                     </button>
@@ -659,17 +670,18 @@ export const BatchDetailModal: React.FC = () => {
         </div>
 
         {/* Footer with Source Badge and Close Button */}
-        <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs shrink-0">
+        <div className="px-6 py-3.5 bg-[#f6f9f9] border-t border-slate-200/80 flex items-center justify-between text-xs shrink-0">
           <SourceBadge
             system={batch.sourceSystem}
             recordId={batch.sourceRecordId}
             lastSynced={batch.lastSynced}
           />
           <button
+            type="button"
             onClick={() => setSelectedTraceBatchId(null)}
-            className="px-4 py-2 font-medium text-slate-700 hover:text-slate-900 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+            className="px-4 py-2 font-semibold text-white bg-[#0b2545] hover:bg-[#13355f] rounded-lg transition-colors cursor-pointer"
           >
-            Close Batch Detail
+            Close batch detail
           </button>
         </div>
       </div>

@@ -225,7 +225,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
           </div>
           <button
             onClick={() => openRequestModal('access')}
-            className="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 rounded-lg bg-[#0b2545] hover:bg-[#13355f] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
           >
             <KeyRound className="w-3.5 h-3.5" />
             Request access
@@ -237,7 +237,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
       return (
         <section className="bg-white rounded-2xl border border-amber-200 shadow-2xs p-6 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-slate-900">{title}</h2>
+            <h2 className="text-base font-bold text-[#0b2545]">{title}</h2>
             <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-bold">
               Consent: Summary only
             </span>
@@ -248,7 +248,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
               onLogSectionView?.(title, 'Summary only');
               openRequestModal('access');
             }}
-            className="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-blue-50 text-xs font-bold text-blue-800 inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-[#eaf4f3] hover:border-[#bfe6e2] text-xs font-bold text-[#0b7a72] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
           >
             <KeyRound className="w-3.5 h-3.5" />
             Request full metrics
@@ -301,7 +301,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
 
   const evidencePieData = [
     { name: 'Third-party verified', value: evidence.thirdPartyVerified, color: '#059669' },
-    { name: 'System-generated', value: evidence.systemGenerated, color: '#2563eb' },
+    { name: 'System-generated', value: evidence.systemGenerated, color: '#0b2545' },
     { name: 'Self-declared', value: evidence.selfDeclared, color: '#f59e0b' },
   ].filter((d) => d.value > 0);
 
@@ -317,7 +317,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           onClick={onBack}
-          className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+          className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-[#f6f9f9] text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shrink-0"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to Buyer Explorer
@@ -327,12 +327,12 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
           <button
             onClick={() => onToggleCompare(supplier.id)}
             disabled={compareFull}
-            className={`px-3 py-1.5 rounded-lg border text-xs font-bold inline-flex items-center gap-1.5 transition-colors ${
+            className={`px-3 py-1.5 rounded-lg border text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
               isCompared
-                ? 'bg-blue-600 text-white border-blue-600 cursor-pointer'
+                ? 'bg-[#0b7a72] text-white border-[#0b7a72] cursor-pointer'
                 : compareFull
                 ? 'bg-slate-100 text-slate-500 border-slate-200 cursor-not-allowed'
-                : 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50 hover:border-blue-300 cursor-pointer'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-[#eaf4f3] hover:border-[#bfe6e2] cursor-pointer'
             }`}
           >
             {isCompared && <Check className="w-3.5 h-3.5" />}
@@ -341,7 +341,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
           {compareCount >= 2 && (
             <button
               onClick={onOpenCompare}
-              className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-[#0b2545] hover:bg-[#13355f] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
             >
               <GitCompareArrows className="w-3.5 h-3.5" />
               Compare ({compareCount}/3)
@@ -354,22 +354,23 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
       <section className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5 min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white uppercase tracking-wider">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-slate-500">
+              <span className="font-bold px-2 py-0.5 rounded bg-[#0b2545] text-white uppercase tracking-wider">
                 {supplier.type}
               </span>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+              <span className="font-mono text-slate-600">
                 ID: {supplier.id}
               </span>
-              <span className="text-[11px] font-mono text-slate-500">
+              <span className="text-slate-300">·</span>
+              <span className="font-mono">
                 Profile verified: {supplier.profileLastVerified}
               </span>
             </div>
-            <h1 className="text-xl lg:text-2xl font-bold text-slate-900 tracking-tight">
+            <h1 className="text-xl lg:text-2xl font-bold text-[#0b2545] tracking-tight">
               {supplier.name}
             </h1>
             <p className="text-xs text-slate-600 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+              <MapPin className="w-3.5 h-3.5 text-[#0b7a72] shrink-0" />
               <span>
                 {supplier.siteLabel} · {supplier.city}, {supplier.state}, India
               </span>
@@ -378,7 +379,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
               {supplier.productCategories.map((cat) => (
                 <span
                   key={cat}
-                  className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-800 border border-blue-200"
+                  className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-[#f0f8f7] text-[#0b7a72] border border-[#bfe6e2]"
                 >
                   {cat}
                 </span>
@@ -390,21 +391,21 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               onClick={() => openRequestModal('access')}
-              className="px-3 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-800 inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-2 rounded-lg bg-white border border-slate-200 hover:bg-[#f6f9f9] text-xs font-bold text-[#0b2545] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
             >
               <KeyRound className="w-3.5 h-3.5 text-slate-600" />
               Request access
             </button>
             <button
               onClick={() => openRequestModal('audit-slot')}
-              className="px-3 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-800 inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-2 rounded-lg bg-white border border-slate-200 hover:bg-[#f6f9f9] text-xs font-bold text-[#0b2545] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
             >
               <CalendarClock className="w-3.5 h-3.5 text-slate-600" />
               Request audit slot
             </button>
             <button
               onClick={() => openRequestModal('quote')}
-              className="px-3 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-800 inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-2 rounded-lg bg-white border border-slate-200 hover:bg-[#f6f9f9] text-xs font-bold text-[#0b2545] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
             >
               <FileSpreadsheet className="w-3.5 h-3.5 text-slate-600" />
               Request quote
@@ -412,10 +413,10 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
             {onToggleWatchlist && (
               <button
                 onClick={() => onToggleWatchlist(supplier.id)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 border cursor-pointer transition-colors ${
+                className={`px-3.5 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 border cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                   isWatched
-                    ? 'bg-indigo-700 text-white border-indigo-700 hover:bg-indigo-800'
-                    : 'bg-slate-900 text-white border-slate-900 hover:bg-slate-800'
+                    ? 'bg-[#0b7a72] text-white border-[#0b7a72] hover:bg-[#09645e]'
+                    : 'bg-[#0b2545] text-white border-[#0b2545] hover:bg-[#13355f]'
                 }`}
               >
                 {isWatched ? (
@@ -524,24 +525,24 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
       <section className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <Database className="w-4 h-4 text-blue-700" />
+            <h2 className="text-sm font-bold text-[#0b2545] flex items-center gap-2">
+              <Database className="w-4 h-4 text-[#0b7a72]" />
               Data Lineage — Connected Read-Only to Morphisum Trace
             </h2>
             <p className="text-[11px] text-slate-600">
               {traceLineage.connectedSiteLabel}. Shows which operational metrics are pulled from Trace system records vs. manually declared by the site.
             </p>
           </div>
-          <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200 text-[11px] font-bold">
+          <span className="px-2 py-0.5 rounded bg-[#f0f8f7] text-[#0b7a72] border border-[#bfe6e2] text-[11px] font-bold">
             No Trace files modified
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
           {traceLineage.metrics.map((m) => (
-            <div key={m.id} className="p-3 rounded-xl bg-blue-50/40 border border-blue-200/80 space-y-1.5">
+            <div key={m.id} className="p-3 rounded-xl bg-[#f6f9f9] border border-slate-200 space-y-1.5">
               <div className="flex flex-wrap items-center justify-between gap-1">
-                <span className="text-[11px] font-bold text-blue-900">Sourced from Trace</span>
+                <span className="text-[11px] font-bold text-[#0b2545]">Sourced from Trace</span>
                 <EvidenceBadge level="system-generated" lastVerified={supplier.profileLastVerified} compact />
               </div>
               <div className="text-xs font-bold text-slate-900">{m.label}</div>
@@ -832,7 +833,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
         ref={capaRef}
         className={`bg-white rounded-2xl border shadow-2xs p-6 space-y-4 transition-all ${
           highlightTarget === 'capa-evidence'
-            ? 'border-indigo-500 ring-2 ring-indigo-200'
+            ? 'border-[#0b7a72] ring-2 ring-[#bfe6e2]'
             : 'border-slate-200'
         }`}
       >
@@ -900,7 +901,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
         {/* CAPA summary table with recurrence & effectiveness */}
         <div className="border border-slate-200 rounded-xl overflow-x-auto">
           <table className="w-full min-w-[740px] text-left text-xs">
-            <thead className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <thead className="bg-[#f6f9f9] border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="py-2.5 px-3">CAPA ID</th>
                 <th className="py-2.5 px-3">Category &amp; Summary</th>
@@ -1026,7 +1027,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
                         {
                           label: trendMode === 'count' ? 'Deviations' : 'Deviations / 100 batches',
                           value: `${pt.devValue}`,
-                          color: '#2563eb',
+                          color: '#0b7a72',
                         },
                         {
                           label: trendMode === 'count' ? 'OOS events' : 'OOS / 100 batches',
@@ -1046,7 +1047,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
                 type="monotone"
                 dataKey="devValue"
                 name={trendMode === 'count' ? 'Deviations (count)' : 'Deviations / 100 batches'}
-                stroke="#2563eb"
+                stroke="#0b7a72"
                 strokeWidth={2.2}
                 dot={{ r: 2 }}
                 activeDot={{ r: 5 }}
@@ -1099,14 +1100,14 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
                       return (
                         <EvidenceTooltipCard
                           title={q.quarter}
-                          rows={[{ label: 'Avg release time', value: `${q.avgBatchReleaseDays} days`, color: '#4f46e5' }]}
+                          rows={[{ label: 'Avg release time', value: `${q.avgBatchReleaseDays} days`, color: '#0b2545' }]}
                           evidenceLevel={q.evidenceLevel}
                           lastVerified={q.lastVerified}
                         />
                       );
                     }}
                   />
-                  <Bar dataKey="avgBatchReleaseDays" name="Release days" fill="#4f46e5" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                  <Bar dataKey="avgBatchReleaseDays" name="Release days" fill="#0b2545" radius={[4, 4, 0, 0]} maxBarSize={28} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -1157,7 +1158,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
         ref={evidenceRef}
         className={`bg-white rounded-2xl border shadow-2xs p-6 space-y-5 transition-all ${
           highlightTarget === 'capa-evidence'
-            ? 'border-indigo-500 ring-2 ring-indigo-200'
+            ? 'border-[#0b7a72] ring-2 ring-[#bfe6e2]'
             : 'border-slate-200'
         }`}
       >
@@ -1292,9 +1293,9 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
         </div>
 
         {/* Plain-language "How verification works" */}
-        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+        <div className="p-4 rounded-xl bg-[#f6f9f9] border border-slate-200 space-y-2">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 inline-flex items-center gap-1.5">
-            <HelpCircle className="w-3.5 h-3.5 text-blue-700" />
+            <HelpCircle className="w-3.5 h-3.5 text-[#0b7a72]" />
             How verification works
           </h3>
           <p className="text-xs text-slate-700 leading-relaxed">
@@ -1412,7 +1413,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
 
       {/* Buyer Request Modal */}
       {requestModalType && (
-        <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
+        <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#0b2545]/55 backdrop-blur-xs p-4">
           <form
             onSubmit={handleRequestSubmit}
             className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4"
@@ -1421,7 +1422,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-base font-bold text-[#0b2545]">
                   {requestModalType === 'access'
                     ? 'Request Full Profile Access'
                     : requestModalType === 'audit-slot'
@@ -1448,7 +1449,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
                   required
                   value={buyerOrg}
                   onChange={(e) => setBuyerOrg(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
                 />
               </div>
 
@@ -1459,7 +1460,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
                   required
                   value={buyerEmail}
                   onChange={(e) => setBuyerEmail(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
                 />
               </div>
 
@@ -1470,7 +1471,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
                     type="text"
                     value={requestWindow}
                     onChange={(e) => setRequestWindow(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
                   />
                 </div>
               )}
@@ -1484,7 +1485,7 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
                   required
                   value={requestDetails}
                   onChange={(e) => setRequestDetails(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
                 />
               </div>
             </div>
@@ -1493,13 +1494,13 @@ export const SupplierProfileView: React.FC<SupplierProfileViewProps> = ({
               <button
                 type="button"
                 onClick={() => setRequestModalType(null)}
-                className="px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                className="px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer whitespace-nowrap shrink-0"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-[#0b7a72] hover:bg-[#09645e] text-white text-xs font-bold cursor-pointer whitespace-nowrap shrink-0"
               >
                 Submit request
               </button>

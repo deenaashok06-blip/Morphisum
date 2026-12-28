@@ -1,7 +1,9 @@
-import React from 'react';
-import { AppProvider, useApp } from './context/AppContext';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { AppModule, AppProvider, useApp } from './context/AppContext';
 import { Header } from './components/layout/Header';
 import { Sidebar } from './components/layout/Sidebar';
+import { LandingPage } from './components/landing/LandingPage';
 
 // Morphisum Trace Screens
 import { TraceControlTower } from './components/trace/TraceControlTower';
@@ -45,14 +47,106 @@ import { LineageModal } from './components/common/LineageModal';
 import { CheckCircle2 } from 'lucide-react';
 
 const AppContent: React.FC = () => {
-  const { currentModule, currentScreen, toastMessage } = useApp();
+  const { currentModule, currentScreen, setCurrentModule, setCurrentScreen, toastMessage } = useApp();
+  const [showLanding, setShowLanding] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [navHistory, setNavHistory] = useState<Array<{ module: AppModule; screen: string }>>([]);
+  const lastViewRef = useRef<{ module: AppModule; screen: string } | null>(null);
+  const isGoingBackRef = useRef(false);
+
+  useEffect(() => {
+    if (showLanding) {
+      lastViewRef.current = null;
+      return;
+    }
+
+    const current = { module: currentModule, screen: currentScreen };
+    const prev = lastViewRef.current;
+
+    if (isGoingBackRef.current) {
+      isGoingBackRef.current = false;
+      lastViewRef.current = current;
+      return;
+    }
+
+    if (prev && (prev.module !== current.module || prev.screen !== current.screen)) {
+      setNavHistory((h) => [...h.slice(-29), prev]);
+    }
+    lastViewRef.current = current;
+  }, [currentModule, currentScreen, showLanding]);
+
+  const handleEnterApp = (mod: AppModule = 'trace') => {
+    const nextScreen =
+      mod === 'trace'
+        ? 'trace_control_tower'
+        : mod === 'inventory'
+        ? 'inv_dashboard'
+        : mod === 'verify'
+        ? 'verify_explorer'
+        : 'dashboard';
+    setNavHistory([]);
+    lastViewRef.current = { module: mod, screen: nextScreen };
+    setCurrentModule(mod);
+    setCurrentScreen(nextScreen);
+    setShowLanding(false);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const handleGoBack = () => {
+    if (navHistory.length > 0) {
+      const target = navHistory[navHistory.length - 1];
+      setNavHistory((h) => h.slice(0, -1));
+      isGoingBackRef.current = true;
+      setCurrentModule(target.module);
+      setCurrentScreen(target.screen);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    } else {
+      handleReturnHome();
+    }
+  };
+
+  const handleReturnHome = () => {
+    setNavHistory([]);
+    lastViewRef.current = null;
+    setShowLanding(true);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col text-slate-900 font-sans selection:bg-blue-100 selection:text-blue-900">
-      <Header />
+    <AnimatePresence mode="wait">
+      {showLanding ? (
+        <motion.div
+          key="landing"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <LandingPage onEnterApp={handleEnterApp} />
+        </motion.div>
+      ) : (
+        <motion.div
+          key="workspace"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          className="min-h-screen bg-[#f6f9f9] flex flex-col text-slate-900 font-sans selection:bg-[#bfe6e2]/70 selection:text-[#0b2545]"
+        >
+          <Header
+            onReturnHome={handleReturnHome}
+            onGoBack={handleGoBack}
+            canGoBack={navHistory.length > 0}
+            onToggleMobileMenu={() => setMobileMenuOpen(true)}
+          />
 
-      <div className="flex-1 flex overflow-hidden">
-        {currentModule !== 'verify' && <Sidebar />}
+          <div className="flex-1 flex min-w-0">
+        {currentModule !== 'verify' && (
+          <Sidebar
+            mobileOpen={mobileMenuOpen}
+            onCloseMobile={() => setMobileMenuOpen(false)}
+          />
+        )}
 
         <main className="flex-1 overflow-y-auto">
           {/* Morphisum Trace Module Screens */}
@@ -109,14 +203,16 @@ const AppContent: React.FC = () => {
       <LineageModal />
       <NotificationPreviewModal />
 
-      {/* Global Toast Notification */}
-      {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-2.5 bg-slate-900 text-white text-xs rounded-xl shadow-lg border border-slate-800 animate-in fade-in slide-in-from-bottom-2 duration-150">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span>{toastMessage}</span>
-        </div>
+          {/* Global Toast Notification */}
+          {toastMessage && (
+            <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-2.5 bg-slate-900 text-white text-xs rounded-xl shadow-lg border border-slate-800 animate-in fade-in slide-in-from-bottom-2 duration-150">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span>{toastMessage}</span>
+            </div>
+          )}
+        </motion.div>
       )}
-    </div>
+    </AnimatePresence>
   );
 };
 

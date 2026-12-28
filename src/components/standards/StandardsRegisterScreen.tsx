@@ -81,8 +81,8 @@ export const StandardsRegisterScreen: React.FC = () => {
       {/* Header and Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-            <FlaskConical className="w-6 h-6 text-blue-600" />
+          <h1 className="text-xl font-bold text-[#0b2545] flex items-center gap-2.5 tracking-tight">
+            <FlaskConical className="w-5 h-5 text-[#0b7a72]" />
             <span>Reference Standards Register</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -90,8 +90,8 @@ export const StandardsRegisterScreen: React.FC = () => {
           </p>
         </div>
 
-        <div className="text-xs font-mono text-slate-500 bg-white px-3 py-1.5 rounded-lg border border-slate-200">
-          Showing <strong>{filteredStandards.length}</strong> of <strong>{standards.length}</strong> Standards
+        <div className="text-xs font-mono text-slate-600 tabular-nums whitespace-nowrap shrink-0">
+          Showing <strong className="text-[#0b2545]">{filteredStandards.length}</strong> of <strong className="text-[#0b2545]">{standards.length}</strong> Standards
         </div>
       </div>
 
@@ -106,7 +106,7 @@ export const StandardsRegisterScreen: React.FC = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search ID, name, CAS, lot..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
+              className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0b7a72] focus:bg-white"
             />
           </div>
 
@@ -115,7 +115,7 @@ export const StandardsRegisterScreen: React.FC = () => {
             <select
               value={selectedProduct}
               onChange={(e) => setSelectedProduct(e.target.value)}
-              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white cursor-pointer"
+              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0b7a72] focus:bg-white cursor-pointer"
             >
               <option value="all">All Products (3 APIs)</option>
               <option value="Atorvastatin Calcium">Atorvastatin Calcium API</option>
@@ -129,7 +129,7 @@ export const StandardsRegisterScreen: React.FC = () => {
             <select
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
-              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white cursor-pointer"
+              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0b7a72] focus:bg-white cursor-pointer"
             >
               <option value="all">All Types (Primary / Working / Impurity)</option>
               <option value="Primary Standard">Primary Standards</option>
@@ -143,7 +143,7 @@ export const StandardsRegisterScreen: React.FC = () => {
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white cursor-pointer"
+              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0b7a72] focus:bg-white cursor-pointer"
             >
               <option value="all">All Statuses (Qualified, Retest, Quarantined)</option>
               <option value="Qualified">Qualified</option>
@@ -178,30 +178,30 @@ export const StandardsRegisterScreen: React.FC = () => {
                 <tr
                   key={std.id}
                   onClick={() => setSelectedStandardId(std.id)}
-                  className={`hover:bg-slate-50/80 transition-colors cursor-pointer ${
-                    selectedStandardId === std.id ? 'bg-blue-50/40' : ''
+                  className={`hover:bg-[#f6f9f9] transition-colors cursor-pointer ${
+                    selectedStandardId === std.id ? 'bg-[#f0f8f7]' : ''
                   }`}
                 >
-                  <td className="py-3 px-4 font-mono font-bold text-blue-700 whitespace-nowrap">
+                  <td className="py-3 px-4 font-mono font-bold text-[#0b7a72] whitespace-nowrap tabular-nums">
                     {std.id}
                   </td>
                   <td className="py-3 px-4">
-                    <div className="font-semibold text-slate-900 max-w-xs truncate">{std.name}</div>
+                    <div className="font-semibold text-[#0b2545] max-w-xs truncate">{std.name}</div>
                     <div className="text-[11px] text-slate-500">{std.product}</div>
                   </td>
                   <td className="py-3 px-4 whitespace-nowrap">
                     <span className="text-slate-700">{std.type}</span>
                   </td>
-                  <td className="py-3 px-4 font-mono text-slate-600 whitespace-nowrap">
+                  <td className="py-3 px-4 font-mono text-slate-600 whitespace-nowrap tabular-nums">
                     {std.casNumber}
                   </td>
-                  <td className="py-3 px-4 font-mono text-slate-800 whitespace-nowrap">
+                  <td className="py-3 px-4 font-mono text-slate-800 whitespace-nowrap tabular-nums">
                     {std.lot}
                   </td>
-                  <td className="py-3 px-4 font-mono font-medium text-slate-900 text-right whitespace-nowrap tabular-nums">
+                  <td className="py-3 px-4 font-mono font-medium text-[#0b2545] text-right whitespace-nowrap tabular-nums">
                     {std.purity.toFixed(2)}%
                   </td>
-                  <td className="py-3 px-4 font-mono text-slate-700 whitespace-nowrap">
+                  <td className="py-3 px-4 font-mono text-slate-700 whitespace-nowrap tabular-nums">
                     {std.retestDate}
                   </td>
                   <td className="py-3 px-4 whitespace-nowrap">
@@ -216,7 +216,7 @@ export const StandardsRegisterScreen: React.FC = () => {
                         e.stopPropagation();
                         setSelectedStandardId(std.id);
                       }}
-                      className="px-2.5 py-1 text-xs font-semibold text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded transition-colors"
+                      className="px-2.5 py-1 text-xs font-semibold text-[#0b7a72] hover:text-[#0b2545] hover:bg-[#eaf4f3] rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       Lifecycle →
                     </button>
@@ -230,19 +230,19 @@ export const StandardsRegisterScreen: React.FC = () => {
 
       {/* Standard Detail Modal / Drawer */}
       {selectedStandard && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b2545]/55 backdrop-blur-xs">
           <div className="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-3xl overflow-hidden max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-150">
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50 shrink-0">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-blue-100 text-blue-800">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-[#f6f9f9] shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="p-2 rounded-lg bg-[#eaf4f3] text-[#0b7a72] shrink-0">
                   <FlaskConical className="w-5 h-5" />
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-base font-bold text-slate-900">{selectedStandard.name}</h3>
-                    <span className="font-mono font-bold text-xs text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
-                      {selectedStandard.id}
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="text-base font-bold text-[#0b2545]">{selectedStandard.name}</h3>
+                    <span className="font-mono font-semibold text-xs text-[#0b7a72] tabular-nums">
+                      · {selectedStandard.id}
                     </span>
                   </div>
                   <p className="text-xs text-slate-500">
@@ -252,7 +252,7 @@ export const StandardsRegisterScreen: React.FC = () => {
               </div>
               <button
                 onClick={() => setSelectedStandardId(null)}
-                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-200/60 transition-colors"
+                className="p-1.5 text-slate-400 hover:text-[#0b2545] rounded-lg hover:bg-slate-200/60 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -260,27 +260,27 @@ export const StandardsRegisterScreen: React.FC = () => {
 
             {/* Scrollable Body */}
             <div className="p-6 space-y-6 overflow-y-auto">
-              {/* Quick Specs Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
+              {/* Hairline-divided Quick Specs Strip */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 border border-slate-200 rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-slate-200 bg-[#f6f9f9]/60 text-xs overflow-hidden">
+                <div className="p-3.5">
                   <span className="text-slate-500 block mb-0.5">Assay Purity</span>
-                  <span className="font-mono font-bold text-base text-slate-900 tabular-nums">
+                  <span className="font-mono font-bold text-base text-[#0b2545] tabular-nums">
                     {selectedStandard.purity.toFixed(2)}%
                   </span>
                 </div>
-                <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <div className="p-3.5">
                   <span className="text-slate-500 block mb-0.5">Qty Remaining</span>
-                  <span className="font-mono font-bold text-base text-slate-900 tabular-nums">
+                  <span className="font-mono font-bold text-base text-[#0b2545] tabular-nums">
                     {selectedStandard.qtyRemaining}
                   </span>
                 </div>
-                <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <div className="p-3.5">
                   <span className="text-slate-500 block mb-0.5">Retest Date</span>
-                  <span className="font-mono font-semibold text-sm text-amber-700">
+                  <span className="font-mono font-semibold text-sm text-amber-700 tabular-nums">
                     {selectedStandard.retestDate}
                   </span>
                 </div>
-                <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <div className="p-3.5">
                   <span className="text-slate-500 block mb-0.5">Current Status</span>
                   <div className="mt-1">{getStatusBadge(selectedStandard.status)}</div>
                 </div>
@@ -288,43 +288,43 @@ export const StandardsRegisterScreen: React.FC = () => {
 
               {/* Full Lifecycle & Traceability Chain (Primary -> Secondary -> In-use) */}
               <div className="space-y-2">
-                <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                  <GitBranch className="w-4 h-4 text-blue-600" />
+                <h4 className="text-xs font-bold text-[#0b2545] uppercase tracking-wider flex items-center gap-1.5">
+                  <GitBranch className="w-4 h-4 text-[#0b7a72]" />
                   <span>Full Lifecycle & Traceability Chain</span>
                 </h4>
-                <div className="p-4 bg-slate-50 rounded-lg border border-slate-200 space-y-3">
+                <div className="p-4 bg-[#f0f8f7] rounded-xl border border-[#bfe6e2] space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-2">
                     <div>
                       <span className="text-slate-500 font-mono block text-[11px]">Level 1: Primary Compendial Standard</span>
-                      <strong className="text-slate-900">{selectedStandard.parentPrimaryStandard}</strong>
+                      <strong className="text-[#0b2545]">{selectedStandard.parentPrimaryStandard}</strong>
                     </div>
-                    <span className="text-slate-400 text-xs font-mono">Traceability: 100% Verified</span>
+                    <span className="text-[#0b7a72] text-xs font-mono font-semibold">Traceability: 100% Verified</span>
                   </div>
 
                   <div className="flex items-center gap-2 text-slate-400 text-xs font-mono">
-                    <ArrowRight className="w-4 h-4 text-blue-600 shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-[#0b7a72] shrink-0" />
                     <span className="text-slate-600">Standardized via 6-replicate chromatographic assay (RSD &lt; 0.5%)</span>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-2 pt-2 border-t border-slate-200">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-2 pt-2 border-t border-[#bfe6e2]">
                     <div>
                       <span className="text-slate-500 font-mono block text-[11px]">Level 2: In-House Working Standard</span>
-                      <strong className="text-blue-800">{selectedStandard.id} (Lot: {selectedStandard.lot})</strong>
+                      <strong className="text-[#0b2545]">{selectedStandard.id} (Lot: {selectedStandard.lot})</strong>
                     </div>
                     <span className="text-emerald-700 font-medium">Storage: {selectedStandard.storageCondition}</span>
                   </div>
 
                   <div className="flex items-center gap-2 text-slate-400 text-xs font-mono">
-                    <ArrowRight className="w-4 h-4 text-blue-600 shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-[#0b7a72] shrink-0" />
                     <span className="text-slate-600">Aliquoted under dry inert nitrogen into amber borosilicate vials</span>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-2 pt-2 border-t border-slate-200">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-2 pt-2 border-t border-[#bfe6e2]">
                     <div>
                       <span className="text-slate-500 font-mono block text-[11px]">Level 3: In-Use Working Aliquots</span>
-                      <span className="text-slate-800 font-mono">Active in Lab 101 Desiccator Cabinet C-4 (Daily Batch Release)</span>
+                      <span className="text-[#0b2545] font-mono">Active in Lab 101 Desiccator Cabinet C-4 (Daily Batch Release)</span>
                     </div>
-                    <span className="font-mono text-slate-600">{selectedStandard.qtyRemaining} remaining</span>
+                    <span className="font-mono text-slate-600 tabular-nums">{selectedStandard.qtyRemaining} remaining</span>
                   </div>
                 </div>
               </div>
@@ -379,18 +379,14 @@ export const StandardsRegisterScreen: React.FC = () => {
                 </h4>
                 <div className="space-y-2">
                   {selectedStandard.linkedMethodVersions.map((m, idx) => (
-                    <div key={idx} className="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between text-xs">
-                      <div className="space-y-0.5">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono font-bold text-blue-700">{m.methodId}</span>
-                          <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-blue-100 text-blue-800">
-                            {m.version}
-                          </span>
+                    <div key={idx} className="p-3 bg-[#f6f9f9] rounded-lg border border-slate-200 flex items-center justify-between text-xs gap-3">
+                      <div className="space-y-0.5 min-w-0">
+                        <div className="flex items-center gap-1.5 flex-wrap font-mono">
+                          <span className="font-bold text-[#0b7a72]">{m.methodId}</span>
+                          <span className="text-slate-600">{m.version}</span>
                           <span className="text-slate-300">·</span>
-                          <span className="font-mono font-bold text-slate-800">{m.sopId}</span>
-                          <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-purple-100 text-purple-800">
-                            {m.sopVersion}
-                          </span>
+                          <span className="font-bold text-[#0b2545]">{m.sopId}</span>
+                          <span className="text-slate-600">{m.sopVersion}</span>
                         </div>
                         <p className="text-slate-600">{m.methodName}</p>
                       </div>
@@ -401,7 +397,7 @@ export const StandardsRegisterScreen: React.FC = () => {
                           setActiveSimulationSopId('SOP-REC-01');
                           setCurrentScreen('simulator');
                         }}
-                        className="px-2.5 py-1 text-xs font-semibold text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded transition-colors"
+                        className="px-2.5 py-1 text-xs font-semibold text-[#0b7a72] hover:text-[#0b2545] hover:bg-[#eaf4f3] rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         Simulate Impact →
                       </button>
@@ -412,15 +408,15 @@ export const StandardsRegisterScreen: React.FC = () => {
 
               {/* Batches Released using this Standard */}
               <div className="space-y-2">
-                <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                <h4 className="text-xs font-bold text-[#0b2545] uppercase tracking-wider">
                   Batches Tested & Released with this Standard ({selectedStandard.batchesUsedIn.length})
                 </h4>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {selectedStandard.batchesUsedIn.map((batchNum) => {
                     const batchInfo = batches.find((b) => b.batchNumber === batchNum);
                     return (
-                      <div key={batchNum} className="p-2.5 bg-slate-50 rounded border border-slate-200 text-xs">
-                        <span className="font-mono font-bold text-slate-900 block">{batchNum}</span>
+                      <div key={batchNum} className="p-2.5 bg-[#f6f9f9] rounded border border-slate-200 text-xs">
+                        <span className="font-mono font-bold text-[#0b2545] block">{batchNum}</span>
                         <div className="flex items-center justify-between text-[11px] text-slate-500 mt-1">
                           <span>Status:</span>
                           <span className={`font-semibold ${
@@ -437,7 +433,7 @@ export const StandardsRegisterScreen: React.FC = () => {
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between px-6 py-3.5 bg-slate-50 border-t border-slate-200 text-xs shrink-0">
+            <div className="flex items-center justify-between px-6 py-3.5 bg-[#f6f9f9] border-t border-slate-200 text-xs shrink-0">
               <SourceBadge
                 system={selectedStandard.sourceSystem}
                 recordId={selectedStandard.sourceRecordId}
@@ -445,7 +441,7 @@ export const StandardsRegisterScreen: React.FC = () => {
               />
               <button
                 onClick={() => setSelectedStandardId(null)}
-                className="px-4 py-2 text-xs font-medium text-slate-700 hover:text-slate-900 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-white bg-[#0b2545] hover:bg-[#13355f] rounded-lg transition-colors cursor-pointer"
               >
                 Close Drawer
               </button>

@@ -49,14 +49,15 @@ export const ElnSyncSimulator: React.FC = () => {
       {/* Header and Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
-              HERO FEATURE
+          <div className="flex items-center gap-2 mb-1 text-xs font-mono">
+            <span className="font-semibold text-[#0b7a72] uppercase tracking-wider">
+              Hero Feature
             </span>
-            <span className="text-xs text-slate-500 font-mono">Biovia ELN Direct Notebook Ingestion</span>
+            <span className="text-slate-300">·</span>
+            <span className="text-slate-500">Biovia ELN Direct Notebook Ingestion</span>
           </div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-            <Boxes className="w-6 h-6 text-blue-600" />
+          <h1 className="text-xl font-bold text-[#0b2545] flex items-center gap-2.5 tracking-tight">
+            <Boxes className="w-5 h-5 text-[#0b7a72]" />
             <span>ELN Sync Simulator (Zero-Entry Pipeline)</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -65,11 +66,11 @@ export const ElnSyncSimulator: React.FC = () => {
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={resetElnSync}
             disabled={isSyncing}
-            className="px-3.5 py-2 text-xs font-medium text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 text-xs font-medium text-[#0b2545] bg-white border border-slate-200 hover:bg-[#f6f9f9] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
             <RotateCcw className="w-4 h-4 text-slate-500" />
             <span>Reset Demo</span>
@@ -78,7 +79,7 @@ export const ElnSyncSimulator: React.FC = () => {
           <button
             onClick={() => runElnSync()}
             disabled={isSyncing}
-            className="px-5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 rounded-lg shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
+            className="px-5 py-2 text-xs font-semibold text-white bg-[#0b7a72] hover:bg-[#09645e] disabled:bg-slate-400 rounded-lg transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
           >
             <Play className={`w-4 h-4 fill-white ${isSyncing ? 'animate-pulse' : ''}`} />
             <span>{isSyncing ? 'Processing Feed...' : 'Run ELN Sync (30 Entries)'}</span>
@@ -86,29 +87,29 @@ export const ElnSyncSimulator: React.FC = () => {
         </div>
       </div>
 
-      {/* Live Pipeline Statistics Bar */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      {/* Hairline-divided Live Pipeline Statistics Strip */}
+      <div className="bg-white rounded-xl border border-slate-200 grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-200 overflow-hidden">
         {/* Total Feed */}
-        <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs">
+        <div className="p-4">
           <span className="text-xs text-slate-500 font-medium block mb-1">Total ELN Entries</span>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold font-mono text-slate-900 tabular-nums">{totalCount}</span>
+            <span className="text-2xl font-bold font-mono text-[#0b2545] tabular-nums">{totalCount}</span>
             <span className="text-xs text-slate-400">notebook logs</span>
           </div>
         </div>
 
         {/* Auto Deducted */}
-        <div className="p-4 bg-white rounded-xl border border-emerald-200 shadow-2xs bg-emerald-50/20">
-          <span className="text-xs text-emerald-800 font-medium block mb-1">Auto-Deducted (&gt;85% Conf.)</span>
+        <div className="p-4 bg-[#f0f8f7]">
+          <span className="text-xs text-[#0b7a72] font-medium block mb-1">Auto-Deducted (&gt;85% Conf.)</span>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold font-mono text-emerald-700 tabular-nums">{autoDeductedCount}</span>
-            <span className="text-xs text-emerald-700 font-medium">auto-processed</span>
+            <span className="text-2xl font-bold font-mono text-[#0b7a72] tabular-nums">{autoDeductedCount}</span>
+            <span className="text-xs text-[#0b7a72] font-medium">auto-processed</span>
           </div>
         </div>
 
         {/* Flagged to Exceptions Queue */}
-        <div className="p-4 bg-white rounded-xl border border-rose-200 shadow-2xs bg-rose-50/20">
-          <span className="text-xs text-rose-800 font-medium block mb-1">Exceptions Flagged</span>
+        <div className="p-4 bg-rose-50/25">
+          <span className="text-xs text-rose-700 font-medium block mb-1">Exceptions Flagged</span>
           <div className="flex items-baseline gap-2">
             <span className="text-2xl font-bold font-mono text-rose-700 tabular-nums">{exceptionsCount}</span>
             <span className="text-xs text-rose-700 font-medium">to Coordinator</span>
@@ -116,13 +117,13 @@ export const ElnSyncSimulator: React.FC = () => {
         </div>
 
         {/* Automation Rate */}
-        <div className="p-4 bg-white rounded-xl border border-blue-200 shadow-2xs bg-blue-50/20">
-          <span className="text-xs text-blue-800 font-medium block mb-1">Automation Rate</span>
+        <div className="p-4">
+          <span className="text-xs text-slate-500 font-medium block mb-1">Automation Rate</span>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold font-mono text-blue-700 tabular-nums">
+            <span className="text-2xl font-bold font-mono text-[#0b2545] tabular-nums">
               {totalCount > 0 ? ((autoDeductedCount / totalCount) * 100).toFixed(0) : '0'}%
             </span>
-            <span className="text-xs text-blue-700 font-medium">zero-click</span>
+            <span className="text-xs text-slate-500 font-medium">zero-click</span>
           </div>
         </div>
       </div>
@@ -132,30 +133,30 @@ export const ElnSyncSimulator: React.FC = () => {
         <div className="flex items-center p-1 bg-slate-100 rounded-lg border border-slate-200 text-xs">
           <button
             onClick={() => setActiveFilter('all')}
-            className={`px-3 py-1 font-medium rounded-md transition-colors cursor-pointer ${
+            className={`px-3 py-1 font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
               activeFilter === 'all'
-                ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#0b2545] text-white font-semibold'
+                : 'text-slate-600 hover:text-[#0b2545]'
             }`}
           >
             All Entries ({totalCount})
           </button>
           <button
             onClick={() => setActiveFilter('deducted')}
-            className={`px-3 py-1 font-medium rounded-md transition-colors cursor-pointer ${
+            className={`px-3 py-1 font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
               activeFilter === 'deducted'
-                ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#0b2545] text-white font-semibold'
+                : 'text-slate-600 hover:text-[#0b2545]'
             }`}
           >
             Auto-Deducted ({autoDeductedCount})
           </button>
           <button
             onClick={() => setActiveFilter('exceptions')}
-            className={`px-3 py-1 font-medium rounded-md transition-colors cursor-pointer ${
+            className={`px-3 py-1 font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
               activeFilter === 'exceptions'
-                ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#0b2545] text-white font-semibold'
+                : 'text-slate-600 hover:text-[#0b2545]'
             }`}
           >
             Exceptions ({exceptionsCount})
@@ -247,7 +248,7 @@ export const ElnSyncSimulator: React.FC = () => {
                               setSelectedChemicalId(matchedChem.id);
                             }
                           }}
-                          className="font-mono text-xs font-semibold text-blue-700 hover:underline block text-left cursor-pointer"
+                          className="font-mono text-xs font-semibold text-[#0b7a72] hover:underline block text-left cursor-pointer"
                         >
                           {entry.matchedContainerId}
                           <span className="text-[11px] text-slate-500 font-sans block">

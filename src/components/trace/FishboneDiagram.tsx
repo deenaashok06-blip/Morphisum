@@ -137,33 +137,31 @@ export const FishboneDiagram: React.FC = () => {
       <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1 min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold uppercase tracking-wider">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#0b7a72]">
                 <GitBranch className="w-3.5 h-3.5" />
                 Ishikawa (6M) Root-Cause Analysis
               </span>
-              <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">
-                {analysis.id}
-              </span>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">
-                {analysis.areaType}
-              </span>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono font-semibold text-[#0b2545]">{analysis.id}</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-medium text-slate-700">{analysis.areaType}</span>
               {analysis.cfrCitation && (
-                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-300">
-                  {analysis.cfrCitation}
-                </span>
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono text-slate-600">{analysis.cfrCitation}</span>
+                </>
               )}
+              <span aria-hidden="true">·</span>
               <span
-                className={`text-[11px] font-bold px-2 py-0.5 rounded ${
-                  analysis.status === 'Confirmed'
-                    ? 'bg-emerald-100 text-emerald-800'
-                    : 'bg-amber-100 text-amber-800'
+                className={`font-semibold ${
+                  analysis.status === 'Confirmed' ? 'text-[#0b7a72]' : 'text-amber-700'
                 }`}
               >
                 {analysis.status}
               </span>
             </div>
-            <h3 className="text-lg font-bold text-slate-900">{analysis.title}</h3>
+            <h3 className="text-lg font-bold text-[#0b2545] tracking-tight">{analysis.title}</h3>
             <p className="text-xs text-slate-500 font-medium">
               {analysis.siteName}
               {analysis.ichReference ? ` · ${analysis.ichReference}` : ''}
@@ -176,16 +174,18 @@ export const FishboneDiagram: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {analysis.batchId && (
               <button
+                type="button"
                 onClick={() => setSelectedTraceBatchId(analysis.batchId!)}
-                className="px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-semibold font-mono cursor-pointer transition-colors"
+                className="px-3 py-1.5 rounded-lg border border-[#bfe6e2] bg-[#f0f8f7] hover:bg-[#e5f4f2] text-[#0b7a72] text-xs font-semibold font-mono cursor-pointer transition-colors"
               >
                 Batch: {analysis.batchId}
               </button>
             )}
             {analysis.linkedCapaId && (
               <button
+                type="button"
                 onClick={() => setSelectedQualityTab('capa')}
-                className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[#0b2545] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <span>{analysis.linkedCapaId}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -211,12 +211,12 @@ export const FishboneDiagram: React.FC = () => {
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer flex items-center gap-2 ${
                   isSelected
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-2xs'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                    ? 'bg-[#0b2545] text-white border-[#0b2545]'
+                    : 'bg-[#f6f9f9] text-slate-700 border-slate-200 hover:bg-[#eaf4f3]'
                 }`}
               >
                 <span className="font-mono text-[11px]">{item.id}</span>
-                <span className={`text-[11px] ${isSelected ? 'text-blue-200' : 'text-slate-500'}`}>
+                <span className={`text-[11px] ${isSelected ? 'text-[#bfe6e2]' : 'text-slate-500'}`}>
                   {item.areaType}
                 </span>
               </button>
@@ -287,8 +287,8 @@ export const FishboneDiagram: React.FC = () => {
                 width="205"
                 height="116"
                 rx="12"
-                fill="#0f172a"
-                stroke="#334155"
+                fill="#0b2545"
+                stroke="#0e8f86"
                 strokeWidth="2"
               />
               <text
@@ -345,14 +345,14 @@ export const FishboneDiagram: React.FC = () => {
               const hasRootCause = causes.some((c) => c.isRootCause);
               const isActive = activeCategoryFilter === cat.key;
 
-              const strokeColor = hasRootCause ? '#e11d48' : isActive ? '#2563eb' : '#475569';
+              const strokeColor = hasRootCause ? '#e11d48' : isActive ? '#0b7a72' : '#475569';
               const pillFill = isActive
-                ? '#2563eb'
+                ? '#0b7a72'
                 : hasRootCause
                 ? '#fff1f2'
-                : '#f1f5f9';
+                : '#f6f9f9';
               const pillStroke = isActive
-                ? '#1d4ed8'
+                ? '#0b2545'
                 : hasRootCause
                 ? '#fecdd3'
                 : '#cbd5e1';
@@ -360,7 +360,7 @@ export const FishboneDiagram: React.FC = () => {
                 ? '#ffffff'
                 : hasRootCause
                 ? '#be123c'
-                : '#1e293b';
+                : '#0b2545';
 
               return (
                 <g
@@ -514,13 +514,14 @@ export const FishboneDiagram: React.FC = () => {
 
       {/* Category Filter Reset */}
       {activeCategoryFilter !== 'All' && (
-        <div className="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-lg px-4 py-2 text-xs">
-          <span className="text-blue-900 font-semibold">
-            Filtered to category: <span className="font-mono">{activeCategoryFilter}</span>
+        <div className="flex items-center justify-between bg-[#f0f8f7] border border-[#bfe6e2] rounded-lg px-4 py-2 text-xs">
+          <span className="text-[#0b2545] font-semibold">
+            Filtered to category: <span className="font-mono text-[#0b7a72]">{activeCategoryFilter}</span>
           </span>
           <button
+            type="button"
             onClick={() => setActiveCategoryFilter('All')}
-            className="text-blue-700 font-bold hover:underline cursor-pointer"
+            className="text-[#0b7a72] font-semibold hover:underline cursor-pointer"
           >
             Show all 6M categories
           </button>
@@ -594,7 +595,7 @@ export const FishboneDiagram: React.FC = () => {
                       </button>
                       <button
                         type="submit"
-                        className="px-3 py-1 text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-md cursor-pointer"
+                        className="px-3 py-1 text-[11px] font-semibold bg-[#0b7a72] hover:bg-[#0e8f86] text-white rounded-md cursor-pointer"
                       >
                         Add Factor
                       </button>

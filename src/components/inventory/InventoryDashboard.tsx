@@ -70,194 +70,182 @@ export const InventoryDashboard: React.FC = () => {
   });
 
   return (
-    <div className="p-8 space-y-8 max-w-7xl mx-auto">
-      {/* Design Principle Header Banner */}
-      <div className="p-5 bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-xl shadow-md space-y-2">
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
-            GMP INVENTORY DESIGN PRINCIPLE
-          </span>
-          <span className="text-xs text-slate-300 font-mono">Zero Extra Data Entry</span>
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1360px] mx-auto">
+      {/* Anchor Hero Band */}
+      <div className="px-6 py-6 sm:px-8 sm:py-7 bg-[#0b2545] text-white rounded-2xl space-y-3">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#bfe6e2]">
+          <span>Morphisum Inventory</span>
+          <span aria-hidden="true">·</span>
+          <span>Zero extra data entry</span>
         </div>
-        <h1 className="text-lg font-bold tracking-tight">
-          Automated Chemical Consumption from Electronic Lab Notebooks
+        <h1 className="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white">
+          Automated chemical consumption from electronic lab notebooks
         </h1>
-        <p className="text-xs text-slate-200 max-w-4xl leading-relaxed">
-          Chemists change nothing about how they work: the system reads messy free-text ELN notes and auto-deducts stock.
-          Only exceptions (ambiguous chemicals, missing units, implausible quantities) route to a Lab Coordinator. Physical reality is corrected through periodic cycle counts.
+        <p className="text-xs sm:text-sm text-[#d9e5f0] max-w-3xl leading-relaxed">
+          Chemists change nothing about how they work: the system reads free-text ELN notes and auto-deducts stock.
+          Only exceptions (ambiguous chemicals, missing units, implausible quantities) route to a Lab Coordinator.
         </p>
 
         <div className="pt-2 flex flex-wrap items-center gap-3">
           <button
+            type="button"
             onClick={() => {
               setCurrentScreen('inv_simulator');
               runElnSync();
             }}
             disabled={isSyncing}
-            className="px-4 py-2 text-xs font-semibold text-slate-900 bg-white hover:bg-slate-100 rounded-lg shadow-sm transition-colors flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold text-white bg-[#0b7a72] hover:bg-[#0e8f86] rounded-lg transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
           >
-            <Boxes className="w-4 h-4 text-blue-600" />
-            <span>{isSyncing ? 'Simulating Sync...' : 'Run ELN Sync Simulator'}</span>
+            <Zap className="w-3.5 h-3.5" />
+            <span>{isSyncing ? 'Simulating sync...' : 'Run ELN Sync Simulator'}</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setCurrentScreen('inv_exceptions')}
-            className="px-4 py-2 text-xs font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg transition-colors flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold text-white bg-white/10 hover:bg-white/16 border border-white/15 rounded-lg transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
           >
-            <AlertTriangle className="w-4 h-4 text-amber-300" />
-            <span>Review Exceptions ({pendingExceptionsCount} flagged)</span>
+            <AlertTriangle className="w-3.5 h-3.5 text-amber-300" />
+            <span>Review exceptions ({pendingExceptionsCount})</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setCurrentScreen('inv_registry')}
-            className="px-4 py-2 text-xs font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg transition-colors flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold text-white bg-white/10 hover:bg-white/16 border border-white/15 rounded-lg transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
           >
-            <Boxes className="w-4 h-4 text-cyan-300" />
-            <span>Browse All 40 Containers</span>
+            <Boxes className="w-3.5 h-3.5 text-[#bfe6e2]" />
+            <span>Browse all {totalContainers} containers</span>
           </button>
         </div>
       </div>
 
-      {/* 4 Summary KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Automation Rate */}
-        <div className="p-5 bg-white rounded-xl border border-blue-200/80 shadow-2xs">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">
-              Automation Rate
-            </span>
-            <TrendingUp className="w-4 h-4 text-blue-600" />
+      {/* Unified Hairline-Divided KPI Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 border-b border-slate-200/80 pb-6 gap-y-5 lg:gap-y-0 lg:divide-x lg:divide-slate-200/80">
+        <div className="lg:pr-6 flex items-start gap-3">
+          <span className="p-2 rounded-lg bg-[#eaf4f3] text-[#0b7a72] shrink-0 mt-0.5">
+            <TrendingUp className="w-4 h-4" />
+          </span>
+          <div className="min-w-0">
+            <div className="text-xs text-slate-500">Automation rate</div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl font-bold font-mono text-[#0b7a72] tabular-nums">
+                {automationRate}%
+              </span>
+              <span className="text-xs text-slate-500 font-mono tabular-nums">
+                {autoProcessedCount}/{totalEntries}
+              </span>
+            </div>
+            <p className="text-[11px] text-slate-500">Auto-deducted from ELN</p>
           </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-bold font-mono text-blue-700 tabular-nums">
-              {automationRate}%
-            </span>
-            <span className="text-xs text-slate-500 font-mono">
-              ({autoProcessedCount} / {totalEntries})
-            </span>
-          </div>
-          <p className="text-xs text-slate-500 mt-2">
-            Entries auto-deducted directly from free-text without human review
-          </p>
         </div>
 
-        {/* Total Active Chemicals */}
-        <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">
-              Active Stock Containers
-            </span>
-            <Boxes className="w-4 h-4 text-emerald-600" />
+        <div className="lg:px-6 flex items-start gap-3">
+          <span className="p-2 rounded-lg bg-[#eaf4f3] text-[#0b2545] shrink-0 mt-0.5">
+            <Boxes className="w-4 h-4" />
+          </span>
+          <div className="min-w-0">
+            <div className="text-xs text-slate-500">Active containers</div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl font-bold font-mono text-[#0b2545] tabular-nums">
+                {totalContainers}
+              </span>
+              <span className="text-xs text-slate-500">6 labs</span>
+            </div>
+            <p className="text-[11px] text-slate-500">Solvents, buffers &amp; standards</p>
           </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-bold font-mono text-slate-900 tabular-nums">
-              {totalContainers}
-            </span>
-            <span className="text-xs text-slate-500">across 6 labs (3 floors)</span>
-          </div>
-          <p className="text-xs text-slate-500 mt-2">
-            Solvents, reagents, buffers & certified reference standards
-          </p>
         </div>
 
-        {/* Low Stock Items */}
-        <div className="p-5 bg-white rounded-xl border border-amber-200 shadow-2xs bg-amber-50/20">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-amber-800 uppercase tracking-wider">
-              Below Reorder Level
-            </span>
-            <AlertTriangle className="w-4 h-4 text-amber-600" />
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-bold font-mono text-amber-700 tabular-nums">
+        <div className="lg:px-6 flex items-start gap-3">
+          <span className="p-2 rounded-lg bg-amber-50 text-amber-700 shrink-0 mt-0.5">
+            <AlertTriangle className="w-4 h-4" />
+          </span>
+          <div className="min-w-0">
+            <div className="text-xs text-amber-800 font-medium">Below reorder</div>
+            <div className="text-2xl font-bold font-mono text-amber-800 tabular-nums">
               {lowStockItems.length}
-            </span>
-            <span className="text-xs text-amber-700 font-medium">containers</span>
+            </div>
+            <p className="text-[11px] text-slate-500 truncate">ACN LC-MS, THF Dry, TEA</p>
           </div>
-          <p className="text-xs text-amber-600/90 mt-2">
-            ACN LC-MS, THF Dry, Triethylamine nearing safety buffer
-          </p>
         </div>
 
-        {/* Exceptions Pending Coordinator Review */}
-        <div className="p-5 bg-white rounded-xl border border-rose-200 shadow-2xs bg-rose-50/20">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-rose-800 uppercase tracking-wider">
-              Coordinator Exceptions
-            </span>
-            <Clock className="w-4 h-4 text-rose-600" />
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-bold font-mono text-rose-700 tabular-nums">
+        <div className="lg:pl-6 flex items-start gap-3">
+          <span className="p-2 rounded-lg bg-rose-50 text-rose-700 shrink-0 mt-0.5">
+            <Clock className="w-4 h-4" />
+          </span>
+          <div className="min-w-0">
+            <div className="text-xs text-rose-700 font-medium">Exceptions</div>
+            <div className="text-2xl font-bold font-mono text-rose-700 tabular-nums">
               {pendingExceptionsCount}
-            </span>
-            <span className="text-xs text-rose-700 font-medium">flagged items</span>
+            </div>
+            <p className="text-[11px] text-slate-500">Coordinator review queue</p>
           </div>
-          <p className="text-xs text-rose-600/90 mt-2">
-            Estimated time to clear: ~2.5 minutes of coordinator review
-          </p>
         </div>
       </div>
 
-      {/* Floor Plan / Lab Grid View with Stock Status Colors */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-2xs p-6 space-y-4">
+      {/* Floor Plan / Lab Grid View */}
+      <div className="bg-white rounded-xl border border-slate-200/90 p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-blue-600" />
-              <span>Stock Health by Lab & Floor (Floor Plan Grid)</span>
+            <h3 className="text-sm font-bold text-[#0b2545] flex items-center gap-2">
+              <Building2 className="w-4 h-4 text-[#0b7a72]" />
+              <span>Stock health by lab &amp; floor</span>
             </h3>
             <p className="text-xs text-slate-500">
-              Real-time container balances mapped across 3 facilities and 6 functional laboratories.
+              Container balances mapped across 3 floors and 6 laboratories.
             </p>
           </div>
 
           {/* Floor Segmented Filter */}
-          <div className="flex items-center p-1 bg-slate-100 rounded-lg border border-slate-200 text-xs">
+          <div className="inline-flex flex-wrap items-center p-1 bg-[#f6f9f9] rounded-lg border border-slate-200/80 text-xs">
             <button
+              type="button"
               onClick={() => setSelectedFloorTab('all')}
-              className={`px-3 py-1 font-medium rounded-md transition-colors cursor-pointer ${
+              className={`px-3 py-1 font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                 selectedFloorTab === 'all'
-                  ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#0b2545] text-white'
+                  : 'text-slate-600 hover:text-[#0b2545]'
               }`}
             >
-              All Floors (6 Labs)
+              All floors
             </button>
             <button
+              type="button"
               onClick={() => setSelectedFloorTab('1')}
-              className={`px-3 py-1 font-medium rounded-md transition-colors cursor-pointer ${
+              className={`px-3 py-1 font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                 selectedFloorTab === '1'
-                  ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#0b2545] text-white'
+                  : 'text-slate-600 hover:text-[#0b2545]'
               }`}
             >
-              Floor 1 (QC & Process)
+              Floor 1
             </button>
             <button
+              type="button"
               onClick={() => setSelectedFloorTab('2')}
-              className={`px-3 py-1 font-medium rounded-md transition-colors cursor-pointer ${
+              className={`px-3 py-1 font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                 selectedFloorTab === '2'
-                  ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#0b2545] text-white'
+                  : 'text-slate-600 hover:text-[#0b2545]'
               }`}
             >
-              Floor 2 (Synthesis)
+              Floor 2
             </button>
             <button
+              type="button"
               onClick={() => setSelectedFloorTab('3')}
-              className={`px-3 py-1 font-medium rounded-md transition-colors cursor-pointer ${
+              className={`px-3 py-1 font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                 selectedFloorTab === '3'
-                  ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#0b2545] text-white'
+                  : 'text-slate-600 hover:text-[#0b2545]'
               }`}
             >
-              Floor 3 (Standards)
+              Floor 3
             </button>
           </div>
         </div>
 
-        {/* Lab Grid Cards */}
+        {/* Clean Lab Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {displayedLabs.map((lab) => {
             const labChems = chemicals.filter((c) => c.labId === lab.id);
@@ -268,62 +256,63 @@ export const InventoryDashboard: React.FC = () => {
             return (
               <div
                 key={lab.id}
-                className={`p-4 rounded-xl border transition-all ${
+                className={`p-4 rounded-xl border transition-colors ${
                   hasAlert
-                    ? 'bg-amber-50/20 border-amber-200 shadow-2xs hover:border-amber-300'
-                    : 'bg-slate-50/50 border-slate-200 hover:border-slate-300'
+                    ? 'bg-amber-50/25 border-amber-200/90'
+                    : 'bg-[#f6f9f9]/60 border-slate-200/80'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <div>
-                    <span className="text-[11px] font-mono font-bold text-blue-700 block">
-                      FLOOR {lab.floor} · {lab.building.split(' ')[0]}
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-mono text-slate-500 block">
+                      Floor {lab.floor} · {lab.building.split(' ')[0]}
                     </span>
-                    <h4 className="text-sm font-bold text-slate-900">{lab.name}</h4>
+                    <h4 className="text-sm font-bold text-[#0b2545] truncate">{lab.name}</h4>
                   </div>
                   <span
-                    className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+                    className={`text-[11px] font-semibold whitespace-nowrap shrink-0 ${
                       labLowStock > 0
-                        ? 'bg-amber-100 text-amber-800'
+                        ? 'text-amber-700'
                         : labExpiring > 0
-                        ? 'bg-rose-100 text-rose-800'
-                        : 'bg-emerald-100 text-emerald-800'
+                        ? 'text-rose-700'
+                        : 'text-[#0b7a72]'
                     }`}
                   >
                     {labLowStock > 0
-                      ? `${labLowStock} Low Stock`
+                      ? `${labLowStock} low`
                       : labExpiring > 0
-                      ? `${labExpiring} Expiring`
-                      : 'Stock Normal'}
+                      ? `${labExpiring} expiring`
+                      : 'Normal'}
                   </span>
                 </div>
 
-                <div className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-200">
+                <div className="space-y-1 text-xs text-slate-600 pt-2 border-t border-slate-200/70">
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Containers On Hand:</span>
-                    <span className="font-mono font-bold text-slate-800">{labChems.length} items</span>
+                    <span className="text-slate-500">Containers</span>
+                    <span className="font-mono tabular-nums font-semibold text-[#0b2545]">{labChems.length} items</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Storage Environment:</span>
+                    <span className="text-slate-500">Storage</span>
                     <span className="text-slate-700 font-medium">{lab.temperature}</span>
                   </div>
                 </div>
 
-                {/* Chemical Sample Chips */}
+                {/* Chemical Quick Links */}
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {labChems.slice(0, 3).map((c) => (
                     <button
+                      type="button"
                       key={c.id}
                       onClick={() => setSelectedChemicalId(c.id)}
-                      className="px-2 py-0.5 bg-white border border-slate-200 rounded text-[11px] font-mono text-slate-700 hover:border-blue-300 transition-colors cursor-pointer truncate max-w-[150px]"
+                      className="px-2 py-0.5 bg-white border border-slate-200/90 rounded-md text-[11px] font-mono tabular-nums text-slate-700 hover:border-[#0b7a72]/60 hover:text-[#0b7a72] transition-colors cursor-pointer truncate max-w-[150px]"
                       title={`${c.name} (${c.quantityRemaining} ${c.unit})`}
                     >
                       {c.name.split(' ')[0]} {c.quantityRemaining}{c.unit}
                     </button>
                   ))}
                   {labChems.length > 3 && (
-                    <span className="px-1.5 py-0.5 text-[11px] text-slate-500 font-mono">
-                      +{labChems.length - 3} more
+                    <span className="px-1 py-0.5 text-[11px] text-slate-500 font-mono tabular-nums">
+                      +{labChems.length - 3}
                     </span>
                   )}
                 </div>
@@ -333,39 +322,38 @@ export const InventoryDashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* 2-Column Section: Items Below Reorder Level & Items Expiring */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Left (7 cols): Below Reorder Level */}
-        <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-2xs p-6 space-y-4">
-          <div className="flex items-center justify-between">
+      {/* 2-Column Section: Below Reorder Level & Expiring */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200/90 p-6 space-y-4">
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-amber-500" />
-                <span>Containers Below Reorder Threshold</span>
+              <h3 className="text-sm font-bold text-[#0b2545] flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-amber-600" />
+                <span>Below reorder threshold</span>
               </h3>
               <p className="text-xs text-slate-500">
-                Automatic safety buffer breach detected via continuous ELN deductions.
+                Safety buffer breaches detected from ELN deductions.
               </p>
             </div>
-            <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">
-              {lowStockItems.length} Low
+            <span className="text-xs font-mono tabular-nums font-semibold text-amber-700">
+              {lowStockItems.length} low
             </span>
           </div>
 
-          <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden">
+          <div className="divide-y divide-slate-100 border-t border-b border-slate-200/80">
             {lowStockItems.map((chem) => (
               <div
                 key={chem.id}
                 onClick={() => setSelectedChemicalId(chem.id)}
-                className="p-3.5 hover:bg-slate-50 transition-colors flex items-center justify-between gap-4 cursor-pointer"
+                className="py-3.5 px-2 hover:bg-[#f8fbfb] transition-colors flex items-center justify-between gap-4 cursor-pointer"
               >
-                <div className="space-y-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-xs text-blue-700">{chem.containerId}</span>
+                <div className="space-y-0.5 min-w-0">
+                  <div className="flex items-center gap-x-2">
+                    <span className="font-mono font-bold text-xs text-[#0b7a72]">{chem.containerId}</span>
                     <span className="text-slate-300">·</span>
-                    <span className="font-semibold text-xs text-slate-900 truncate">{chem.name}</span>
+                    <span className="font-semibold text-xs text-[#0b2545] truncate">{chem.name}</span>
                   </div>
-                  <div className="text-xs text-slate-500 flex items-center gap-2">
+                  <div className="text-xs text-slate-500 flex items-center gap-x-2">
                     <span>{chem.labName}</span>
                     <span aria-hidden="true">·</span>
                     <span>{chem.location}</span>
@@ -373,11 +361,11 @@ export const InventoryDashboard: React.FC = () => {
                 </div>
 
                 <div className="text-right shrink-0">
-                  <div className="font-mono text-xs font-bold text-amber-700">
+                  <div className="font-mono tabular-nums text-xs font-bold text-amber-700">
                     {chem.quantityRemaining} {chem.unit}
                   </div>
-                  <div className="text-[11px] font-mono text-slate-400">
-                    Min Threshold: {chem.minThreshold} {chem.unit}
+                  <div className="text-[11px] font-mono tabular-nums text-slate-400">
+                    Min {chem.minThreshold} {chem.unit}
                   </div>
                 </div>
               </div>
@@ -385,27 +373,26 @@ export const InventoryDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Right (5 cols): Items Expiring in 30/60/90 Days */}
-        <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 shadow-2xs p-6 space-y-4">
+        <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200/90 p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-purple-600" />
-                <span>Expiring Chemicals</span>
+              <h3 className="text-sm font-bold text-[#0b2545] flex items-center gap-2">
+                <Calendar className="w-4 h-4 text-[#0b7a72]" />
+                <span>Expiring chemicals</span>
               </h3>
-              <p className="text-xs text-slate-500">Proactive expiration forecast</p>
+              <p className="text-xs text-slate-500">Expiration forecast</p>
             </div>
 
-            {/* Segmented Filter */}
-            <div className="flex items-center p-0.5 bg-slate-100 rounded-lg border border-slate-200 text-xs">
+            <div className="inline-flex items-center p-0.5 bg-[#f6f9f9] rounded-lg border border-slate-200/80 text-xs">
               {(['30', '60', '90'] as const).map((days) => (
                 <button
+                  type="button"
                   key={days}
                   onClick={() => setExpiryFilter(days)}
-                  className={`px-2 py-0.5 font-medium rounded transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 font-semibold rounded-md transition-colors cursor-pointer ${
                     expiryFilter === days
-                      ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-[#0b2545] text-white'
+                      : 'text-slate-600 hover:text-[#0b2545]'
                   }`}
                 >
                   {days}d
@@ -414,24 +401,24 @@ export const InventoryDashboard: React.FC = () => {
             </div>
           </div>
 
-          <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden">
+          <div className="divide-y divide-slate-100 border-t border-b border-slate-200/80">
             {expiringList.map((item) => (
               <div
                 key={item.id}
                 onClick={() => setSelectedChemicalId(item.id)}
-                className="p-3 hover:bg-slate-50 transition-colors flex items-center justify-between gap-2 cursor-pointer"
+                className="py-3 px-2 hover:bg-[#f8fbfb] transition-colors flex items-center justify-between gap-2 cursor-pointer"
               >
-                <div>
-                  <div className="font-semibold text-xs text-slate-900">{item.name}</div>
+                <div className="min-w-0">
+                  <div className="font-semibold text-xs text-[#0b2545] truncate">{item.name}</div>
                   <div className="text-[11px] text-slate-500 font-mono">
                     {item.containerId} · {item.labName.split(' ')[0]}
                   </div>
                 </div>
-                <div className="text-right">
-                  <span className="text-[11px] font-mono text-purple-700 font-semibold block">
-                    Exp: {item.expiryDate}
+                <div className="text-right shrink-0">
+                  <span className="text-[11px] font-mono tabular-nums text-[#0b7a72] font-semibold block">
+                    Exp {item.expiryDate}
                   </span>
-                  <span className="text-[11px] text-slate-400 font-mono">
+                  <span className="text-[11px] text-slate-400 font-mono tabular-nums">
                     {item.quantityRemaining} {item.unit}
                   </span>
                 </div>

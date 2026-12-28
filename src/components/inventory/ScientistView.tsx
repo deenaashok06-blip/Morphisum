@@ -37,17 +37,18 @@ export const ScientistView: React.FC = () => {
   return (
     <div className="p-8 space-y-6 max-w-7xl mx-auto">
       {/* Zero Data Entry Principle Banner */}
-      <div className="p-6 bg-gradient-to-r from-emerald-900 to-slate-900 text-white rounded-xl shadow-md space-y-2">
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-            CHEMIST EXPERIENCE · ZERO DATA ENTRY
+      <div className="p-6 bg-[#0b2545] text-white rounded-xl space-y-2">
+        <div className="flex items-center gap-2 text-[11px] font-mono">
+          <span className="uppercase tracking-wider text-[#bfe6e2] font-semibold">
+            Chemist Experience · Zero Data Entry
           </span>
-          <span className="text-xs text-slate-300 font-mono">Just Write Your ELN Normally</span>
+          <span className="text-slate-500">·</span>
+          <span className="text-slate-300">Just Write Your ELN Normally</span>
         </div>
         <h1 className="text-lg font-bold tracking-tight">
           Welcome, Chemist Workspace (Marcus Chen · Analytical QC Lab 1)
         </h1>
-        <p className="text-xs text-slate-200 max-w-3xl leading-relaxed">
+        <p className="text-xs text-slate-300 max-w-3xl leading-relaxed">
           You never have to log inventory deductions or scan bottles at the bench. Simply record your reaction steps in your Biovia ELN, and Morphisum handles stock synchronization in the background.
         </p>
       </div>
@@ -55,29 +56,29 @@ export const ScientistView: React.FC = () => {
       {/* Chemist Proactive Alerts */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Alert 1: Low stock on your floor */}
-        <div className="p-4 bg-amber-50 rounded-xl border border-amber-200 text-xs space-y-2 shadow-2xs">
+        <div className="p-4 bg-amber-50/70 rounded-xl border border-amber-200 text-xs space-y-2">
           <div className="flex items-center gap-2 text-amber-900 font-bold">
             <AlertTriangle className="w-4 h-4 text-amber-600" />
             <span>Low Stock Alert on Your Floor (Floor 1)</span>
           </div>
-          <p className="text-amber-800 leading-relaxed">
+          <p className="text-amber-900/90 leading-relaxed">
             <strong>Acetonitrile (LC-MS Grade)</strong> is down to <strong>450 mL</strong> in Lab 101 Flammables Cabinet FC-1. A replacement 4 L bottle is on requisition from central stores.
           </p>
-          <div className="pt-1 text-[11px] text-amber-700 font-mono">
+          <div className="pt-1 text-[11px] text-amber-800 font-mono">
             Safety threshold: 800 mL · Container: CNT-ACN-101B
           </div>
         </div>
 
         {/* Alert 2: Impurity standard expiring before next week */}
-        <div className="p-4 bg-purple-50 rounded-xl border border-purple-200 text-xs space-y-2 shadow-2xs">
-          <div className="flex items-center gap-2 text-purple-900 font-bold">
-            <Clock className="w-4 h-4 text-purple-600" />
+        <div className="p-4 bg-rose-50/60 rounded-xl border border-rose-200 text-xs space-y-2">
+          <div className="flex items-center gap-2 text-rose-900 font-bold">
+            <Clock className="w-4 h-4 text-rose-600" />
             <span>Expiry Warning for Planned Testing</span>
           </div>
-          <p className="text-purple-800 leading-relaxed">
+          <p className="text-rose-900/90 leading-relaxed">
             <strong>Atorvastatin Impurity B (Desfluoro)</strong> in Deep Freezer DF-1 (Floor 3) expires on <strong>2026-11-02 (in 18 days)</strong>. Re-order before starting your stability verification next week.
           </p>
-          <div className="pt-1 text-[11px] text-purple-700 font-mono">
+          <div className="pt-1 text-[11px] text-rose-800 font-mono">
             Lot: IMP-ATV-B-03 · 85 mg remaining
           </div>
         </div>
@@ -86,8 +87,8 @@ export const ScientistView: React.FC = () => {
       {/* "Find Chemical Nearby" Search Feature */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-2xs p-6 space-y-5">
         <div>
-          <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <Search className="w-5 h-5 text-blue-600" />
+          <h2 className="text-base font-bold text-[#0b2545] flex items-center gap-2">
+            <Search className="w-5 h-5 text-[#0b7a72]" />
             <span>Find Chemical Nearby</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -104,7 +105,7 @@ export const ScientistView: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search chemical synonym (e.g. MeOH, ACN, DCM, THF, TEA, Impurity B, buffer)..."
-              className="w-full pl-9 pr-4 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
+              className="w-full pl-9 pr-4 py-2.5 text-xs bg-[#f6f9f9] border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0b7a72] focus:bg-white"
             />
           </div>
 
@@ -114,10 +115,10 @@ export const ScientistView: React.FC = () => {
               <button
                 key={q}
                 onClick={() => setSearchQuery(q)}
-                className={`px-2.5 py-1 text-xs font-mono rounded-md border transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 text-xs font-mono rounded-md border transition-colors cursor-pointer whitespace-nowrap ${
                   searchQuery.toLowerCase() === q.toLowerCase()
-                    ? 'bg-blue-600 text-white border-blue-600 font-semibold'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                    ? 'bg-[#0b2545] text-white border-[#0b2545] font-semibold'
+                    : 'bg-[#f6f9f9] text-slate-700 border-slate-200 hover:bg-[#eaf4f3]'
                 }`}
               >
                 {q}
@@ -139,20 +140,20 @@ export const ScientistView: React.FC = () => {
                 onClick={() => {
                   setSelectedChemicalId(chem.id);
                 }}
-                className="p-3.5 bg-slate-50 hover:bg-white border border-slate-200 hover:border-blue-300 rounded-xl transition-all text-xs space-y-2 cursor-pointer shadow-2xs hover:shadow-xs"
+                className="p-3.5 bg-[#f6f9f9]/70 hover:bg-white border border-slate-200 hover:border-[#0e8f86] rounded-xl transition-colors text-xs space-y-2 cursor-pointer"
               >
-                <div className="flex items-start justify-between gap-1">
-                  <div>
-                    <span className="font-mono font-bold text-xs text-blue-700 block">{chem.containerId}</span>
-                    <h4 className="font-bold text-slate-900 line-clamp-1">{chem.name}</h4>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="font-mono font-bold text-xs text-[#0b7a72] block">{chem.containerId}</span>
+                    <h4 className="font-bold text-[#0b2545] line-clamp-1">{chem.name}</h4>
                   </div>
                   <span
-                    className={`px-2 py-0.5 rounded text-[11px] font-semibold shrink-0 ${
+                    className={`text-[11px] font-semibold shrink-0 whitespace-nowrap ${
                       chem.status === 'In Stock'
-                        ? 'bg-emerald-100 text-emerald-800'
+                        ? 'text-emerald-700'
                         : chem.status === 'Low Stock'
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-purple-100 text-purple-800'
+                        ? 'text-amber-700'
+                        : 'text-rose-700'
                     }`}
                   >
                     {chem.status}

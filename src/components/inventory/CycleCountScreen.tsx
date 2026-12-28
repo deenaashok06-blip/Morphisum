@@ -71,12 +71,13 @@ export const CycleCountScreen: React.FC = () => {
   return (
     <div className="p-8 space-y-6 max-w-7xl mx-auto">
       {/* Principle Banner */}
-      <div className="p-6 bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-xl shadow-md space-y-2">
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
-            GMP RECONCILIATION PHILOSOPHY
+      <div className="p-6 bg-[#0b2545] text-white rounded-xl space-y-2">
+        <div className="flex items-center gap-2 text-[11px] font-mono">
+          <span className="uppercase tracking-wider text-[#bfe6e2] font-semibold">
+            GMP Reconciliation Philosophy
           </span>
-          <span className="text-xs text-slate-300 font-mono">21 CFR Part 11 Physical Verification</span>
+          <span className="text-slate-500">·</span>
+          <span className="text-slate-300">21 CFR Part 11 Physical Verification</span>
         </div>
         <h1 className="text-lg font-bold tracking-tight">
           Physical Cycle Count & Drift Correction
@@ -91,11 +92,11 @@ export const CycleCountScreen: React.FC = () => {
         {/* Left (7 cols): QR Scanner & Count Entry Form */}
         <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-2xs p-6 space-y-5">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <QrCode className="w-4 h-4 text-blue-600" />
+            <h3 className="text-sm font-bold text-[#0b2545] flex items-center gap-2">
+              <QrCode className="w-4 h-4 text-[#0b7a72]" />
               <span>Container Barcode / QR Scan</span>
             </h3>
-            <span className="text-xs font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+            <span className="text-xs font-mono text-[#0b7a72]">
               Optical Scanner Ready
             </span>
           </div>
@@ -106,7 +107,7 @@ export const CycleCountScreen: React.FC = () => {
             <select
               value={selectedContainerId}
               onChange={(e) => handleSelectContainer(e.target.value)}
-              className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 font-mono font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white cursor-pointer"
+              className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 font-mono font-medium focus:outline-none focus:ring-2 focus:ring-[#0b7a72] focus:bg-white cursor-pointer"
             >
               {chemicals.map((c) => (
                 <option key={c.id} value={c.containerId}>
@@ -121,8 +122,8 @@ export const CycleCountScreen: React.FC = () => {
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-xs">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <span className="font-mono text-[11px] text-blue-700 font-bold block">{selectedChem.containerId}</span>
-                  <h4 className="text-sm font-bold text-slate-900">{selectedChem.name}</h4>
+                  <span className="font-mono text-[11px] text-[#0b7a72] font-bold block">{selectedChem.containerId}</span>
+                  <h4 className="text-sm font-bold text-[#0b2545]">{selectedChem.name}</h4>
                   <p className="text-[11px] text-slate-500">
                     CAS: {selectedChem.casNumber} · Lot: {selectedChem.lot} · Pack Size: {selectedChem.packSize} {selectedChem.unit}
                   </p>
@@ -138,7 +139,7 @@ export const CycleCountScreen: React.FC = () => {
               <div className="p-3 bg-white rounded-lg border border-slate-200 flex items-center justify-between">
                 <div>
                   <span className="text-slate-500 block text-[11px]">System Estimated Remaining (from ELN):</span>
-                  <span className="font-mono font-bold text-lg text-blue-700">
+                  <span className="font-mono font-bold text-lg text-[#0b7a72] tabular-nums">
                     {selectedChem.quantityRemaining} {selectedChem.unit}
                   </span>
                 </div>
@@ -162,7 +163,7 @@ export const CycleCountScreen: React.FC = () => {
                     step="any"
                     value={actualQtyInput}
                     onChange={(e) => setActualQtyInput(parseFloat(e.target.value) || 0)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
                   />
                   <span className="absolute right-3 top-2.5 text-xs text-slate-400 font-mono">
                     {selectedChem?.unit}
@@ -181,7 +182,7 @@ export const CycleCountScreen: React.FC = () => {
                       ? 'bg-slate-50 text-slate-700 border-slate-200'
                       : variance < 0
                       ? 'bg-amber-50 text-amber-800 border-amber-200'
-                      : 'bg-blue-50 text-blue-800 border-blue-200'
+                      : 'bg-[#f0f8f7] text-[#0b7a72] border-[#bfe6e2]'
                   }`}
                 >
                   <span>
@@ -204,7 +205,7 @@ export const CycleCountScreen: React.FC = () => {
               <select
                 value={selectedReasonCode}
                 onChange={(e) => setSelectedReasonCode(e.target.value as any)}
-                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b7a72] cursor-pointer"
               >
                 <option value="Evaporation (headspace loss)">Evaporation (headspace / volatile solvent loss)</option>
                 <option value="Spill / Bench loss">Spill / Bench loss during dispensing</option>
@@ -225,20 +226,20 @@ export const CycleCountScreen: React.FC = () => {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Document specific calibration or observations..."
-                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
               />
             </div>
 
             {/* Submit Correction */}
             <div className="flex items-center justify-between pt-2">
               <span className="text-[11px] text-slate-500 flex items-center gap-1">
-                <Info className="w-3.5 h-3.5 text-blue-500" />
+                <Info className="w-3.5 h-3.5 text-[#0b7a72]" />
                 Physical stock will be updated; event written to 21 CFR Part 11 audit log.
               </span>
 
               <button
                 type="submit"
-                className="px-5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                className="px-5 py-2 text-xs font-semibold text-white bg-[#0b7a72] hover:bg-[#09645e] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 <Scale className="w-4 h-4" />
                 <span>Apply Physical Correction</span>
@@ -248,10 +249,10 @@ export const CycleCountScreen: React.FC = () => {
         </div>
 
         {/* Right (5 cols): Historical Cycle Counts & Drift Analytics */}
-        <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 shadow-2xs p-6 space-y-4">
+        <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-6 space-y-4">
           <div>
-            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <History className="w-4 h-4 text-purple-600" />
+            <h3 className="text-sm font-bold text-[#0b2545] flex items-center gap-2">
+              <History className="w-4 h-4 text-[#0b7a72]" />
               <span>Historical Reconciliation Log</span>
             </h3>
             <p className="text-xs text-slate-500">
@@ -263,11 +264,11 @@ export const CycleCountScreen: React.FC = () => {
             {cycleCounts.map((count) => (
               <div
                 key={count.id}
-                className="p-3.5 bg-slate-50 rounded-lg border border-slate-200 text-xs space-y-2"
+                className="p-3.5 bg-[#f6f9f9] rounded-lg border border-slate-200 text-xs space-y-2"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono font-bold text-blue-700">{count.containerId}</span>
-                  <span className="text-slate-500 font-mono text-[11px]">{count.timestamp}</span>
+                  <span className="font-mono font-bold text-[#0b7a72]">{count.containerId}</span>
+                  <span className="text-slate-500 font-mono text-[11px] tabular-nums">{count.timestamp}</span>
                 </div>
 
                 <div className="flex justify-between items-center text-[11px]">

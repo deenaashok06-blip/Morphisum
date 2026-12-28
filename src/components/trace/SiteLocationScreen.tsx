@@ -3,19 +3,12 @@ import { useApp } from '../../context/AppContext';
 import {
   Building2,
   ShieldAlert,
-  AlertTriangle,
-  Snowflake,
-  Flame,
-  CheckCircle2,
-  MapPin,
   Boxes,
-  Layers,
   Thermometer,
   Lock,
-  ArrowRight,
-  Filter,
 } from 'lucide-react';
 import { TraceBatchRecord } from '../../types/trace';
+import { MORPHISUM_COLORS } from '../landing/MorphisumAnimatedLogo';
 
 export const SiteLocationScreen: React.FC = () => {
   const {
@@ -31,16 +24,13 @@ export const SiteLocationScreen: React.FC = () => {
 
   const currentSite = traceSites.find((s) => s.id === selectedSiteId) || traceSites[0];
 
-  // Compute all batches at this site
   const siteBatches = traceBatches.filter((b) => b.currentLocation.siteId === currentSite.id);
 
-  // OEB containment checks: Flag any batch where b.oebBand > room.maxOebBand
   const getBatchContainmentIssue = (batch: TraceBatchRecord, roomMaxOeb?: number) => {
     if (!roomMaxOeb) return false;
     return batch.oebBand > roomMaxOeb;
   };
 
-  // Site-wide summary
   const warehouseBatches = siteBatches.filter(
     (b) =>
       b.currentLocation.locationType === 'api_warehouse' ||
@@ -56,50 +46,54 @@ export const SiteLocationScreen: React.FC = () => {
       b.currentLocation.locationType === 'rejected_cage'
   );
 
-  const siteStabilityStudies = stabilityStudies.filter((s) => {
-    return currentSite.buildings.some((bld) =>
+  const siteStabilityStudies = stabilityStudies.filter((s) =>
+    currentSite.buildings.some((bld) =>
       bld.floors.some((fl) => fl.rooms.some((rm) => rm.id === s.chamberId))
-    );
-  });
+    )
+  );
 
   return (
-    <div className="p-6 space-y-6 max-w-7xl mx-auto animate-in fade-in duration-150">
-      {/* Header and Site Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-2 mb-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
-              Facility & Containment Architecture
-            </span>
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1440px] mx-auto">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/80 pb-4">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+            <span>Morphisum Trace</span>
+            <span aria-hidden="true">·</span>
+            <span>Facility &amp; containment grid</span>
             {traceRole === 'EHS' && (
-              <span className="text-[11px] font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-2 py-0.5 rounded border border-rose-300">
-                EHS Containment Priority Mode
-              </span>
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="text-rose-700 font-semibold">EHS priority mode</span>
+              </>
             )}
           </div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <span>Site & Facility Location Grid</span>
+          <h1
+            className="text-xl sm:text-2xl font-bold tracking-[-0.02em]"
+            style={{ color: MORPHISUM_COLORS.navy }}
+          >
+            Site &amp; facility location grid
           </h1>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs sm:text-sm text-slate-600">
             Physical room inventory, OEB engineering barrier ratings, warehouse stock, and stability chambers.
           </p>
         </div>
 
-        {/* EHS Mismatch Toggle */}
         <button
+          type="button"
           onClick={() => setFilterOebMismatchOnly(!filterOebMismatchOnly)}
-          className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer self-start sm:self-auto ${
+          className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer self-start sm:self-auto whitespace-nowrap ${
             filterOebMismatchOnly
-              ? 'bg-rose-600 text-white shadow-xs'
-              : 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100'
+              ? 'bg-rose-700 text-white'
+              : 'bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100'
           }`}
         >
           <ShieldAlert className="w-4 h-4" />
-          <span>Flag OEB Containment Mismatches</span>
+          <span>Flag OEB containment mismatches</span>
         </button>
       </div>
 
-      {/* Site Switcher Horizontal Tabs */}
+      {/* Site Switcher Segmented Tabs */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1">
         {traceSites.map((site) => {
           const isSelected = site.id === currentSite.id;
@@ -110,115 +104,131 @@ export const SiteLocationScreen: React.FC = () => {
 
           return (
             <button
+              type="button"
               key={site.id}
               onClick={() => setSelectedSiteId(site.id)}
-              className={`px-4 py-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2.5 ${
+              className={`px-4 py-2.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2.5 ${
                 isSelected
-                  ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
+                  ? 'text-white border-[#0b2545]'
+                  : 'bg-white text-slate-700 border-slate-200/80 hover:border-[#0b2545]/30'
               }`}
+              style={isSelected ? { backgroundColor: MORPHISUM_COLORS.navy } : undefined}
             >
-              <Building2 className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-slate-400'}`} />
+              <Building2 className={`w-4 h-4 ${isSelected ? 'text-[#bfe6e2]' : 'text-slate-400'}`} />
               <div className="text-left">
-                <span className="block leading-tight">{site.name.split(' ')[0]} {site.type}</span>
-                <span className={`text-[11px] font-mono font-normal block ${isSelected ? 'text-blue-100' : 'text-slate-500'}`}>
+                <span className="block leading-tight">
+                  {site.name.split(' ')[0]} {site.type}
+                </span>
+                <span
+                  className={`text-[11px] font-mono tabular-nums font-normal block ${
+                    isSelected ? 'text-[#d9e5f0]' : 'text-slate-500'
+                  }`}
+                >
                   {site.city} · {count} lots
                 </span>
               </div>
               {hasStuck && (
-                <span className={`w-2 h-2 rounded-full shrink-0 ${isSelected ? 'bg-amber-300' : 'bg-rose-500'}`}></span>
+                <span
+                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                    isSelected ? 'bg-amber-300' : 'bg-rose-500'
+                  }`}
+                />
               )}
             </button>
           );
         })}
       </div>
 
-      {/* Site KPI Cards: Warehouse, Quarantine, Stability */}
+      {/* Site KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {/* Warehouse Card */}
-        <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-xs flex items-center justify-between">
+        <div className="p-4 bg-white rounded-xl border border-slate-200/80 flex items-center justify-between gap-4">
           <div>
-            <span className="text-xs text-slate-500 font-medium block">Warehouses & Depots</span>
-            <span className="text-2xl font-bold font-mono text-slate-900">
-              {warehouseBatches.length} <span className="text-xs font-normal text-slate-400">stored</span>
+            <span className="text-xs text-slate-500 block">Warehouses &amp; depots</span>
+            <span
+              className="text-2xl font-bold font-mono tabular-nums"
+              style={{ color: MORPHISUM_COLORS.navy }}
+            >
+              {warehouseBatches.length}{' '}
+              <span className="text-xs font-sans font-normal text-slate-500">stored</span>
             </span>
-            <span className="text-[11px] text-slate-400 block mt-0.5">
-              Raw materials, intermediates & final goods
+            <span className="text-[11px] text-slate-500 block mt-0.5">
+              Raw materials, intermediates &amp; final goods
             </span>
           </div>
-          <div className="p-3 bg-blue-50 text-blue-700 rounded-xl">
-            <Boxes className="w-5 h-5" />
-          </div>
+          <Boxes className="w-5 h-5 text-[#0b7a72] shrink-0" />
         </div>
 
-        {/* Quarantine Card */}
-        <div className="p-4 bg-amber-50/60 rounded-xl border border-amber-200 shadow-xs flex items-center justify-between">
+        <div className="p-4 bg-white rounded-xl border border-amber-200 flex items-center justify-between gap-4">
           <div>
-            <span className="text-xs text-amber-800 font-bold block">Quarantine Holding</span>
-            <span className="text-2xl font-bold font-mono text-amber-900">
-              {quarantineBatches.length} <span className="text-xs font-normal text-amber-700">held</span>
+            <span className="text-xs text-amber-800 font-medium block">Quarantine holding</span>
+            <span className="text-2xl font-bold font-mono tabular-nums text-amber-900">
+              {quarantineBatches.length}{' '}
+              <span className="text-xs font-sans font-normal text-amber-700">held</span>
             </span>
-            <span className="text-[11px] text-amber-800 block mt-0.5 font-medium">
+            <span className="text-[11px] text-amber-800 block mt-0.5">
               Awaiting QC testing or QA release
             </span>
           </div>
-          <div className="p-3 bg-amber-100 text-amber-800 rounded-xl">
-            <Lock className="w-5 h-5" />
-          </div>
+          <Lock className="w-5 h-5 text-amber-600 shrink-0" />
         </div>
 
-        {/* Stability Chambers Card */}
-        <div className="p-4 bg-purple-50/60 rounded-xl border border-purple-200 shadow-xs flex items-center justify-between">
+        <div className="p-4 bg-white rounded-xl border border-slate-200/80 flex items-center justify-between gap-4">
           <div>
-            <span className="text-xs text-purple-900 font-bold block">Stability Chambers</span>
-            <span className="text-2xl font-bold font-mono text-purple-950">
-              {siteStabilityStudies.length} <span className="text-xs font-normal text-purple-800">studies</span>
+            <span className="text-xs text-slate-500 block">Stability chambers</span>
+            <span
+              className="text-2xl font-bold font-mono tabular-nums"
+              style={{ color: MORPHISUM_COLORS.navy }}
+            >
+              {siteStabilityStudies.length}{' '}
+              <span className="text-xs font-sans font-normal text-slate-500">studies</span>
             </span>
-            <span className="text-[11px] text-purple-800 block mt-0.5">
+            <span className="text-[11px] text-slate-600 block mt-0.5">
               {siteStabilityStudies.some((s) => s.hasExcursion)
-                ? '⚡ 1 Chamber Excursion Active'
-                : 'All chambers in environmental spec'}
+                ? '1 chamber excursion active'
+                : 'All chambers within environmental spec'}
             </span>
           </div>
-          <div className="p-3 bg-purple-100 text-purple-800 rounded-xl">
-            <Thermometer className="w-5 h-5" />
-          </div>
+          <Thermometer className="w-5 h-5 text-[#0b7a72] shrink-0" />
         </div>
       </div>
 
-      {/* Building & Room Visual Grid */}
+      {/* Building & Room Grid */}
       <div className="space-y-6">
         {currentSite.buildings.map((building) => (
-          <div key={building.name} className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-            <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <div
+            key={building.name}
+            className="bg-white rounded-xl border border-slate-200/80 overflow-hidden"
+          >
+            <div className="px-5 py-3.5 bg-[#f8fbfb] border-b border-slate-200/80 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-blue-600" />
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                <Building2 className="w-4 h-4 text-[#0b7a72]" />
+                <h2
+                  className="text-sm font-bold tracking-tight"
+                  style={{ color: MORPHISUM_COLORS.navy }}
+                >
                   {building.name}
-                </h3>
+                </h2>
               </div>
-              <span className="text-[11px] font-mono text-slate-400">
-                {building.floors.length} Floors
+              <span className="text-xs font-mono tabular-nums text-slate-500">
+                {building.floors.length} floors
               </span>
             </div>
 
             <div className="p-5 space-y-6">
               {building.floors.map((floor) => (
                 <div key={floor.floor} className="space-y-3">
-                  <div className="flex items-center gap-2 border-b border-slate-100 pb-1 text-xs font-bold text-slate-600 uppercase tracking-wide">
-                    <span>{floor.floor}</span>
+                  <div className="border-b border-slate-100 pb-1.5 text-xs font-semibold text-slate-500">
+                    {floor.floor}
                   </div>
 
-                  {/* Rooms Grid */}
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                     {floor.rooms.map((room) => {
-                      // Find batches in this room
-                      const roomBatches = siteBatches.filter((b) =>
-                        b.currentLocation.room.includes(room.id) ||
-                        b.currentLocation.room.includes(room.name)
+                      const roomBatches = siteBatches.filter(
+                        (b) =>
+                          b.currentLocation.room.includes(room.id) ||
+                          b.currentLocation.room.includes(room.name)
                       );
 
-                      // Check for containment mismatch
                       const hasContainmentMismatch = roomBatches.some((b) =>
                         getBatchContainmentIssue(b, room.maxOebBand)
                       );
@@ -230,66 +240,65 @@ export const SiteLocationScreen: React.FC = () => {
                       return (
                         <div
                           key={room.id}
-                          className={`p-3.5 rounded-xl border transition-all ${
+                          className={`p-4 rounded-xl border transition-colors ${
                             hasContainmentMismatch
-                              ? 'bg-rose-50/90 border-rose-400 ring-2 ring-rose-500/30'
+                              ? 'bg-rose-50/60 border-rose-300'
                               : room.isExcursion
-                              ? 'bg-amber-50/80 border-amber-300'
-                              : 'bg-slate-50/70 border-slate-200'
+                              ? 'bg-amber-50/50 border-amber-200'
+                              : 'bg-[#f8fbfb] border-slate-200/80'
                           }`}
                         >
-                          {/* Room Header */}
                           <div className="flex items-start justify-between gap-2 mb-2 min-w-0">
                             <div className="min-w-0">
-                              <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="font-mono font-bold text-xs text-slate-900">
+                              <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono tabular-nums">
+                                <span
+                                  className="font-bold"
+                                  style={{ color: MORPHISUM_COLORS.navy }}
+                                >
                                   {room.id}
                                 </span>
-                                <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 leading-none whitespace-nowrap">
+                                <span className="text-slate-400">·</span>
+                                <span className="text-slate-600 text-[11px]">
                                   Max OEB {room.maxOebBand}
                                 </span>
                               </div>
-                              <h4 className="text-xs font-bold text-slate-800 break-words mt-0.5">
+                              <h3 className="text-xs font-semibold text-slate-900 break-words mt-0.5">
                                 {room.name}
-                              </h4>
+                              </h3>
                             </div>
 
-                            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-white text-slate-600 border border-slate-200 shrink-0 whitespace-nowrap">
+                            <span className="text-[11px] font-mono tabular-nums text-slate-500 shrink-0 whitespace-nowrap">
                               {roomBatches.length} {roomBatches.length === 1 ? 'lot' : 'lots'}
                             </span>
                           </div>
 
-                          {/* Environmental Condition */}
-                          <div className="text-[11px] font-mono text-slate-500 mb-2 flex items-center gap-1.5 min-w-0">
+                          <div className="text-[11px] font-mono text-slate-500 mb-2.5 flex items-center gap-1.5 min-w-0">
                             <Thermometer className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                             <span className="truncate">{room.tempCondition}</span>
                           </div>
 
-                          {/* Excursion Warning */}
                           {room.isExcursion && (
-                            <div className="p-2 mb-2 bg-amber-100 text-amber-900 rounded-lg text-[11px] font-mono border border-amber-300 break-words">
-                              <strong>⚡ Excursion:</strong> {room.excursionNote}
+                            <div className="p-2.5 mb-2.5 bg-amber-100/80 text-amber-950 rounded-lg text-[11px] border border-amber-200 break-words">
+                              <strong>Excursion:</strong> {room.excursionNote}
                             </div>
                           )}
 
-                          {/* Containment Violation Callout */}
                           {hasContainmentMismatch && (
-                            <div className="p-2.5 mb-2 bg-rose-600 text-white rounded-lg text-xs font-bold flex items-start gap-1.5 shadow-xs">
+                            <div className="p-2.5 mb-2.5 bg-rose-700 text-white rounded-lg text-xs flex items-start gap-2">
                               <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
                               <div className="min-w-0">
-                                <span>EHS CONTAINMENT VIOLATION</span>
-                                <span className="block font-normal text-[11px] text-rose-100 leading-snug mt-0.5">
+                                <span className="font-semibold">EHS containment violation</span>
+                                <span className="block text-[11px] text-rose-100 leading-snug mt-0.5">
                                   Batch OEB exceeds room rating (Max OEB {room.maxOebBand}). Transfer to barrier isolator required.
                                 </span>
                               </div>
                             </div>
                           )}
 
-                          {/* Batches Chips in Room */}
-                          <div className="space-y-1.5 pt-1.5 border-t border-slate-200/60">
+                          <div className="divide-y divide-slate-200/60 border-t border-slate-200/60">
                             {roomBatches.length === 0 ? (
-                              <span className="text-[11px] text-slate-400 font-mono block py-1 text-center">
-                                Vacant / No active lots
+                              <span className="text-[11px] text-slate-400 font-mono block py-2.5 text-center">
+                                Vacant
                               </span>
                             ) : (
                               roomBatches.map((b) => {
@@ -297,18 +306,17 @@ export const SiteLocationScreen: React.FC = () => {
 
                                 return (
                                   <button
+                                    type="button"
                                     key={b.id}
                                     onClick={() => setSelectedTraceBatchId(b.id)}
-                                    className={`w-full text-left p-2.5 rounded-lg border text-xs transition-colors cursor-pointer flex items-center justify-between gap-2 min-w-0 ${
-                                      isMismatch
-                                        ? 'bg-rose-100 text-rose-950 border-rose-300 font-bold'
-                                        : b.isStuck
-                                        ? 'bg-rose-50 text-rose-900 border-rose-200'
-                                        : 'bg-white text-slate-800 border-slate-200 hover:border-blue-400'
-                                    }`}
+                                    className="w-full text-left py-2.5 hover:bg-white/80 transition-colors cursor-pointer flex items-center justify-between gap-2 min-w-0"
                                   >
                                     <div className="min-w-0 flex-1">
-                                      <span className="font-mono font-bold block text-[11px] truncate">
+                                      <span
+                                        className={`font-mono font-semibold block text-[11px] truncate ${
+                                          isMismatch ? 'text-rose-800' : 'text-[#0b7a72]'
+                                        }`}
+                                      >
                                         {b.id}
                                       </span>
                                       <span className="text-[11px] text-slate-600 truncate block">
@@ -316,15 +324,15 @@ export const SiteLocationScreen: React.FC = () => {
                                       </span>
                                     </div>
 
-                                    <div className="text-right shrink-0">
+                                    <div className="text-right shrink-0 font-mono tabular-nums">
                                       <span
-                                        className={`text-[11px] font-mono font-bold px-1.5 py-0.5 rounded inline-block leading-none whitespace-nowrap ${
-                                          b.oebBand >= 4 ? 'bg-rose-200 text-rose-900' : 'bg-slate-100 text-slate-700'
+                                        className={`text-[11px] font-semibold block whitespace-nowrap ${
+                                          b.oebBand >= 4 ? 'text-rose-700' : 'text-slate-700'
                                         }`}
                                       >
                                         OEB {b.oebBand}
                                       </span>
-                                      <span className="text-[11px] text-slate-500 font-mono block mt-0.5 whitespace-nowrap">
+                                      <span className="text-[11px] text-slate-500 block whitespace-nowrap">
                                         {b.quantity} {b.unit}
                                       </span>
                                     </div>

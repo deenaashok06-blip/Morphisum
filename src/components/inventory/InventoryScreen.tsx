@@ -131,14 +131,15 @@ export const InventoryScreen: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-mono font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded border border-indigo-200">
-              PHASE 2 TEASER
+          <div className="flex items-center gap-2 mb-1 text-xs font-mono">
+            <span className="font-semibold text-[#0b7a72] uppercase tracking-wider">
+              Phase 2 Preview
             </span>
-            <span className="text-xs text-slate-500 font-mono">Biovia ELN Notebook Consumer</span>
+            <span className="text-slate-300">·</span>
+            <span className="text-slate-500">Biovia ELN Notebook Consumer</span>
           </div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-            <Boxes className="w-6 h-6 text-blue-600" />
+          <h1 className="text-xl font-bold text-[#0b2545] flex items-center gap-2.5 tracking-tight">
+            <Boxes className="w-5 h-5 text-[#0b7a72]" />
             <span>Reagent Inventory & Free-Text ELN Parser</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -162,18 +163,18 @@ export const InventoryScreen: React.FC = () => {
       </div>
 
       {/* Hero Interactive Feature: Simulate ELN Sync */}
-      <div className="p-6 bg-gradient-to-r from-blue-900 to-indigo-950 text-white rounded-xl shadow-md space-y-5">
+      <div className="p-6 bg-[#0b2545] text-white rounded-xl space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-bold flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-purple-300" />
+              <Sparkles className="w-4 h-4 text-[#bfe6e2]" />
               <span>Simulate Biovia ELN Sync (AI-Powered Free-Text Parser)</span>
             </h2>
             <p className="text-xs text-slate-300">
               Parse laboratory notebook narratives into normalized chemicals, quantities, and confidence metrics using Gemini.
             </p>
           </div>
-          <span className="text-[11px] font-mono text-purple-200 bg-purple-900/60 border border-purple-400/30 px-2 py-0.5 rounded self-start">
+          <span className="text-[11px] font-mono text-[#bfe6e2] self-start whitespace-nowrap">
             Zero-Click Pipeline
           </span>
         </div>
@@ -185,12 +186,12 @@ export const InventoryScreen: React.FC = () => {
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             placeholder="Type or select a free-text ELN entry..."
-            className="flex-1 px-4 py-2.5 text-xs bg-slate-800/90 border border-slate-700 rounded-lg text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className="flex-1 px-4 py-2.5 text-xs bg-white/10 border border-white/20 rounded-lg text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#bfe6e2]"
           />
           <button
             onClick={() => handleSimulateElnSync()}
             disabled={isProcessing}
-            className="px-5 py-2.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800 rounded-lg shadow-sm transition-colors flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+            className="px-5 py-2.5 text-xs font-semibold text-white bg-[#0b7a72] hover:bg-[#0e8f86] disabled:bg-slate-600 rounded-lg transition-colors flex items-center justify-center gap-2 shrink-0 cursor-pointer whitespace-nowrap"
           >
             {isProcessing ? (
               <RefreshCw className="w-4 h-4 animate-spin" />
@@ -215,9 +216,9 @@ export const InventoryScreen: React.FC = () => {
                   handleSimulateElnSync(preset.text);
                 }}
                 disabled={isProcessing}
-                className="text-left px-3 py-1.5 rounded-lg bg-slate-800/70 hover:bg-slate-700/80 border border-slate-700 text-xs transition-colors cursor-pointer group"
+                className="text-left px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-xs transition-colors cursor-pointer group"
               >
-                <span className="font-mono text-blue-300 group-hover:text-blue-200">"{preset.text}"</span>
+                <span className="font-mono text-[#bfe6e2] group-hover:text-white">"{preset.text}"</span>
                 <span className="text-slate-300 text-[11px] block">{preset.desc}</span>
               </button>
             ))}
@@ -369,7 +370,7 @@ export const InventoryScreen: React.FC = () => {
                       </button>
                       <button
                         onClick={() => approveElnItem(item.id)}
-                        className="px-3 py-1 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded transition-colors flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1 text-xs font-semibold text-white bg-[#0b7a72] hover:bg-[#09645e] rounded transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap"
                       >
                         <Check className="w-3.5 h-3.5" />
                         <span>Approve & Deduct</span>

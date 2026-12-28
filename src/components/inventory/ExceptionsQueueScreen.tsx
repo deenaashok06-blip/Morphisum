@@ -79,14 +79,15 @@ export const ExceptionsQueueScreen: React.FC = () => {
       <div className="p-6 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-mono font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
-                COORDINATOR WORKSPACE
+            <div className="flex items-center gap-2 mb-1 text-xs font-mono">
+              <span className="font-semibold text-amber-700 uppercase tracking-wider">
+                Coordinator Workspace
               </span>
-              <span className="text-xs text-slate-500 font-mono">Priya Sharma (Lead Inventory Coordinator)</span>
+              <span className="text-slate-300">·</span>
+              <span className="text-slate-500">Priya Sharma (Lead Inventory Coordinator)</span>
             </div>
-            <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <AlertTriangle className="w-6 h-6 text-amber-600" />
+            <h1 className="text-xl font-bold text-[#0b2545] flex items-center gap-2.5 tracking-tight">
+              <AlertTriangle className="w-5 h-5 text-amber-600" />
               <span>Lab Coordinator Exceptions Queue</span>
             </h1>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -95,8 +96,8 @@ export const ExceptionsQueueScreen: React.FC = () => {
           </div>
 
           <div className="text-right shrink-0">
-            <span className="text-xs font-mono text-slate-500 block">Queue Clearance Rate:</span>
-            <span className="text-sm font-bold text-emerald-700">~2.5 mins / week</span>
+            <span className="text-xs font-mono text-slate-500 block">Queue Clearance Rate</span>
+            <span className="text-sm font-bold text-[#0b7a72] tabular-nums">~2.5 mins / week</span>
           </div>
         </div>
 
@@ -209,7 +210,7 @@ export const ExceptionsQueueScreen: React.FC = () => {
 
                     <button
                       onClick={() => openCorrectionModal(entry)}
-                      className="px-3 py-1.5 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 text-xs font-semibold text-[#0b7a72] bg-[#eaf4f3] border border-[#bfe6e2] hover:bg-[#d8eeec] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                       title="Adjust quantity, unit, or target container"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -219,7 +220,7 @@ export const ExceptionsQueueScreen: React.FC = () => {
                     {entry.suggestedMatch && (
                       <button
                         onClick={() => approveException(entry.id)}
-                        className="px-4 py-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-1.5 text-xs font-semibold text-white bg-[#0b7a72] hover:bg-[#09645e] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                       >
                         <Check className="w-3.5 h-3.5" />
                         <span>Approve Suggested Match</span>
@@ -269,12 +270,12 @@ export const ExceptionsQueueScreen: React.FC = () => {
 
       {/* Correct & Approve Modal */}
       {activeCorrectionEntry && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b2545]/55 backdrop-blur-xs">
           <div className="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-[#f6f9f9]">
               <div className="flex items-center gap-2.5">
-                <Edit2 className="w-4 h-4 text-blue-600" />
-                <h3 className="text-sm font-bold text-slate-900">Correct & Approve Consumption</h3>
+                <Edit2 className="w-4 h-4 text-[#0b7a72]" />
+                <h3 className="text-sm font-bold text-[#0b2545]">Correct & Approve Consumption</h3>
               </div>
               <button
                 onClick={() => setActiveCorrectionEntry(null)}
@@ -346,7 +347,7 @@ export const ExceptionsQueueScreen: React.FC = () => {
               </button>
               <button
                 onClick={handleApplyCorrection}
-                className="px-4 py-1.5 font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs transition-colors cursor-pointer"
+                className="px-4 py-1.5 font-semibold text-white bg-[#0b7a72] hover:bg-[#09645e] rounded-lg shadow-xs transition-colors cursor-pointer"
               >
                 Save Correction & Deduct Stock
               </button>
@@ -357,12 +358,12 @@ export const ExceptionsQueueScreen: React.FC = () => {
 
       {/* Ask Chemist Modal */}
       {inquiryEntry && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b2545]/55 backdrop-blur-xs">
           <div className="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-[#f6f9f9]">
               <div className="flex items-center gap-2.5">
-                <MessageSquare className="w-4 h-4 text-blue-600" />
-                <h3 className="text-sm font-bold text-slate-900">Inquiry to {inquiryEntry.chemist}</h3>
+                <MessageSquare className="w-4 h-4 text-[#0b7a72]" />
+                <h3 className="text-sm font-bold text-[#0b2545]">Inquiry to {inquiryEntry.chemist}</h3>
               </div>
               <button
                 onClick={() => setInquiryEntry(null)}
@@ -393,7 +394,7 @@ export const ExceptionsQueueScreen: React.FC = () => {
               </button>
               <button
                 onClick={handleSendInquiry}
-                className="px-4 py-1.5 font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs transition-colors cursor-pointer"
+                className="px-4 py-1.5 font-semibold text-white bg-[#0b7a72] hover:bg-[#09645e] rounded-lg shadow-xs transition-colors cursor-pointer"
               >
                 Send Inquiry
               </button>

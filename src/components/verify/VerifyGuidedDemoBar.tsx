@@ -76,16 +76,16 @@ export const VerifyGuidedDemoBar: React.FC<VerifyGuidedDemoBarProps> = ({
   const isLast = activeStep === GUIDED_DEMO_STEPS.length;
 
   return (
-    <div className="no-print bg-indigo-950 text-white border-b border-indigo-800 px-4 sm:px-6 py-3">
+    <div className="no-print bg-[#0b2545] text-white border-b border-white/10 px-4 sm:px-6 py-3">
       <div className="max-w-[1600px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
-          <span className="px-2 py-0.5 rounded bg-indigo-500/30 border border-indigo-400/50 text-[11px] font-bold uppercase tracking-wider shrink-0 inline-flex items-center gap-1 mt-0.5">
+          <span className="px-2 py-0.5 rounded bg-[#0e8f86]/25 border border-[#bfe6e2]/40 text-[#bfe6e2] text-[11px] font-bold uppercase tracking-wider shrink-0 inline-flex items-center gap-1 mt-0.5 tabular-nums">
             <Play className="w-3 h-3" />
             Guided demo {activeStep}/{GUIDED_DEMO_STEPS.length}
           </span>
           <div className="min-w-0">
             <div className="text-xs font-bold text-white">{current.title}</div>
-            <p className="text-[11px] text-indigo-100 leading-snug">{current.instruction}</p>
+            <p className="text-[11px] text-slate-300 leading-snug">{current.instruction}</p>
           </div>
         </div>
 
@@ -93,7 +93,7 @@ export const VerifyGuidedDemoBar: React.FC<VerifyGuidedDemoBarProps> = ({
           <button
             onClick={onPrev}
             disabled={activeStep <= 1}
-            className="px-2.5 py-1.5 rounded-lg bg-indigo-900 hover:bg-indigo-800 disabled:opacity-40 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+            className="px-2.5 py-1.5 rounded-lg bg-[#13355f] hover:bg-[#1a4375] disabled:opacity-40 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
             Back
@@ -101,7 +101,7 @@ export const VerifyGuidedDemoBar: React.FC<VerifyGuidedDemoBarProps> = ({
 
           <button
             onClick={() => onExecuteStep(activeStep)}
-            className="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-1.5 rounded-lg bg-[#0b7a72] hover:bg-[#09645e] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
           >
             {isLast ? <CheckCircle2 className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
             {current.actionLabel}
@@ -110,7 +110,7 @@ export const VerifyGuidedDemoBar: React.FC<VerifyGuidedDemoBarProps> = ({
           <button
             onClick={onClose}
             aria-label="Exit guided demo"
-            className="p-1.5 rounded-lg text-indigo-200 hover:text-white hover:bg-indigo-900 cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-[#13355f] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

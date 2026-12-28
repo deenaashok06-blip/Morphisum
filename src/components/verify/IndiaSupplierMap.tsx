@@ -81,7 +81,7 @@ export const IndiaSupplierMap: React.FC<{
       <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 shadow-2xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-slate-900">
+            <h3 className="text-sm font-bold text-[#0b2545]">
               India Manufacturing &amp; API Cluster Map
             </h3>
             <p className="text-xs text-slate-500">
@@ -91,14 +91,14 @@ export const IndiaSupplierMap: React.FC<{
           {selectedCity !== 'All' && (
             <button
               onClick={() => onSelectCity('All')}
-              className="text-xs font-bold text-blue-600 hover:underline cursor-pointer"
+              className="text-xs font-bold text-[#0b7a72] hover:underline cursor-pointer"
             >
               Reset city filter
             </button>
           )}
         </div>
 
-        <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex justify-center overflow-x-auto">
+        <div className="bg-[#f6f9f9] border border-slate-200/80 rounded-xl p-3 flex justify-center overflow-x-auto">
           <svg
             viewBox="0 0 490 485"
             className="w-full max-w-[460px] h-auto block"
@@ -206,11 +206,11 @@ export const IndiaSupplierMap: React.FC<{
       {/* Right panel: Hub supplier list */}
       <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 shadow-2xs space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-            <MapPin className="w-4 h-4 text-blue-600 shrink-0" />
+          <h3 className="text-sm font-bold text-[#0b2545] flex items-center gap-1.5">
+            <MapPin className="w-4 h-4 text-[#0b7a72] shrink-0" />
             <span>{activeCity ? `${activeCity} Suppliers` : 'All Filtered Suppliers'}</span>
           </h3>
-          <span className="text-[11px] font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-semibold">
+          <span className="text-[11px] font-mono bg-[#f6f9f9] text-slate-700 px-2 py-0.5 rounded font-semibold">
             {sideList.length} sites
           </span>
         </div>
@@ -224,11 +224,11 @@ export const IndiaSupplierMap: React.FC<{
               <button
                 key={s.id}
                 onClick={() => onSelectSupplier(s.id)}
-                className="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors cursor-pointer space-y-1.5"
+                className="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-[#bfe6e2] hover:bg-[#f0f8f7] transition-colors cursor-pointer space-y-1.5"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="font-bold text-xs text-slate-900 truncate">{s.name}</div>
+                    <div className="font-bold text-xs text-[#0b2545] truncate">{s.name}</div>
                     <div className="text-[11px] text-slate-500">
                       {s.city}, {s.state} · {s.type}
                     </div>

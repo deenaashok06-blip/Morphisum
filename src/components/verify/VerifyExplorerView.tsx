@@ -156,15 +156,16 @@ export const VerifyExplorerView: React.FC<VerifyExplorerViewProps> = ({
       {/* Intro Heading */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200 text-[11px] font-bold uppercase tracking-wider">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-slate-500">
+            <span className="font-bold uppercase tracking-wider text-[#0b7a72]">
               Buyer Explorer
             </span>
-            <span className="text-[11px] font-mono text-slate-500">
+            <span className="text-slate-300">·</span>
+            <span className="font-mono">
               12 Fictional Indian Manufacturing Sites · Metadata &amp; Summaries Only
             </span>
           </div>
-          <h1 className="text-xl lg:text-2xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-xl lg:text-2xl font-bold text-[#0b2545] tracking-tight">
             Explore Verified Compliance Profiles Before Sourcing or Auditing
           </h1>
           <p className="text-xs lg:text-sm text-slate-600 max-w-3xl">
@@ -177,10 +178,10 @@ export const VerifyExplorerView: React.FC<VerifyExplorerViewProps> = ({
           <div className="inline-flex items-center p-0.5 bg-slate-100 rounded-lg border border-slate-200 text-xs">
             <button
               onClick={() => setViewMode('grid')}
-              className={`px-3 py-1.5 rounded-md font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`px-3 py-1.5 rounded-md font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                 viewMode === 'grid'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#0b2545] shadow-2xs'
+                  : 'text-slate-600 hover:text-[#0b2545]'
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
@@ -188,10 +189,10 @@ export const VerifyExplorerView: React.FC<VerifyExplorerViewProps> = ({
             </button>
             <button
               onClick={() => setViewMode('map')}
-              className={`px-3 py-1.5 rounded-md font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`px-3 py-1.5 rounded-md font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                 viewMode === 'map'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#0b2545] shadow-2xs'
+                  : 'text-slate-600 hover:text-[#0b2545]'
               }`}
             >
               <MapIcon className="w-3.5 h-3.5" />
@@ -202,9 +203,9 @@ export const VerifyExplorerView: React.FC<VerifyExplorerViewProps> = ({
           <button
             onClick={onOpenCompare}
             disabled={compareIds.length < 2}
-            className={`px-3.5 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-2 border transition-colors ${
+            className={`px-3.5 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-2 border transition-colors whitespace-nowrap shrink-0 ${
               compareIds.length >= 2
-                ? 'bg-slate-900 text-white border-slate-900 hover:bg-slate-800 cursor-pointer shadow-2xs'
+                ? 'bg-[#0b2545] text-white border-[#0b2545] hover:bg-[#13355f] cursor-pointer shadow-2xs'
                 : 'bg-slate-100 text-slate-500 border-slate-200 cursor-not-allowed'
             }`}
           >
@@ -225,7 +226,7 @@ export const VerifyExplorerView: React.FC<VerifyExplorerViewProps> = ({
               value={filters.search}
               onChange={(e) => setFilters((f) => ({ ...f, search: e.target.value }))}
               placeholder="Search supplier name, city, industrial park, or product category..."
-              className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
+              className="w-full pl-9 pr-3 py-2 text-xs bg-[#f6f9f9] border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0b7a72] focus:bg-white"
             />
           </div>
 
@@ -238,7 +239,7 @@ export const VerifyExplorerView: React.FC<VerifyExplorerViewProps> = ({
             <select
               value={sortMetric}
               onChange={(e) => setSortMetric(e.target.value as VerifySortMetric)}
-              className="px-2.5 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg text-slate-800 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="px-2.5 py-2 text-xs font-semibold bg-[#f6f9f9] border border-slate-200 rounded-lg text-slate-800 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0b7a72]"
             >
               <option value="name_asc">Supplier Name (A–Z)</option>
               <option value="capa_median_asc">CAPA Median Days (Lowest first)</option>
@@ -353,7 +354,7 @@ export const VerifyExplorerView: React.FC<VerifyExplorerViewProps> = ({
             {hasActiveFilters && (
               <button
                 onClick={() => setFilters(DEFAULT_VERIFY_FILTERS)}
-                className="px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 hover:bg-blue-50 inline-flex items-center gap-1 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg text-xs font-semibold text-[#0b7a72] hover:bg-[#eaf4f3] inline-flex items-center gap-1 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
                 Clear all
@@ -361,7 +362,7 @@ export const VerifyExplorerView: React.FC<VerifyExplorerViewProps> = ({
             )}
           </div>
 
-          <span className="text-[11px] font-mono text-slate-600">
+          <span className="text-[11px] font-mono text-slate-600 tabular-nums">
             Showing <strong>{filteredSuppliers.length}</strong> of {suppliers.length} suppliers
           </span>
         </div>
@@ -370,11 +371,11 @@ export const VerifyExplorerView: React.FC<VerifyExplorerViewProps> = ({
       {/* Main Content: Map OR Grid */}
       {filteredSuppliers.length === 0 ? (
         <div className="bg-white border border-slate-200 rounded-xl p-10 text-center space-y-2">
-          <p className="text-sm font-bold text-slate-800">No suppliers match these filters.</p>
+          <p className="text-sm font-bold text-[#0b2545]">No suppliers match these filters.</p>
           <p className="text-xs text-slate-500">Adjust your search or clear a filter flag to broaden results.</p>
           <button
             onClick={() => setFilters(DEFAULT_VERIFY_FILTERS)}
-            className="mt-2 px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold cursor-pointer hover:bg-slate-800"
+            className="mt-2 px-4 py-1.5 rounded-lg bg-[#0b2545] text-white text-xs font-semibold cursor-pointer hover:bg-[#13355f]"
           >
             Reset filters
           </button>
@@ -410,7 +411,7 @@ export const VerifyExplorerView: React.FC<VerifyExplorerViewProps> = ({
                 key={supplier.id}
                 className={`bg-white rounded-xl border shadow-2xs p-5 flex flex-col justify-between gap-4 transition-all ${
                   isCompared
-                    ? 'border-blue-500 ring-2 ring-blue-100'
+                    ? 'border-[#0b7a72] ring-2 ring-[#bfe6e2]'
                     : 'border-slate-200 hover:border-slate-300'
                 }`}
               >
@@ -419,7 +420,7 @@ export const VerifyExplorerView: React.FC<VerifyExplorerViewProps> = ({
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                        <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                        <span className="text-[11px] font-semibold text-slate-600">
                           {supplier.type}
                         </span>
                         {openMajor > 0 && (
@@ -438,14 +439,14 @@ export const VerifyExplorerView: React.FC<VerifyExplorerViewProps> = ({
                           </span>
                         )}
                         {watchlistIds.includes(supplier.id) && (
-                          <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">
+                          <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#eaf4f3] text-[#0b7a72] border border-[#bfe6e2]">
                             Watched
                           </span>
                         )}
                       </div>
                       <button
                         onClick={() => onOpenProfile(supplier.id)}
-                        className="text-left text-sm font-bold text-slate-900 hover:text-blue-700 transition-colors cursor-pointer leading-snug"
+                        className="text-left text-sm font-bold text-[#0b2545] hover:text-[#0b7a72] transition-colors cursor-pointer leading-snug"
                       >
                         {supplier.name}
                       </button>
@@ -469,10 +470,10 @@ export const VerifyExplorerView: React.FC<VerifyExplorerViewProps> = ({
                       }
                       className={`px-2 py-1 rounded-lg border text-[11px] font-bold inline-flex items-center gap-1 shrink-0 transition-colors ${
                         isCompared
-                          ? 'bg-blue-600 text-white border-blue-600 cursor-pointer'
+                          ? 'bg-[#0b7a72] text-white border-[#0b7a72] cursor-pointer'
                           : compareFull
                           ? 'bg-slate-100 text-slate-500 border-slate-200 cursor-not-allowed'
-                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50 hover:border-blue-300 cursor-pointer'
+                          : 'bg-[#f6f9f9] text-slate-700 border-slate-200 hover:bg-[#eaf4f3] hover:border-[#bfe6e2] hover:text-[#0b2545] cursor-pointer'
                       }`}
                     >
                       {isCompared && <Check className="w-3 h-3" />}
@@ -488,7 +489,7 @@ export const VerifyExplorerView: React.FC<VerifyExplorerViewProps> = ({
                   </div>
 
                   {/* Sparkline + CAPA median metric row */}
-                  <div className="grid grid-cols-2 gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70">
+                  <div className="grid grid-cols-2 gap-3 p-3 rounded-lg bg-[#f6f9f9] border border-slate-200/70">
                     <div className="space-y-1 min-w-0">
                       <span className="text-[11px] font-semibold text-slate-500 block">
                         36-mo deviations
@@ -532,7 +533,7 @@ export const VerifyExplorerView: React.FC<VerifyExplorerViewProps> = ({
                   </span>
                   <button
                     onClick={() => onOpenProfile(supplier.id)}
-                    className="font-bold text-blue-700 hover:text-blue-900 inline-flex items-center gap-1 cursor-pointer"
+                    className="font-bold text-[#0b7a72] hover:text-[#0b2545] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
                   >
                     Open profile
                     <ArrowRight className="w-3.5 h-3.5" />
